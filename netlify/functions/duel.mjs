@@ -2,6 +2,14 @@ import { getStore } from "@netlify/blobs";
 
 const STORE_NAME = "aptechnaya-duels";
 const ALLOWED_AVATARS = new Set(["🧑‍⚕️", "👩‍⚕️", "👨‍⚕️", "💊", "🩺", "🧬", "🦊", "🦉"]);
+const SAFE_DATA_IMG_RE = /^data:image\/(webp|jpeg|jpg|png);base64,[A-Za-z0-9+/=]+$/;
+
+function sanitizeAvatarImg(raw) {
+  if (typeof raw !== "string") return "";
+  const trimmed = raw.trim();
+  if (!trimmed || trimmed.length > 24000) return "";
+  return SAFE_DATA_IMG_RE.test(trimmed) ? trimmed : "";
+}
 
 function jsonResponse(data, status = 200) {
   return new Response(JSON.stringify(data), {
@@ -33,11 +41,13 @@ function sanitizeEntry(raw) {
   const name = String(raw.name || "Фармацевт").trim().slice(0, 24) || "Фармацевт";
   const username = String(raw.username || "").replace(/[^a-zA-Z0-9_]/g, "").slice(0, 32);
   const avatar = ALLOWED_AVATARS.has(raw.avatar) ? raw.avatar : "🧑‍⚕️";
+  const avatarImg = sanitizeAvatarImg(raw.avatarImg);
   return {
     id,
     name,
     username,
     avatar,
+    avatarImg,
     correct: Math.min(20, Math.max(0, Math.round(Number(raw.correct) || 0))),
     total: Math.min(20, Math.max(1, Math.round(Number(raw.total) || 7))),
     timeSec: Math.min(3600, Math.max(1, Math.round(Number(raw.timeSec) || 1))),

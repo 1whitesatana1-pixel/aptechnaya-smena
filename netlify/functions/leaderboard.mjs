@@ -5,6 +5,14 @@ const STORE_NAME = "aptechnaya-leaderboard";
 const PLAYERS_PREFIX = "players/";
 const DAILY_PREFIX = "daily/";
 const ALLOWED_AVATARS = new Set(["🧑‍⚕️", "👩‍⚕️", "👨‍⚕️", "💊", "🩺", "🧬", "🦊", "🦉"]);
+const SAFE_DATA_IMG_RE = /^data:image\/(webp|jpeg|jpg|png);base64,[A-Za-z0-9+/=]+$/;
+
+function sanitizeAvatarImg(raw) {
+  if (typeof raw !== "string") return "";
+  const trimmed = raw.trim();
+  if (!trimmed || trimmed.length > 24000) return "";
+  return SAFE_DATA_IMG_RE.test(trimmed) ? trimmed : "";
+}
 
 function jsonResponse(data, status = 200) {
   return new Response(JSON.stringify(data), {
@@ -97,6 +105,7 @@ function sanitizePlayer(payload, tgParsed) {
         : "");
 
   const avatar = payload && ALLOWED_AVATARS.has(payload.avatar) ? payload.avatar : "🧑‍⚕️";
+  const avatarImg = sanitizeAvatarImg(payload && payload.avatarImg);
   const currentWeek = getWeekKey();
   const payloadWeek = payload && typeof payload.weekKey === "string" ? payload.weekKey : currentWeek;
   const weeklyXp = payloadWeek === currentWeek
@@ -108,6 +117,7 @@ function sanitizePlayer(payload, tgParsed) {
     name: rawName.slice(0, 24),
     username,
     avatar,
+    avatarImg,
     isTelegram: true,
     xp: Math.min(1000000, Math.max(0, Math.round(Number(payload && payload.xp) || 0))),
     weeklyXp,
@@ -236,9 +246,10 @@ export default async (req) => {
       const currentWeek = getWeekKey();
       const prevWeekly = existing && existing.weekKey === currentWeek ? (Number(existing.weeklyXp) || 0) : 0;
 
-      const merged = existing && !body.forceOverwrite
+      const merged = existing
         ? {
             ...player,
+            avatarImg: (body.forceOverwrite || player.avatarImg) ? player.avatarImg : (existing.avatarImg || ""),
             xp: Math.max(existing.xp || 0, player.xp),
             weeklyXp: Math.max(prevWeekly, player.weeklyXp),
             weekKey: currentWeek,
@@ -262,6 +273,7 @@ export default async (req) => {
           name: player.name,
           username: player.username,
           avatar: player.avatar,
+          avatarImg: player.avatarImg,
           isTelegram: true,
           correct: Math.min(20, Math.max(0, Math.round(Number(body.dailyResult.correct) || 0))),
           total: Math.min(20, Math.max(1, Math.round(Number(body.dailyResult.total) || 7))),
