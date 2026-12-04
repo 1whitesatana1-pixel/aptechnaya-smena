@@ -4,7 +4,7 @@ import crypto from "node:crypto";
 const STORE_NAME = "aptechnaya-leaderboard";
 const PLAYERS_PREFIX = "players/";
 const DAILY_PREFIX = "daily/";
-const ALLOWED_AVATARS = new Set(["🧑‍⚕️", "👩‍⚕️", "👨‍⚕️", "💊", "🩺", "🧬", "🦊", "🦉"]);
+const ALLOWED_AVATARS = new Set(["🧑‍⚕️", "👩‍⚕️", "👨‍⚕️", "💊", "🩺", "🧬", "🦊", "🦉", "🎅", "⛄", "🦌"]);
 const SAFE_DATA_IMG_RE = /^data:image\/(webp|jpeg|jpg|png);base64,[A-Za-z0-9+/=]+$/;
 
 function sanitizeAvatarImg(raw) {
