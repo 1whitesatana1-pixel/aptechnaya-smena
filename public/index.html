@@ -2953,14 +2953,171 @@ body[data-theme="clinical"] .duel-code-badge { color: #0369a1; }
   color: var(--text-muted);
 }
 
+
+/* ================= 🎄 НОВОГОДНЯЯ ДЕЖУРКА (ЗИМНИЙ РЕЖИМ ВКЛ/ВЫКЛ) ================= */
+.mode-toggles-group {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brand-icon {
+  position: relative;
+}
+
+.santa-hat-badge {
+  position: absolute;
+  top: -10px;
+  right: -8px;
+  font-size: 1.3rem;
+  transform: rotate(16deg);
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.45));
+  pointer-events: none;
+  z-index: 3;
+}
+
+.holiday-toggle-btn.is-active {
+  background: linear-gradient(135deg, rgba(225, 29, 72, 0.28), rgba(251, 191, 36, 0.24));
+  border-color: rgba(251, 191, 36, 0.58);
+  box-shadow: 0 0 14px rgba(251, 191, 36, 0.28);
+}
+
+/* Новогодняя гирлянда в самом верху экрана */
+.holiday-garland {
+  position: sticky;
+  top: 0;
+  z-index: 140;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 6px 10px 5px;
+  background: rgba(7, 20, 16, 0.9);
+  border-bottom: 1px dashed rgba(251, 191, 36, 0.42);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  pointer-events: none;
+}
+
+.holiday-bulb {
+  width: 9px;
+  height: 12px;
+  border-radius: 50% 50% 60% 60%;
+  animation: holidayTwinkle 1.8s ease-in-out infinite alternate;
+}
+
+.holiday-bulb:nth-child(4n+1) { background: #fb7185; box-shadow: 0 0 10px #fb7185; animation-delay: 0s; }
+.holiday-bulb:nth-child(4n+2) { background: #fde047; box-shadow: 0 0 10px #fde047; animation-delay: 0.45s; }
+.holiday-bulb:nth-child(4n+3) { background: #34d399; box-shadow: 0 0 10px #34d399; animation-delay: 0.9s; }
+.holiday-bulb:nth-child(4n+4) { background: #38bdf8; box-shadow: 0 0 10px #38bdf8; animation-delay: 1.35s; }
+
+@keyframes holidayTwinkle {
+  from { opacity: 0.45; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1.12); }
+}
+
+/* Падающий снег (не мешает кликам) */
+.holiday-snow-layer {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 120;
+}
+
+.holiday-flake {
+  position: absolute;
+  top: -18px;
+  color: #fef08a;
+  user-select: none;
+  opacity: 0.72;
+  animation-name: holidaySnowfall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.holiday-flake.is-white {
+  color: #e0f2fe;
+}
+
+@keyframes holidaySnowfall {
+  0% { transform: translateY(-10px) translateX(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.78; }
+  88% { opacity: 0.65; }
+  100% { transform: translateY(105vh) translateX(26px) rotate(360deg); opacity: 0; }
+}
+
+/* 6. Тема «🎄 Новогодняя Дежурка» */
+body[data-theme="holiday"] {
+  --bg-base: #0b1e19;
+  --bg-surface: #122922;
+  --bg-elevated: #19362d;
+  --bg-card-hover: #214439;
+  --border-subtle: rgba(251, 191, 36, 0.2);
+  --border-strong: rgba(251, 191, 36, 0.42);
+  --text-primary: #fefce8;
+  --text-secondary: #c7d9ce;
+  --text-muted: #88a898;
+  --accent-teal: #fde047;
+  --accent-emerald: #34d399;
+  --bg-canvas: radial-gradient(circle at 14% 0%, rgba(225, 29, 72, 0.24), transparent 42%),
+               radial-gradient(circle at 86% 10%, rgba(251, 191, 36, 0.18), transparent 40%),
+               linear-gradient(175deg, #0b1f1a 0%, #10261f 60%, #1a151c 100%);
+}
+
+body[data-theme="holiday"] .brand-icon {
+  background: linear-gradient(145deg, #881337, #991b1b);
+  border-color: rgba(251, 191, 36, 0.48);
+  box-shadow: 0 8px 22px rgba(225, 29, 72, 0.32);
+}
+
+body[data-theme="holiday"] .hero-strip {
+  background: linear-gradient(135deg, rgba(159, 18, 57, 0.34) 0%, #122922 60%, rgba(217, 119, 6, 0.22) 100%);
+  border-color: rgba(251, 191, 36, 0.4);
+}
+
+body[data-theme="holiday"] .btn-primary {
+  background: linear-gradient(135deg, #f59e0b, #ef4444);
+  color: #ffffff;
+  box-shadow: 0 6px 20px rgba(239, 68, 68, 0.32);
+}
+
+body[data-theme="holiday"] .nav-tab.active,
+body[data-theme="holiday"] .free-badge,
+body[data-theme="holiday"] .subtab.active,
+body[data-theme="holiday"] .cat-pill.active,
+body[data-theme="holiday"] .ref-class-chip,
+body[data-theme="holiday"] .fc-back-class {
+  background: linear-gradient(135deg, rgba(225, 29, 72, 0.28), rgba(251, 191, 36, 0.2));
+  color: #fef08a;
+  border-color: rgba(251, 191, 36, 0.46);
+  box-shadow: inset 0 0 0 1px rgba(251, 191, 36, 0.35);
+}
+
+body[data-theme="holiday"] .shift-icon {
+  background: rgba(225, 29, 72, 0.16);
+  border-color: rgba(251, 191, 36, 0.32);
+}
+
+@media (max-width: 760px) {
+  body[data-theme="holiday"] .main-nav {
+    top: calc(28px + var(--tg-safe-top, env(safe-area-inset-top, 0px)));
+  }
+}
+
 </style>
 </head>
 <body>
+  <!-- Новогодняя гирлянда и падающий снег (включаются/выключаются кнопкой 🎄) -->
+  <div class="holiday-garland hidden" id="holidayGarland" aria-hidden="true"></div>
+  <div class="holiday-snow-layer hidden" id="holidaySnowLayer" aria-hidden="true"></div>
+
   <div class="app-shell">
     <!-- Верхняя панель -->
     <header class="topbar">
       <div class="brand" id="brandHomeBtn" role="button" tabindex="0" title="На главную">
         <div class="brand-icon" aria-hidden="true">
+          <span class="santa-hat-badge hidden" id="santaHatBadge">🎅</span>
           <svg viewBox="0 0 64 64" class="pill-svg">
             <defs>
               <linearGradient id="pillRed" x1="0%" y1="0%" x2="100%" y2="100%">
@@ -3004,6 +3161,9 @@ body[data-theme="clinical"] .duel-code-badge { color: #0369a1; }
             <span class="rank-xp" id="rankXp">0 XP</span>
           </div>
         </div>
+        <button class="icon-btn holiday-toggle-btn" id="holidayToggleBtn" title="Включить / выключить Новогоднюю версию" aria-label="Новогодняя версия">
+          <span>🎄</span>
+        </button>
         <button class="icon-btn" id="themeQuickBtn" title="Выбрать дизайн и тему" aria-label="Темы и дизайны">
           <span>🎨</span>
         </button>
@@ -3094,11 +3254,18 @@ body[data-theme="clinical"] .duel-code-badge { color: #0369a1; }
         </div>
 
         <div class="mode-options-bar">
-          <label class="toggle-chip" title="В учебном режиме сердца не тратятся при ошибках">
-            <input type="checkbox" id="studyModeToggle" />
-            <span class="toggle-slider"></span>
-            <span>🎓 Учебный режим (без потери жизней)</span>
-          </label>
+          <div class="mode-toggles-group">
+            <label class="toggle-chip" title="В учебном режиме сердца не тратятся при ошибках">
+              <input type="checkbox" id="studyModeToggle" />
+              <span class="toggle-slider"></span>
+              <span>🎓 Учебный режим</span>
+            </label>
+            <label class="toggle-chip" title="Включить или выключить Новогоднюю Дежурку (гирлянда, снег и праздничная тема)">
+              <input type="checkbox" id="holidayModeToggle" />
+              <span class="toggle-slider"></span>
+              <span>🎄 Новогодняя версия</span>
+            </label>
+          </div>
           <div class="mastery-mini">
             <span>Изучено препаратов: <strong id="homeMasteredCount">0 / 56</strong></span>
             <div class="mini-progress-track">
@@ -3464,7 +3631,7 @@ body[data-theme="clinical"] .duel-code-badge { color: #0369a1; }
         <!-- Вкладки внутри профиля -->
         <div class="profile-subtabs">
           <button class="subtab active" data-profile-tab="rating">🏆 Рейтинг</button>
-          <button class="subtab" data-profile-tab="themes">🎨 Дизайны и темы (5)</button>
+          <button class="subtab" data-profile-tab="themes">🎨 Дизайны и темы (6)</button>
           <button class="subtab" data-profile-tab="progress">📊 Прогресс и достижения</button>
         </div>
 
@@ -3504,7 +3671,7 @@ body[data-theme="clinical"] .duel-code-badge { color: #0369a1; }
         <!-- Вкладка 2: Выбор дизайна и тем -->
         <div id="profileThemesPanel" class="hidden">
           <div class="stats-section">
-            <h3>🎨 Выберите оформление игры (5 дизайнов)</h3>
+            <h3>🎨 Выберите оформление игры (6 дизайнов)</h3>
             <p style="color: var(--text-secondary); font-size: 0.88rem; margin-bottom: 14px;">Нажмите на любой дизайн, чтобы мгновенно переключить всю игру — тема сохраняется автоматически (включая облако Telegram).</p>
             <div class="themes-grid" id="profileThemesGrid"></div>
           </div>
@@ -5155,6 +5322,7 @@ window.STORAGE = (function () {
     soundEnabled: true,
     studyMode: false,
     theme: 'night',
+    holidayMode: true,
     profileName: '',
     profileAvatar: '🧑‍⚕️',
     profileAvatarImg: '',
@@ -5402,6 +5570,10 @@ window.STORAGE = (function () {
     },
     setTheme(themeId) {
       state.theme = themeId || 'night';
+      save();
+    },
+    setHolidayMode(enabled) {
+      state.holidayMode = Boolean(enabled);
       save();
     },
     setProfile(name, avatar) {
@@ -6543,6 +6715,20 @@ window.STORAGE = (function () {
   // ---------------- ТЕМЫ, ЛИГИ И РЕЙТИНГ ----------------
   const THEMES = [
     {
+      id: 'holiday',
+      name: '🎄 Новогодняя Дежурка',
+      desc: 'Праздничная еловая палитра, мерцающая гирлянда, падающий снег и шапочка Санты',
+      tgHeader: '#0b1f1a',
+      tgBg: '#0b1f1a',
+      tgBottom: '#122922',
+      previewBg: '#0b1f1a',
+      previewCard: '#17332a',
+      previewText: '#fefce8',
+      previewAccent: '#fde047',
+      previewSecondary: '#f43f5e',
+      previewPillBg: '#881337'
+    },
+    {
       id: 'night',
       name: '🌙 Ночная Аптека',
       desc: 'Классический тёмный стиль по вашему фото с бирюзовым акцентом',
@@ -6614,7 +6800,7 @@ window.STORAGE = (function () {
     }
   ];
 
-  const AVATARS = ['🧑‍⚕️', '👩‍⚕️', '👨‍⚕️', '💊', '🩺', '🧬', '🦊', '🦉'];
+  const AVATARS = ['🧑‍⚕️', '👩‍⚕️', '👨‍⚕️', '💊', '🩺', '🧬', '🦊', '🦉', '🎅', '⛄', '🦌'];
 
   const LEAGUES = [
     { minXp: 0, name: 'Бронзовая лига', icon: '🥉' },
@@ -6712,21 +6898,80 @@ window.STORAGE = (function () {
     return 'Фармацевт';
   }
 
+  function ensureHolidayDecorations() {
+    const garland = $('holidayGarland');
+    if (garland && garland.childElementCount === 0) {
+      garland.innerHTML = '<span class="holiday-bulb"></span>'.repeat(14);
+    }
+    const snow = $('holidaySnowLayer');
+    if (snow && snow.childElementCount === 0) {
+      const syms = ['❄', '❅', '✦', '•', '❄', '•', '❅', '✦', '❄', '•', '❅', '❄', '•', '✦', '❄', '•'];
+      snow.innerHTML = syms.map((ch, i) => {
+        const left = ((i * 6.3 + 2) % 96).toFixed(1);
+        const dur = (7 + (i % 5) * 2.1).toFixed(1);
+        const delay = ((i * 0.9) % 7).toFixed(1);
+        const size = i % 3 === 0 ? 13 : 10;
+        const cls = i % 2 === 0 ? 'holiday-flake is-white' : 'holiday-flake';
+        return `<span class="${cls}" style="left:${left}%;font-size:${size}px;animation-duration:${dur}s;animation-delay:-${delay}s;">${ch}</span>`;
+      }).join('');
+    }
+  }
+
   function applyTheme(themeId) {
-    const found = THEMES.find(t => t.id === themeId) || THEMES[0];
+    const st = STORAGE.get();
+    // Если явно выбрана тема «holiday» в галерее тем — включаем новогодний режим; если другая — выключаем его
+    if (themeId === 'holiday') {
+      STORAGE.setHolidayMode(true);
+    } else if (themeId) {
+      STORAGE.setTheme(themeId);
+      STORAGE.setHolidayMode(false);
+    }
+    applyVisualAppearance();
+  }
+
+  function applyVisualAppearance() {
+    const st = STORAGE.get();
+    const isHoliday = Boolean(st.holidayMode);
+    const activeId = isHoliday ? 'holiday' : (st.theme || 'night');
+    const found = THEMES.find(t => t.id === activeId) || THEMES[1];
+
     document.body.setAttribute('data-theme', found.id);
-    STORAGE.setTheme(found.id);
     if (TG && typeof TG.applyThemeColors === 'function') {
       TG.applyThemeColors(found.tgHeader, found.tgBg, found.tgBottom);
     }
+
+    ensureHolidayDecorations();
+    $('holidayGarland').classList.toggle('hidden', !isHoliday);
+    $('holidaySnowLayer').classList.toggle('hidden', !isHoliday);
+    $('santaHatBadge').classList.toggle('hidden', !isHoliday);
+
+    const hBtn = $('holidayToggleBtn');
+    if (hBtn) {
+      hBtn.classList.toggle('is-active', isHoliday);
+      hBtn.title = isHoliday
+        ? 'Новогодняя версия ВКЛ (нажмите, чтобы выключить)'
+        : 'Новогодняя версия ВЫКЛ (нажмите, чтобы включить)';
+    }
+    const hCheck = $('holidayModeToggle');
+    if (hCheck) hCheck.checked = isHoliday;
+
     renderThemesGrid('profileThemesGrid');
     renderThemesGrid('modalThemesGrid');
+  }
+
+  function toggleHolidayMode(forceVal) {
+    const next = typeof forceVal === 'boolean' ? forceVal : !STORAGE.get().holidayMode;
+    STORAGE.setHolidayMode(next);
+    SOUND.click();
+    if (TG) TG.haptic('selection');
+    applyVisualAppearance();
   }
 
   function renderThemesGrid(containerId) {
     const grid = $(containerId);
     if (!grid) return;
-    const activeTheme = STORAGE.get().theme || 'night';
+    const st = STORAGE.get();
+    const activeTheme = st.holidayMode ? 'holiday' : (st.theme || 'night');
     grid.innerHTML = '';
 
     THEMES.forEach(t => {
@@ -7425,6 +7670,14 @@ window.STORAGE = (function () {
       SOUND.click();
     });
 
+    $('holidayModeToggle').addEventListener('change', e => {
+      toggleHolidayMode(e.target.checked);
+    });
+
+    $('holidayToggleBtn').addEventListener('click', () => {
+      toggleHolidayMode();
+    });
+
     // Быстрые режимы смены
     $('quickEndlessBtn').addEventListener('click', () => {
       SOUND.click();
@@ -7816,7 +8069,7 @@ window.STORAGE = (function () {
   function init() {
     if (TG) TG.init();
     importFriendFromUrl();
-    applyTheme(STORAGE.get().theme || 'night');
+    applyVisualAppearance();
     updateHeader();
     bindEvents();
     renderShiftsHome();
@@ -7827,7 +8080,7 @@ window.STORAGE = (function () {
 
     // Подтягиваем облачное сохранение Telegram (если открыто в Mini App)
     STORAGE.syncFromTelegram(() => {
-      applyTheme(STORAGE.get().theme || 'night');
+      applyVisualAppearance();
       updateHeader();
       if (activeView === 'shifts') renderShiftsHome();
       if (activeView === 'stats') renderStatsView();
