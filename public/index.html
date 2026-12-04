@@ -2907,6 +2907,52 @@ body[data-theme="clinical"] .duel-code-badge { color: #0369a1; }
   }
 }
 
+
+/* Загрузка своего аватара */
+.profile-avatar-btn {
+  overflow: hidden;
+  padding: 0;
+}
+
+.profile-avatar-btn::after {
+  content: '📷';
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  font-size: 0.7rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lb-avatar {
+  overflow: hidden;
+}
+
+.avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.avatar-upload-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.avatar-upload-hint {
+  font-size: 0.77rem;
+  color: var(--text-muted);
+}
+
 </style>
 </head>
 <body>
@@ -3385,7 +3431,8 @@ body[data-theme="clinical"] .duel-code-badge { color: #0369a1; }
         <!-- Карточка профиля -->
         <div class="profile-card">
           <div class="profile-top">
-            <button class="profile-avatar-btn" id="profileAvatarDisplay" title="Сменить аватар">🧑‍⚕️</button>
+            <button class="profile-avatar-btn" id="profileAvatarDisplay" title="Нажмите, чтобы загрузить свой аватар">🧑‍⚕️</button>
+            <input type="file" id="avatarUploadInput" accept="image/*" class="hidden" />
             <div class="profile-identity">
               <div class="profile-name-row">
                 <input type="text" id="profileNameInput" class="profile-name-input" maxlength="24" placeholder="Ваше имя фармацевта" aria-label="Имя профиля" />
@@ -3406,6 +3453,11 @@ body[data-theme="clinical"] .duel-code-badge { color: #0369a1; }
           </div>
           <div class="avatar-picker-row" id="avatarPickerRow">
             <span class="avatar-picker-label">Аватар:</span>
+          </div>
+          <div class="avatar-upload-bar">
+            <button class="btn btn-outline btn-sm" id="uploadAvatarBtn" type="button">📷 Загрузить своё фото</button>
+            <button class="btn btn-danger-soft btn-sm hidden" id="removeAvatarBtn" type="button">✕ Убрать фото</button>
+            <span class="avatar-upload-hint" id="avatarUploadHint">JPG, PNG или WebP — автоматически обрежется в квадрат</span>
           </div>
         </div>
 
@@ -5105,6 +5157,7 @@ window.STORAGE = (function () {
     theme: 'night',
     profileName: '',
     profileAvatar: '🧑‍⚕️',
+    profileAvatarImg: '',
     friends: [],
     streak: 0,
     lastPlayDate: '',
@@ -5167,8 +5220,16 @@ window.STORAGE = (function () {
     try {
       localStorage.setItem(KEY, serialized);
     } catch (e) {}
-    if (window.TG_BRIDGE && serialized.length <= 4000) {
-      window.TG_BRIDGE.cloudSet(KEY, serialized);
+    if (window.TG_BRIDGE) {
+      if (serialized.length <= 4000) {
+        window.TG_BRIDGE.cloudSet(KEY, serialized);
+      } else {
+        // Если фото не помещается в лимит 4KB CloudStorage, сохраняем туда прогресс без фото (фото хранится в Netlify Blobs + localStorage)
+        const compact = JSON.stringify({ ...state, profileAvatarImg: '' });
+        if (compact.length <= 4000) {
+          window.TG_BRIDGE.cloudSet(KEY, compact);
+        }
+      }
     }
   }
 
@@ -5345,7 +5406,14 @@ window.STORAGE = (function () {
     },
     setProfile(name, avatar) {
       if (typeof name === 'string') state.profileName = name.trim().slice(0, 24);
-      if (typeof avatar === 'string' && avatar) state.profileAvatar = avatar;
+      if (typeof avatar === 'string' && avatar) {
+        state.profileAvatar = avatar;
+        state.profileAvatarImg = '';
+      }
+      save();
+    },
+    setAvatarImg(dataUrl) {
+      state.profileAvatarImg = typeof dataUrl === 'string' ? dataUrl : '';
       save();
     },
     upsertFriend(friend) {
@@ -6728,6 +6796,7 @@ window.STORAGE = (function () {
       name: getPlayerDisplayName(),
       username: tgUser && tgUser.username ? tgUser.username : '',
       avatar: st.profileAvatar || '🧑‍⚕️',
+      avatarImg: isSafeAvatarImg(st.profileAvatarImg) ? st.profileAvatarImg : '',
       isTelegram: Boolean(tgUser && tgUser.id),
       xp: st.xp,
       weeklyXp: st.weeklyXp || 0,
@@ -6737,6 +6806,61 @@ window.STORAGE = (function () {
       acc,
       mastered: st.masteredDrugs.length
     };
+  }
+
+  function isSafeAvatarImg(raw) {
+    return typeof raw === 'string' &&
+      raw.length <= 24000 &&
+      /^data:image\/(webp|jpeg|jpg|png);base64,[A-Za-z0-9+/=]+$/.test(raw);
+  }
+
+  function renderAvatarInner(avatar, avatarImg) {
+    if (isSafeAvatarImg(avatarImg)) {
+      return `<img class="avatar-img" src="${avatarImg}" alt="Аватар" />`;
+    }
+    return escapeHtml(avatar || '🧑‍⚕️');
+  }
+
+  function compressAvatarFile(file) {
+    return new Promise((resolve, reject) => {
+      if (!file || !file.type || !file.type.startsWith('image/')) {
+        reject(new Error('Выберите файл изображения (JPG, PNG или WebP).'));
+        return;
+      }
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('Не удалось прочитать файл.'));
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = () => reject(new Error('Формат изображения не поддерживается.'));
+        img.onload = () => {
+          const size = 96;
+          const canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          // Обрезаем по центру в квадрат
+          const side = Math.min(img.width, img.height);
+          const sx = Math.floor((img.width - side) / 2);
+          const sy = Math.floor((img.height - side) / 2);
+          ctx.drawImage(img, sx, sy, side, side, 0, 0, size, size);
+
+          let out = canvas.toDataURL('image/webp', 0.8);
+          if (!out.startsWith('data:image/webp') || out.length > 20000) {
+            out = canvas.toDataURL('image/jpeg', 0.78);
+          }
+          if (out.length > 20000) {
+            out = canvas.toDataURL('image/jpeg', 0.55);
+          }
+          if (!isSafeAvatarImg(out)) {
+            reject(new Error('Изображение получилось слишком большим.'));
+            return;
+          }
+          resolve(out);
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
   }
 
   function updateSyncStatusUI() {
@@ -6797,6 +6921,10 @@ window.STORAGE = (function () {
         globalPlayers = data.players;
         dailyPlayers = Array.isArray(data.daily) ? data.daily : [];
         telegramOnlyNotice = Boolean(data.telegramOnlyNotice);
+        // Подтягиваем ранее загруженный аватар с сервера, если открыли бота на новом устройстве
+        if (data.me && isSafeAvatarImg(data.me.avatarImg) && !STORAGE.get().profileAvatarImg && !forceOverwrite) {
+          STORAGE.setAvatarImg(data.me.avatarImg);
+        }
         globalSyncState = 'online';
       } else {
         globalSyncState = 'offline';
@@ -6855,7 +6983,7 @@ window.STORAGE = (function () {
       return `
         <div class="lb-row ${pos === 1 ? 'top-1' : ''} ${isMe ? 'is-me' : ''}">
           <div class="lb-rank">${medal}</div>
-          <div class="lb-avatar">${p.avatar || '🧑‍⚕️'}</div>
+          <div class="lb-avatar">${renderAvatarInner(p.avatar, p.avatarImg)}</div>
           <div class="lb-info">
             <div class="lb-name">${escapeHtml(p.name)}${userTag} ${isMe ? '<span class="lb-me-tag">ВЫ</span>' : ''}</div>
             <div class="lb-meta">⏱ ${p.timeSec} сек • +${p.xp} XP</div>
@@ -6876,6 +7004,7 @@ window.STORAGE = (function () {
       name: myPayload.name,
       username: myPayload.username,
       avatar: myPayload.avatar,
+      avatarImg: myPayload.avatarImg,
       correct: s.correctCount,
       total: s.answeredCount || 7,
       timeSec: elapsedSec,
@@ -7108,7 +7237,7 @@ window.STORAGE = (function () {
         return `
           <div class="lb-row ${topCls} ${e.isMe ? 'is-me' : ''}">
             <div class="lb-rank">${medal}</div>
-            <div class="lb-avatar">${e.avatar || '🧑‍⚕️'}</div>
+            <div class="lb-avatar">${renderAvatarInner(e.avatar, e.avatarImg)}</div>
             <div class="lb-info">
               <div class="lb-name">${escapeHtml(e.name)}${userTag} ${e.isMe ? '<span class="lb-me-tag">ВЫ</span>' : ''}</div>
               <div class="lb-meta">⏱ ${e.timeSec} сек${e.streak > 0 ? ` • 🔥 ${pluralDays(e.streak)}` : ''}</div>
@@ -7136,7 +7265,7 @@ window.STORAGE = (function () {
       return `
         <div class="lb-row ${topCls} ${e.isMe ? 'is-me' : ''}">
           <div class="lb-rank">${medal}</div>
-          <div class="lb-avatar">${e.avatar || '🧑‍⚕️'}</div>
+          <div class="lb-avatar">${renderAvatarInner(e.avatar, e.avatarImg)}</div>
           <div class="lb-info">
             <div class="lb-name">${escapeHtml(e.name)}${userTag} ${e.isMe ? '<span class="lb-me-tag">ВЫ</span>' : ''}</div>
             <div class="lb-meta">${league.icon} ${league.name} • Точность ${e.acc || 0}%${streakMeta}</div>
@@ -7166,7 +7295,9 @@ window.STORAGE = (function () {
 
     // Шапка профиля
     const avatar = st.profileAvatar || '🧑‍⚕️';
-    $('profileAvatarDisplay').textContent = avatar;
+    const avatarImg = isSafeAvatarImg(st.profileAvatarImg) ? st.profileAvatarImg : '';
+    $('profileAvatarDisplay').innerHTML = renderAvatarInner(avatar, avatarImg);
+    $('removeAvatarBtn').classList.toggle('hidden', !avatarImg);
     $('profileNameInput').value = getPlayerDisplayName();
 
     const league = getLeague(st.xp);
@@ -7203,7 +7334,7 @@ window.STORAGE = (function () {
         if (TG) TG.haptic('selection');
         STORAGE.setProfile(null, em);
         renderStatsView();
-        scheduleProfileSync();
+        syncLeaderboard(true, true);
       });
       avRow.appendChild(btn);
     });
@@ -7441,12 +7572,41 @@ window.STORAGE = (function () {
     });
 
     $('profileAvatarDisplay').addEventListener('click', () => {
-      const cur = STORAGE.get().profileAvatar || AVATARS[0];
-      const next = AVATARS[(AVATARS.indexOf(cur) + 1) % AVATARS.length];
-      STORAGE.setProfile(null, next);
       SOUND.click();
+      $('avatarUploadInput').click();
+    });
+
+    $('uploadAvatarBtn').addEventListener('click', () => {
+      SOUND.click();
+      $('avatarUploadInput').click();
+    });
+
+    $('avatarUploadInput').addEventListener('change', async e => {
+      const file = e.target.files && e.target.files[0];
+      e.target.value = '';
+      if (!file) return;
+      const hint = $('avatarUploadHint');
+      hint.textContent = '⏳ Обрабатываем фото...';
+      try {
+        const dataUrl = await compressAvatarFile(file);
+        STORAGE.setAvatarImg(dataUrl);
+        SOUND.correct();
+        if (TG) TG.haptic('success');
+        renderStatsView();
+        syncLeaderboard(true, true);
+        hint.textContent = '✅ Аватар обновлён и синхронизирован с рейтингом!';
+      } catch (err) {
+        SOUND.wrong();
+        hint.textContent = `❌ ${err.message || 'Не удалось загрузить фото'}`;
+      }
+    });
+
+    $('removeAvatarBtn').addEventListener('click', () => {
+      SOUND.click();
+      STORAGE.setAvatarImg('');
       renderStatsView();
-      scheduleProfileSync();
+      syncLeaderboard(true, true);
+      $('avatarUploadHint').textContent = 'Фото удалено — используется эмодзи-аватар';
     });
 
     $('refreshLeaderboardBtn').addEventListener('click', () => {
