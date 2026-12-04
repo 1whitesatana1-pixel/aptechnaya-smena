@@ -2716,6 +2716,197 @@ body[data-theme="clinical"] .lb-tg-badge {
   color: #0369a1;
 }
 
+
+/* ================= СМЕНА ДНЯ, СТРИК И PVP-ДУЭЛЬ ================= */
+.special-modes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.special-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  box-shadow: var(--shadow-card);
+}
+
+.daily-card {
+  border-color: rgba(251, 146, 60, 0.34);
+  background: linear-gradient(155deg, rgba(251, 146, 60, 0.08), var(--bg-surface) 58%);
+}
+
+.duel-card {
+  border-color: rgba(56, 189, 248, 0.34);
+  background: linear-gradient(155deg, rgba(56, 189, 248, 0.08), var(--bg-surface) 58%);
+}
+
+.special-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.special-tag {
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.daily-tag {
+  background: rgba(251, 146, 60, 0.18);
+  color: #fb923c;
+  border: 1px solid rgba(251, 146, 60, 0.38);
+}
+
+.duel-tag {
+  background: rgba(56, 189, 248, 0.18);
+  color: #7dd3fc;
+  border: 1px solid rgba(56, 189, 248, 0.38);
+}
+
+body[data-theme="clinical"] .daily-tag { color: #c2410c; }
+body[data-theme="clinical"] .duel-tag { color: #0369a1; }
+
+.streak-pill {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #facc15;
+  background: rgba(250, 204, 21, 0.14);
+  border: 1px solid rgba(250, 204, 21, 0.32);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+body[data-theme="clinical"] .streak-pill { color: #a16207; }
+
+.duel-sub-tag {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.special-card h3 {
+  font-size: 1.08rem;
+  font-weight: 800;
+}
+
+.special-card p {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  flex: 1;
+}
+
+.special-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.duel-join-row {
+  display: flex;
+  gap: 7px;
+}
+
+.duel-code-input {
+  flex: 1;
+  min-width: 120px;
+  padding: 8px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  outline: none;
+}
+
+.duel-code-input:focus {
+  border-color: var(--accent-teal);
+}
+
+.duel-error-msg {
+  font-size: 0.78rem;
+  color: var(--accent-red);
+  font-weight: 600;
+}
+
+.timer-chip {
+  color: var(--accent-teal);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Таблица результатов дуэли */
+.duel-result-box {
+  text-align: left;
+  background: var(--bg-elevated);
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  border-radius: 15px;
+  padding: 16px;
+  margin-bottom: 20px;
+}
+
+.duel-result-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.duel-result-head p {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.duel-code-badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 8px;
+  background: rgba(56, 189, 248, 0.18);
+  color: #7dd3fc;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.86rem;
+}
+
+body[data-theme="clinical"] .duel-code-badge { color: #0369a1; }
+
+.duel-participants-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.duel-share-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.rating-mode-switch {
+  flex-wrap: wrap;
+}
+
+@media (max-width: 760px) {
+  .special-modes-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -2822,6 +3013,40 @@ body[data-theme="clinical"] .lb-tg-badge {
           </div>
         </div>
 
+        <div class="special-modes-grid">
+          <!-- Карточка «Смена дня» + Стрик -->
+          <div class="special-card daily-card">
+            <div class="special-card-top">
+              <span class="special-tag daily-tag">🔥 Смена дня</span>
+              <span class="streak-pill" id="homeStreakPill">🔥 0 дн. подряд</span>
+            </div>
+            <h3>Испытание на <span id="dailyDateLabel">сегодня</span></h3>
+            <p id="dailyCardDesc">Одинаковые 7 сложных пациентов для всех участников Telegram. Попадите в «Топ дня»!</p>
+            <div class="special-card-actions">
+              <button class="btn btn-primary" id="startDailyBtn">🔥 Пройти смену дня</button>
+              <button class="btn btn-outline btn-sm" id="viewDailyTopBtn">🏆 Топ дня</button>
+            </div>
+          </div>
+
+          <!-- Карточка «Дуэль с другом (PvP)» -->
+          <div class="special-card duel-card">
+            <div class="special-card-top">
+              <span class="special-tag duel-tag">⚔️ Дуэль PvP</span>
+              <span class="duel-sub-tag">7 вопросов на время</span>
+            </div>
+            <h3>Бросьте вызов другу в Telegram</h3>
+            <p>Пройдите 7 вопросов и отправьте ссылку другу — он получит <strong>те же самые</strong> вопросы!</p>
+            <div class="duel-join-row">
+              <input type="text" id="duelCodeInput" class="duel-code-input" maxlength="10" placeholder="Код дуэли (напр. K7M4P2)" />
+              <button class="btn btn-outline btn-sm" id="joinDuelBtn">Принять</button>
+            </div>
+            <div class="special-card-actions">
+              <button class="btn btn-tg" id="createDuelBtn">⚔️ Создать дуэль</button>
+              <span class="duel-error-msg hidden" id="duelHomeMsg"></span>
+            </div>
+          </div>
+        </div>
+
         <div class="mode-options-bar">
           <label class="toggle-chip" title="В учебном режиме сердца не тратятся при ошибках">
             <input type="checkbox" id="studyModeToggle" />
@@ -2860,6 +3085,7 @@ body[data-theme="clinical"] .lb-tg-badge {
           </div>
 
           <div class="hud-stats">
+            <div class="hud-chip timer-chip hidden" id="hudTimerChip" title="Время прохождения">⏱ 0:00</div>
             <div class="hud-chip combo-chip" id="hudComboChip" title="Серия верных ответов">🔥 x1</div>
             <div class="hud-chip score-chip" id="hudScoreChip">0 XP</div>
             <div class="hud-chip hearts-chip" id="hudHeartsChip">❤️❤️❤️</div>
@@ -2953,6 +3179,22 @@ body[data-theme="clinical"] .lb-tg-badge {
           <div class="summary-mistakes hidden" id="summaryMistakesBox">
             <h4>📌 Что стоит повторить:</h4>
             <div class="summary-mistakes-list" id="summaryMistakesList"></div>
+          </div>
+
+          <!-- Блок результатов PvP-дуэли -->
+          <div class="duel-result-box hidden" id="duelResultBox">
+            <div class="duel-result-head">
+              <div>
+                <h4>⚔️ Таблица дуэли <span class="duel-code-badge" id="duelResultCode">#------</span></h4>
+                <p id="duelResultHint">Отправьте ссылку или код другу — он пройдёт точно такие же 7 вопросов!</p>
+              </div>
+              <button class="btn btn-outline btn-sm" id="duelRefreshBtn">🔄 Обновить</button>
+            </div>
+            <div class="duel-participants-list" id="duelParticipantsList"></div>
+            <div class="duel-share-row">
+              <button class="btn btn-tg" id="duelInviteShareBtn">⚔️ Отправить вызов в Telegram</button>
+              <button class="btn btn-outline btn-sm" id="duelCopyCodeBtn">📋 Копировать код</button>
+            </div>
           </div>
 
           <div class="summary-actions">
@@ -3183,8 +3425,10 @@ body[data-theme="clinical"] .lb-tg-badge {
           <div class="rating-banner">
             <div id="ratingGapText">В рейтинге только реальные игроки!</div>
             <div class="rating-mode-switch">
-              <button class="rating-mode-btn active" data-lb-mode="xp">🏆 Общий (XP)</button>
-              <button class="rating-mode-btn" data-lb-mode="blitz">⚡ Топ Блица</button>
+              <button class="rating-mode-btn active" data-lb-mode="xp">🏆 Общий</button>
+              <button class="rating-mode-btn" data-lb-mode="weekly">📅 Неделя</button>
+              <button class="rating-mode-btn" data-lb-mode="daily">🔥 Топ дня</button>
+              <button class="rating-mode-btn" data-lb-mode="blitz">⚡ Блиц</button>
             </div>
           </div>
           <div class="leaderboard-list" id="leaderboardList"></div>
@@ -3260,6 +3504,19 @@ body[data-theme="clinical"] .lb-tg-badge {
       </section>
 
     </main>
+  </div>
+
+  <!-- Модальное окно входящего вызова на Дуэль -->
+  <div class="theme-modal-backdrop hidden" id="duelInviteModal" role="dialog" aria-modal="true" aria-label="Вызов на дуэль">
+    <div class="theme-modal-card" style="max-width: 460px; text-align: center;">
+      <div style="font-size: 2.6rem; margin-bottom: 8px;">⚔️</div>
+      <h3 id="duelModalTitle">Вас вызвали на дуэль!</h3>
+      <p id="duelModalDesc" style="color: var(--text-secondary); font-size: 0.9rem; margin: 8px 0 18px;"></p>
+      <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+        <button class="btn btn-primary btn-lg" id="duelModalAcceptBtn">⚔️ Принять вызов (7 вопросов)</button>
+        <button class="btn btn-outline" id="duelModalCloseBtn">Позже</button>
+      </div>
+    </div>
   </div>
 
   <!-- Модальное окно быстрого выбора дизайна из шапки -->
@@ -3338,6 +3595,18 @@ window.TG_BRIDGE = (function () {
 
   function getInitData() {
     return tg && typeof tg.initData === 'string' ? tg.initData : '';
+  }
+
+  function getStartParam() {
+    if (tg && tg.initDataUnsafe && tg.initDataUnsafe.start_param) {
+      return String(tg.initDataUnsafe.start_param);
+    }
+    try {
+      const p = new URLSearchParams(window.location.search);
+      return p.get('tgWebAppStartParam') || p.get('startapp') || '';
+    } catch (e) {
+      return '';
+    }
   }
 
   function setBackButton(visible, handler) {
@@ -3441,6 +3710,7 @@ window.TG_BRIDGE = (function () {
     isTelegram,
     getUser,
     getInitData,
+    getStartParam,
     setBackButton,
     haptic,
     cloudGet,
@@ -4807,22 +5077,47 @@ window.SOUND = (function () {
 window.STORAGE = (function () {
   const KEY = 'aptechnaya_smena_save_v1';
 
+  function getTodayKey() {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  function getYesterdayKey() {
+    const d = new Date(Date.now() - 86400000);
+    return d.toISOString().slice(0, 10);
+  }
+
+  function getWeekKey(date = new Date()) {
+    const d = new Date(Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()));
+    const dayNum = d.getUTCDay() || 7;
+    d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+    const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+    const weekNo = Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+    return `${d.getUTCFullYear()}-W${String(weekNo).padStart(2, '0')}`;
+  }
+
   const DEFAULT_STATE = {
     clientId: '',
     xp: 0,
+    weeklyXp: 0,
+    weekKey: '',
     soundEnabled: true,
     studyMode: false,
     theme: 'night',
     profileName: '',
     profileAvatar: '🧑‍⚕️',
-    friends: [],        // Реальные друзья, добавленные по коду/ссылке
+    friends: [],
+    streak: 0,
+    lastPlayDate: '',
+    dailyCompletedDate: '',
+    dailyResult: null,   // { date, correct, total, timeSec, xp }
+    recentDuels: [],     // ['ABC123', ...]
     totalAnswered: 0,
     totalCorrect: 0,
     bestStreak: 0,
     blitzBest: 0,
-    shiftStars: {},     // { shift_1: 3, ... }
-    masteredDrugs: [],  // ['enalapril', ...]
-    mistakes: [],       // ['warfarin', ...]
+    shiftStars: {},
+    masteredDrugs: [],
+    mistakes: [],
     safetySolved: 0
   };
 
@@ -4833,23 +5128,37 @@ window.STORAGE = (function () {
   }
 
   function normalize(parsed) {
-    return {
+    const curWeek = getWeekKey();
+    const base = {
       ...clone(DEFAULT_STATE),
       ...(parsed || {}),
       shiftStars: { ...((parsed && parsed.shiftStars) || {}) },
       masteredDrugs: Array.isArray(parsed && parsed.masteredDrugs) ? parsed.masteredDrugs : [],
       mistakes: Array.isArray(parsed && parsed.mistakes) ? parsed.mistakes : [],
-      friends: Array.isArray(parsed && parsed.friends) ? parsed.friends : []
+      friends: Array.isArray(parsed && parsed.friends) ? parsed.friends : [],
+      recentDuels: Array.isArray(parsed && parsed.recentDuels) ? parsed.recentDuels.slice(0, 8) : []
     };
+    // Сбрасываем недельный XP при наступлении новой недели
+    if (base.weekKey !== curWeek) {
+      base.weekKey = curWeek;
+      base.weeklyXp = 0;
+    }
+    // Проверяем, не сгорел ли стрик (если последний вход был раньше вчерашнего дня)
+    const today = getTodayKey();
+    const yesterday = getYesterdayKey();
+    if (base.lastPlayDate && base.lastPlayDate !== today && base.lastPlayDate !== yesterday) {
+      base.streak = 0;
+    }
+    return base;
   }
 
   function loadLocal() {
     try {
       const raw = localStorage.getItem(KEY);
-      if (!raw) return clone(DEFAULT_STATE);
+      if (!raw) return normalize(DEFAULT_STATE);
       return normalize(JSON.parse(raw));
     } catch (e) {
-      return clone(DEFAULT_STATE);
+      return normalize(DEFAULT_STATE);
     }
   }
 
@@ -4858,20 +5167,30 @@ window.STORAGE = (function () {
     try {
       localStorage.setItem(KEY, serialized);
     } catch (e) {}
-    // Бесплатная облачная синхронизация Telegram (ограничение значения 4096 байт — компактно влезаем!)
     if (window.TG_BRIDGE && serialized.length <= 4000) {
       window.TG_BRIDGE.cloudSet(KEY, serialized);
     }
   }
 
-  // Подтягиваем прогресс из Telegram CloudStorage при запуске мини-приложения
+  function touchDailyActivity() {
+    const today = getTodayKey();
+    const yesterday = getYesterdayKey();
+    if (state.lastPlayDate === today) return;
+    if (state.lastPlayDate === yesterday) {
+      state.streak = (Number(state.streak) || 0) + 1;
+    } else {
+      state.streak = 1;
+    }
+    state.lastPlayDate = today;
+  }
+
   function syncFromTelegram(onUpdated) {
     if (!window.TG_BRIDGE) return;
     window.TG_BRIDGE.cloudGet(KEY, raw => {
       if (!raw) return;
       try {
         const cloud = normalize(JSON.parse(raw));
-        // Объединяем локальный и облачный прогресс (берём лучший результат)
+        const curWeek = getWeekKey();
         const mergedStars = { ...cloud.shiftStars };
         Object.keys(state.shiftStars).forEach(k => {
           mergedStars[k] = Math.max(mergedStars[k] || 0, state.shiftStars[k] || 0);
@@ -4883,10 +5202,20 @@ window.STORAGE = (function () {
         [...cloud.friends, ...state.friends].forEach(f => {
           if (f && f.id) friendsMap.set(f.id, f);
         });
+        const mergedDuels = [...new Set([...state.recentDuels, ...cloud.recentDuels])].slice(0, 8);
 
-        state = {
+        state = normalize({
           ...state,
           xp: Math.max(state.xp, cloud.xp),
+          weeklyXp: Math.max(
+            state.weekKey === curWeek ? state.weeklyXp : 0,
+            cloud.weekKey === curWeek ? cloud.weeklyXp : 0
+          ),
+          weekKey: curWeek,
+          streak: Math.max(state.streak || 0, cloud.streak || 0),
+          lastPlayDate: state.lastPlayDate > cloud.lastPlayDate ? state.lastPlayDate : cloud.lastPlayDate,
+          dailyCompletedDate: state.dailyCompletedDate > cloud.dailyCompletedDate ? state.dailyCompletedDate : cloud.dailyCompletedDate,
+          dailyResult: (state.dailyResult && state.dailyResult.date === getTodayKey()) ? state.dailyResult : cloud.dailyResult,
           totalAnswered: Math.max(state.totalAnswered, cloud.totalAnswered),
           totalCorrect: Math.max(state.totalCorrect, cloud.totalCorrect),
           bestStreak: Math.max(state.bestStreak, cloud.bestStreak),
@@ -4895,8 +5224,9 @@ window.STORAGE = (function () {
           shiftStars: mergedStars,
           masteredDrugs: mergedMastered,
           mistakes: mergedMistakes,
-          friends: Array.from(friendsMap.values())
-        };
+          friends: Array.from(friendsMap.values()),
+          recentDuels: mergedDuels
+        });
         try {
           localStorage.setItem(KEY, JSON.stringify(state));
         } catch (e) {}
@@ -4917,13 +5247,24 @@ window.STORAGE = (function () {
     get() {
       return state;
     },
+    getTodayKey,
+    getWeekKey,
     getClientId,
     syncFromTelegram,
     addXp(amount) {
-      state.xp += Math.max(0, Math.round(amount));
+      const add = Math.max(0, Math.round(amount));
+      const curWeek = getWeekKey();
+      if (state.weekKey !== curWeek) {
+        state.weekKey = curWeek;
+        state.weeklyXp = 0;
+      }
+      state.xp += add;
+      state.weeklyXp += add;
+      touchDailyActivity();
       save();
     },
     recordAnswer(drugId, isCorrect, isSafetyCase) {
+      touchDailyActivity();
       state.totalAnswered += 1;
       if (isCorrect) {
         state.totalCorrect += 1;
@@ -4939,6 +5280,22 @@ window.STORAGE = (function () {
           state.mistakes.push(drugId);
         }
       }
+      save();
+    },
+    recordDailyShift(correct, total, timeSec, xp) {
+      touchDailyActivity();
+      const today = getTodayKey();
+      state.dailyCompletedDate = today;
+      const prev = state.dailyResult && state.dailyResult.date === today ? state.dailyResult : null;
+      if (!prev || correct > prev.correct || (correct === prev.correct && timeSec < prev.timeSec)) {
+        state.dailyResult = { date: today, correct, total, timeSec, xp };
+      }
+      save();
+      return state.dailyResult;
+    },
+    addRecentDuel(code) {
+      if (!code) return;
+      state.recentDuels = [code, ...state.recentDuels.filter(c => c !== code)].slice(0, 8);
       save();
     },
     updateBestStreak(streak) {
@@ -5003,7 +5360,7 @@ window.STORAGE = (function () {
       save();
     },
     reset() {
-      state = clone(DEFAULT_STATE);
+      state = normalize(DEFAULT_STATE);
       try {
         localStorage.removeItem(KEY);
       } catch (e) {}
@@ -5026,17 +5383,53 @@ window.STORAGE = (function () {
   const CAT_MAP = Object.fromEntries(CATEGORIES.map(c => [c.id, c]));
 
   // ---------------- УТИЛИТЫ ----------------
-  function shuffle(arr) {
+  function shuffle(arr, rng = Math.random) {
     const copy = arr.slice();
     for (let i = copy.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
+      const j = Math.floor(rng() * (i + 1));
       [copy[i], copy[j]] = [copy[j], copy[i]];
     }
     return copy;
   }
 
-  function pickRandom(arr) {
-    return arr[Math.floor(Math.random() * arr.length)];
+  function pickRandom(arr, rng = Math.random) {
+    return arr[Math.floor(rng() * arr.length)];
+  }
+
+  // Детерминированный ГСЧ (mulberry32) для одинаковых вопросов в «Смене дня» и PvP-дуэлях
+  function createRng(seedNum) {
+    let a = (Number(seedNum) >>> 0) || 1;
+    return function () {
+      a |= 0;
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function stringToSeed(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+
+  function formatDuration(sec) {
+    const s = Math.max(0, Math.round(sec));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return `${m}:${String(r).padStart(2, '0')}`;
+  }
+
+  function pluralDays(n) {
+    const mod10 = n % 10;
+    const mod100 = n % 100;
+    if (mod10 === 1 && mod100 !== 11) return `${n} день`;
+    if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return `${n} дня`;
+    return `${n} дней`;
   }
 
   function $(id) {
@@ -5048,6 +5441,9 @@ window.STORAGE = (function () {
 
   // Состояние смены
   let shiftSession = null;
+  let shiftTimerId = null;
+  let activeDuelData = null;
+  let pendingDuelInvite = null;
 
   // Состояние блица
   let blitzMode = 'mixed';
@@ -5064,12 +5460,22 @@ window.STORAGE = (function () {
   let refSearch = '';
 
   // ---------------- НАВИГАЦИЯ И ВЕРХНЯЯ ПАНЕЛЬ ----------------
+  function stopShiftTimer() {
+    if (shiftTimerId) {
+      clearInterval(shiftTimerId);
+      shiftTimerId = null;
+    }
+  }
+
   function showView(viewId) {
     // Если уходим из блица, останавливаем таймер
     if (activeView === 'blitz' && viewId !== 'blitz' && blitzSession && blitzSession.timerId) {
       clearInterval(blitzSession.timerId);
       blitzSession = null;
       resetBlitzUI();
+    }
+    if (activeView === 'play-shift' && viewId !== 'play-shift') {
+      stopShiftTimer();
     }
 
     activeView = viewId;
@@ -5138,6 +5544,24 @@ window.STORAGE = (function () {
     $('homeMasteredCount').textContent = `${masteredCount} / ${totalDrugs}`;
     $('homeMasteredBar').style.width = `${pct}%`;
 
+    // Карточка «Смена дня» и стрик
+    const today = STORAGE.getTodayKey();
+    const streak = Number(st.streak) || 0;
+    $('homeStreakPill').textContent = streak > 0
+      ? `🔥 ${pluralDays(streak)} подряд`
+      : '🔥 Начни серию дней!';
+    const prettyDate = new Date().toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' });
+    $('dailyDateLabel').textContent = prettyDate;
+
+    const doneToday = st.dailyResult && st.dailyResult.date === today;
+    if (doneToday) {
+      $('dailyCardDesc').textContent = `✅ Сегодня пройдена: ${st.dailyResult.correct}/${st.dailyResult.total} за ${st.dailyResult.timeSec}с! Можно сыграть ещё раз и улучшить время.`;
+      $('startDailyBtn').textContent = '🔄 Улучшить результат';
+    } else {
+      $('dailyCardDesc').textContent = 'Одинаковые 7 сложных пациентов для всех участников Telegram. Попадите в «Топ дня»!';
+      $('startDailyBtn').textContent = '🔥 Пройти смену дня';
+    }
+
     const mistakesCount = st.mistakes.length;
     $('mistakesCountBadge').textContent = String(mistakesCount);
     $('mistakesDrillBtn').disabled = mistakesCount === 0;
@@ -5182,16 +5606,15 @@ window.STORAGE = (function () {
   }
 
   // ---------------- ГЕНЕРАЦИЯ ВОПРОСОВ СМЕНЫ ----------------
-  function buildDrugQuestion(drug, pool) {
-    const patient = pickRandom(PATIENT_NAMES);
-    // Выбираем тип задания: по назначению / по классу / по клиническому описанию
-    const roll = Math.random();
+  function buildDrugQuestion(drug, pool, rng = Math.random) {
+    const patient = pickRandom(PATIENT_NAMES, rng);
+    const roll = rng();
     let taskType = 'По назначению';
     let prompt = '';
 
     if (roll < 0.45 && drug.patientPrompts && drug.patientPrompts.length > 0) {
       taskType = 'Запрос пациента';
-      prompt = pickRandom(drug.patientPrompts);
+      prompt = pickRandom(drug.patientPrompts, rng);
     } else if (roll < 0.75) {
       taskType = 'Фарм. класс и механизм';
       prompt = `Врач назначил препарат класса «${drug.drugClass}». ${drug.mechanism} Какой препарат нужно выдать?`;
@@ -5201,14 +5624,13 @@ window.STORAGE = (function () {
       prompt = `Пациенту требуется препарат по показаниям: «${indList}». Известно, что это ${drug.drugClass.toLowerCase()}. Что вы выберете на полке?`;
     }
 
-    // Подбираем 3 дистрактора (предпочтительно из того же пула, чтобы было интересно)
-    let distractors = shuffle(pool.filter(d => d.id !== drug.id)).slice(0, 3);
+    let distractors = shuffle(pool.filter(d => d.id !== drug.id), rng).slice(0, 3);
     if (distractors.length < 3) {
-      const extra = shuffle(DRUGS.filter(d => d.id !== drug.id && !distractors.some(x => x.id === d.id)));
+      const extra = shuffle(DRUGS.filter(d => d.id !== drug.id && !distractors.some(x => x.id === d.id)), rng);
       distractors = distractors.concat(extra.slice(0, 3 - distractors.length));
     }
 
-    const options = shuffle([drug, ...distractors]);
+    const options = shuffle([drug, ...distractors], rng);
     return {
       isSafety: false,
       patientName: patient.name,
@@ -5222,12 +5644,12 @@ window.STORAGE = (function () {
     };
   }
 
-  function buildSafetyQuestion(safetyCase) {
+  function buildSafetyQuestion(safetyCase, rng = Math.random) {
     const correctDrug = DRUG_MAP[safetyCase.correctDrugId];
     const distractors = safetyCase.distractorIds
       .map(id => DRUG_MAP[id])
       .filter(Boolean);
-    const options = shuffle([correctDrug, ...distractors]);
+    const options = shuffle([correctDrug, ...distractors], rng);
 
     return {
       isSafety: true,
@@ -5243,11 +5665,24 @@ window.STORAGE = (function () {
     };
   }
 
-  function startShift(shiftConfig, mode = 'campaign') {
+  function buildSeededQuestions(seedNum, totalCount = 7) {
+    const rng = createRng(seedNum);
+    const safetyPick = shuffle(SAFETY_CASES, rng).slice(0, 2);
+    const drugPick = shuffle(DRUGS, rng).slice(0, Math.max(1, totalCount - safetyPick.length));
+    const qs = [
+      ...drugPick.map(d => buildDrugQuestion(d, DRUGS, rng)),
+      ...safetyPick.map(sc => buildSafetyQuestion(sc, rng))
+    ];
+    return shuffle(qs, rng);
+  }
+
+  function startShift(shiftConfig, mode = 'campaign', extra = null) {
+    stopShiftTimer();
     const st = STORAGE.get();
     let pool = [];
     let questions = [];
 
+    let activeDuelSeed = null;
     if (mode === 'campaign') {
       pool = DRUGS.filter(d => shiftConfig.categories.includes(d.category));
       const safetyPool = shiftConfig.includeSafety
@@ -5258,7 +5693,6 @@ window.STORAGE = (function () {
       const regularCount = Math.max(1, shiftConfig.patientsCount - safetyToUse.length);
       const chosenDrugs = shuffle(pool).slice(0, regularCount);
 
-      // Если препаратов меньше нужного, добираем повторами
       while (chosenDrugs.length < regularCount) {
         chosenDrugs.push(pickRandom(pool));
       }
@@ -5274,8 +5708,15 @@ window.STORAGE = (function () {
       if (mistakeDrugs.length === 0) return;
       pool = DRUGS;
       questions = shuffle(mistakeDrugs).map(d => buildDrugQuestion(d, DRUGS));
+    } else if (mode === 'daily') {
+      const today = STORAGE.getTodayKey();
+      questions = buildSeededQuestions(stringToSeed(`daily_${today}`), 7);
+    } else if (mode === 'duel') {
+      activeDuelSeed = (extra && extra.seed) ? Number(extra.seed) : (Math.floor(Math.random() * 99999999) + 1);
+      questions = buildSeededQuestions(activeDuelSeed, 7);
     }
 
+    const isCompetitive = mode === 'daily' || mode === 'duel';
     shiftSession = {
       mode,
       config: shiftConfig,
@@ -5286,13 +5727,29 @@ window.STORAGE = (function () {
       xpEarned: 0,
       streak: 0,
       bestStreak: 0,
-      hearts: st.studyMode ? Infinity : 3,
+      hearts: (st.studyMode || isCompetitive) ? Infinity : 3,
       maxHearts: 3,
-      studyMode: Boolean(st.studyMode),
+      studyMode: Boolean(st.studyMode) || isCompetitive,
+      startedAt: Date.now(),
+      duelSeed: activeDuelSeed,
+      duelCode: mode === 'duel' && extra && extra.code ? extra.code : null,
       locked: false,
       usedHint: false,
       sessionMistakes: []
     };
+
+    const timerChip = $('hudTimerChip');
+    if (isCompetitive) {
+      timerChip.classList.remove('hidden');
+      timerChip.textContent = '⏱ 0:00';
+      shiftTimerId = setInterval(() => {
+        if (!shiftSession) return;
+        const sec = Math.floor((Date.now() - shiftSession.startedAt) / 1000);
+        timerChip.textContent = `⏱ ${formatDuration(sec)}`;
+      }, 500);
+    } else {
+      timerChip.classList.add('hidden');
+    }
 
     showView('play-shift');
     renderCurrentPatient();
@@ -5506,7 +5963,9 @@ window.STORAGE = (function () {
   }
 
   function finishShift(failedByHearts) {
+    stopShiftTimer();
     const s = shiftSession;
+    const elapsedSec = Math.max(1, Math.round((Date.now() - (s.startedAt || Date.now())) / 1000));
     const accuracy = s.answeredCount > 0 ? Math.round((s.correctCount / s.answeredCount) * 100) : 0;
 
     let stars = 0;
@@ -5520,32 +5979,50 @@ window.STORAGE = (function () {
       STORAGE.setShiftStars(s.config.id, stars);
     }
 
-    if (stars >= 2 || (s.mode === 'endless' && s.correctCount >= 5)) {
+    let dailyPayload = null;
+    if (s.mode === 'daily') {
+      dailyPayload = STORAGE.recordDailyShift(s.correctCount, s.answeredCount, elapsedSec, s.xpEarned);
+    }
+
+    if (stars >= 2 || (s.mode === 'endless' && s.correctCount >= 5) || s.mode === 'duel') {
       SOUND.victory();
     }
 
     $('summaryStars').textContent = failedByHearts
       ? '💔'
-      : stars === 3 ? '⭐⭐⭐' : stars === 2 ? '⭐⭐☆' : stars === 1 ? '⭐☆☆' : '☆☆☆';
+      : s.mode === 'duel'
+        ? '⚔️🏆⚔️'
+        : stars === 3 ? '⭐⭐⭐' : stars === 2 ? '⭐⭐☆' : stars === 1 ? '⭐☆☆' : '☆☆☆';
 
     $('summaryTitle').textContent = failedByHearts
       ? 'Смена прервана (закончились жизни)'
-      : s.mode === 'endless'
-        ? 'Бесконечная смена завершена!'
-        : s.mode === 'mistakes'
-          ? 'Работа над ошибками завершена!'
-          : 'Смена успешно завершена!';
+      : s.mode === 'daily'
+        ? `🔥 Смена дня пройдена за ${elapsedSec}с!`
+        : s.mode === 'duel'
+          ? `⚔️ Дуэль завершена за ${elapsedSec}с!`
+          : s.mode === 'endless'
+            ? 'Бесконечная смена завершена!'
+            : s.mode === 'mistakes'
+              ? 'Работа над ошибками завершена!'
+              : 'Смена успешно завершена!';
 
-    $('summarySubtitle').textContent = accuracy >= 90
-      ? 'Блестящее знание фармакологии! Пациенты в надёжных руках.'
-      : accuracy >= 70
-        ? 'Хороший результат! Пара повторений — и будет 100%.'
-        : 'Не переживайте — включите Учебный режим или повторите карточки в Справочнике.';
+    const stNow = STORAGE.get();
+    $('summarySubtitle').textContent = s.mode === 'daily'
+      ? `Ваш результат записан в «Топ дня»! Текущая серия: 🔥 ${pluralDays(stNow.streak || 1)} подряд.`
+      : s.mode === 'duel'
+        ? 'Отправьте вызов другу в Telegram или обновите таблицу дуэли ниже!'
+        : accuracy >= 90
+          ? 'Блестящее знание фармакологии! Пациенты в надёжных руках.'
+          : accuracy >= 70
+            ? 'Хороший результат! Пара повторений — и будет 100%.'
+            : 'Не переживайте — включите Учебный режим или повторите карточки в Справочнике.';
 
     $('summaryAccuracy').textContent = `${accuracy}%`;
     $('summaryCorrect').textContent = `${s.correctCount} / ${s.answeredCount}`;
     $('summaryXp').textContent = `+${s.xpEarned} XP`;
-    $('summaryBestStreak').textContent = String(s.bestStreak);
+    $('summaryBestStreak').textContent = (s.mode === 'daily' || s.mode === 'duel')
+      ? `${elapsedSec}с`
+      : String(s.bestStreak);
 
     // Ошибки смены
     const mistakesBox = $('summaryMistakesBox');
@@ -5561,6 +6038,17 @@ window.STORAGE = (function () {
       mistakesBox.classList.add('hidden');
     }
 
+    // Блок PvP-дуэли
+    const duelBox = $('duelResultBox');
+    if (s.mode === 'duel') {
+      duelBox.classList.remove('hidden');
+      $('duelResultCode').textContent = s.duelCode ? `#${s.duelCode}` : 'создаём...';
+      $('duelParticipantsList').innerHTML = '<p style="color:var(--text-muted);font-size:0.85rem;">⏳ Сохраняем результат дуэли на сервер...</p>';
+      finalizeDuelResult(s, elapsedSec);
+    } else {
+      duelBox.classList.add('hidden');
+    }
+
     // Кнопка следующей смены
     const nextBtn = $('summaryNextShiftBtn');
     if (s.mode === 'campaign') {
@@ -5571,6 +6059,10 @@ window.STORAGE = (function () {
       } else {
         nextBtn.classList.add('hidden');
       }
+    } else if (s.mode === 'daily') {
+      nextBtn.classList.remove('hidden');
+      nextBtn.textContent = '🔥 Открыть Топ дня →';
+      nextBtn.onclick = () => openLeaderboardTab('daily');
     } else {
       nextBtn.classList.add('hidden');
     }
@@ -5578,6 +6070,8 @@ window.STORAGE = (function () {
     $('summaryReplayBtn').onclick = () => {
       if (s.mode === 'mistakes' && STORAGE.get().mistakes.length === 0) {
         showView('shifts');
+      } else if (s.mode === 'duel') {
+        startShift({ id: 'duel', title: '⚔️ Новая дуэль PvP' }, 'duel');
       } else {
         startShift(s.config, s.mode);
       }
@@ -5586,7 +6080,9 @@ window.STORAGE = (function () {
     $('summaryShareBtn').onclick = () => {
       if (TG) TG.haptic('light');
       const starText = failedByHearts ? '💔' : '⭐'.repeat(stars);
-      const msg = `💊 Аптечная Смена — ${s.config.title}\nРезультат: ${starText} Точность ${accuracy}% (${s.correctCount}/${s.answeredCount}), +${s.xpEarned} XP!\nПопробуй побить мой результат по фармакологии!`;
+      const msg = s.mode === 'daily'
+        ? `🔥 Смена дня в «Аптечной Смене» (${STORAGE.getTodayKey()}):\nРезультат: ${s.correctCount}/${s.answeredCount} за ${elapsedSec}с • Серия: 🔥 ${pluralDays(STORAGE.get().streak || 1)}!\nПопробуй обогнать меня в @Phharmacy_bot!`
+        : `💊 Аптечная Смена — ${s.config.title}\nРезультат: ${starText} Точность ${accuracy}% (${s.correctCount}/${s.answeredCount}), +${s.xpEarned} XP!\nПопробуй побить мой результат в @Phharmacy_bot!`;
       const shared = TG && TG.shareText(msg);
       if (!shared) {
         $('summaryShareBtn').textContent = '✅ Скопировано!';
@@ -5594,7 +6090,7 @@ window.STORAGE = (function () {
       }
     };
 
-    syncLeaderboard(true, false);
+    syncLeaderboard(true, false, dailyPayload);
     showView('shift-summary');
   }
 
@@ -6207,13 +6703,20 @@ window.STORAGE = (function () {
   }
 
   let globalPlayers = [];
+  let dailyPlayers = [];
   let globalSyncState = 'idle'; // 'idle' | 'loading' | 'online' | 'offline'
+  let telegramOnlyNotice = false;
   let profileSyncTimer = null;
 
   function getMyPlayerId() {
     const tgUser = TG && TG.getUser();
     if (tgUser && tgUser.id) return `tg_${tgUser.id}`;
     return STORAGE.getClientId();
+  }
+
+  function isRealTelegramUser() {
+    const tgUser = TG && TG.getUser();
+    return Boolean(tgUser && tgUser.id);
   }
 
   function getMyPlayerPayload() {
@@ -6227,6 +6730,9 @@ window.STORAGE = (function () {
       avatar: st.profileAvatar || '🧑‍⚕️',
       isTelegram: Boolean(tgUser && tgUser.id),
       xp: st.xp,
+      weeklyXp: st.weeklyXp || 0,
+      weekKey: st.weekKey || STORAGE.getWeekKey(),
+      streak: st.streak || 0,
       blitz: st.blitzBest,
       acc,
       mastered: st.masteredDrugs.length
@@ -6241,16 +6747,19 @@ window.STORAGE = (function () {
       el.textContent = '⏳ Синхронизация с участниками Telegram...';
     } else if (globalSyncState === 'online') {
       el.classList.add('is-online');
-      el.textContent = `🟢 Онлайн-рейтинг Telegram • Игроков: ${globalPlayers.length}`;
+      const suffix = (!isRealTelegramUser() || telegramOnlyNotice)
+        ? ' • Откройте через @Phharmacy_bot, чтобы попасть в таблицу'
+        : '';
+      el.textContent = `🟢 Только Telegram-аккаунты • Участников: ${globalPlayers.length}${suffix}`;
     } else if (globalSyncState === 'offline') {
       el.classList.add('is-offline');
-      el.textContent = '📡 Локальный режим (подключите GitHub → Netlify для общего сервера)';
+      el.textContent = '📡 Локальный режим (нет связи с сервером)';
     } else {
       el.textContent = '⏳ Подключение к рейтингу...';
     }
   }
 
-  async function syncLeaderboard(pushMine = true, forceOverwrite = false) {
+  async function syncLeaderboard(pushMine = true, forceOverwrite = false, dailyResult = null) {
     if (window.location.protocol === 'file:') {
       globalSyncState = 'offline';
       updateSyncStatusUI();
@@ -6260,19 +6769,21 @@ window.STORAGE = (function () {
     updateSyncStatusUI();
 
     try {
+      const today = STORAGE.getTodayKey();
       let res;
       if (pushMine) {
-        res = await fetch('/api/leaderboard', {
+        res = await fetch(`/api/leaderboard?date=${encodeURIComponent(today)}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             initData: TG && typeof TG.getInitData === 'function' ? TG.getInitData() : '',
             player: getMyPlayerPayload(),
+            dailyResult,
             forceOverwrite
           })
         });
       } else {
-        res = await fetch('/api/leaderboard', { method: 'GET' });
+        res = await fetch(`/api/leaderboard?date=${encodeURIComponent(today)}`, { method: 'GET' });
       }
 
       if (!res.ok) {
@@ -6284,6 +6795,8 @@ window.STORAGE = (function () {
       const data = await res.json();
       if (data && data.ok && Array.isArray(data.players)) {
         globalPlayers = data.players;
+        dailyPlayers = Array.isArray(data.daily) ? data.daily : [];
+        telegramOnlyNotice = Boolean(data.telegramOnlyNotice);
         globalSyncState = 'online';
       } else {
         globalSyncState = 'offline';
@@ -6301,19 +6814,205 @@ window.STORAGE = (function () {
   function scheduleProfileSync() {
     if (profileSyncTimer) clearTimeout(profileSyncTimer);
     profileSyncTimer = setTimeout(() => {
-      syncLeaderboard(true, false);
+      syncLeaderboard(true, false, null);
     }, 650);
+  }
+
+  function openLeaderboardTab(mode) {
+    lbMode = mode;
+    showView('stats');
+    // Активируем вкладку «Рейтинг» в профиле и нужный режим
+    document.querySelectorAll('[data-profile-tab]').forEach(b => b.classList.toggle('active', b.dataset.profileTab === 'rating'));
+    $('profileRatingPanel').classList.remove('hidden');
+    $('profileThemesPanel').classList.add('hidden');
+    $('profileProgressPanel').classList.add('hidden');
+    document.querySelectorAll('[data-lb-mode]').forEach(b => b.classList.toggle('active', b.dataset.lbMode === mode));
+    renderLeaderboard();
+  }
+
+  // ---------------- PVP-ДУЭЛИ С ДРУЗЬЯМИ ----------------
+  function renderDuelScorecard(duel) {
+    activeDuelData = duel;
+    const myId = getMyPlayerId();
+    $('duelResultCode').textContent = `#${duel.code}`;
+    const list = Array.isArray(duel.participants) ? duel.participants : [];
+    const box = $('duelParticipantsList');
+
+    if (list.length <= 1) {
+      $('duelResultHint').textContent = 'Вы первый завершили дуэль! Отправьте код или ссылку другу — он пройдёт те же 7 вопросов.';
+    } else {
+      const winner = list[0];
+      $('duelResultHint').textContent = winner.id === myId
+        ? `👑 Вы лидируете в дуэли (${winner.correct}/${winner.total} за ${winner.timeSec}с)!`
+        : `🏆 Лидер дуэли: ${winner.name} (${winner.correct}/${winner.total} за ${winner.timeSec}с)`;
+    }
+
+    box.innerHTML = list.map((p, idx) => {
+      const pos = idx + 1;
+      const medal = pos === 1 ? '🥇' : pos === 2 ? '🥈' : pos === 3 ? '🥉' : `#${pos}`;
+      const isMe = p.id === myId;
+      const userTag = p.username ? ` <span class="lb-tg-badge">@${escapeHtml(p.username)}</span>` : '';
+      return `
+        <div class="lb-row ${pos === 1 ? 'top-1' : ''} ${isMe ? 'is-me' : ''}">
+          <div class="lb-rank">${medal}</div>
+          <div class="lb-avatar">${p.avatar || '🧑‍⚕️'}</div>
+          <div class="lb-info">
+            <div class="lb-name">${escapeHtml(p.name)}${userTag} ${isMe ? '<span class="lb-me-tag">ВЫ</span>' : ''}</div>
+            <div class="lb-meta">⏱ ${p.timeSec} сек • +${p.xp} XP</div>
+          </div>
+          <div class="lb-score">
+            <strong>${p.correct} / ${p.total}</strong>
+            <span>верно</span>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  async function finalizeDuelResult(s, elapsedSec) {
+    const myPayload = getMyPlayerPayload();
+    const entry = {
+      id: myPayload.id,
+      name: myPayload.name,
+      username: myPayload.username,
+      avatar: myPayload.avatar,
+      correct: s.correctCount,
+      total: s.answeredCount || 7,
+      timeSec: elapsedSec,
+      xp: s.xpEarned
+    };
+
+    if (window.location.protocol === 'file:') {
+      renderDuelScorecard({
+        code: 'LOCAL',
+        seed: s.duelSeed,
+        participants: [entry]
+      });
+      $('duelResultHint').textContent = 'Локальный режим — откройте игру в @Phharmacy_bot, чтобы отправлять дуэли друзьям!';
+      return;
+    }
+
+    try {
+      const isJoin = Boolean(s.duelCode);
+      const res = await fetch('/api/duel', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(
+          isJoin
+            ? { action: 'submit', code: s.duelCode, entry }
+            : { action: 'create', seed: s.duelSeed, entry }
+        )
+      });
+      const data = await res.json();
+      if (data && data.ok && data.duel) {
+        STORAGE.addRecentDuel(data.duel.code);
+        renderDuelScorecard(data.duel);
+      } else {
+        $('duelParticipantsList').innerHTML = '<p style="color:var(--accent-red);font-size:0.85rem;">Не удалось сохранить дуэль на сервере.</p>';
+      }
+    } catch (e) {
+      $('duelParticipantsList').innerHTML = '<p style="color:var(--accent-red);font-size:0.85rem;">Ошибка сети при сохранении дуэли.</p>';
+    }
+  }
+
+  async function fetchAndPromptDuel(rawCode, autoStart = false) {
+    const code = String(rawCode || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    const msgEl = $('duelHomeMsg');
+    if (code.length < 4) {
+      if (msgEl) {
+        msgEl.textContent = 'Введите 6-значный код дуэли';
+        msgEl.classList.remove('hidden');
+      }
+      return;
+    }
+    if (msgEl) msgEl.classList.add('hidden');
+
+    try {
+      const res = await fetch(`/api/duel?code=${encodeURIComponent(code)}`);
+      const data = await res.json();
+      if (!res.ok || !data || !data.ok || !data.duel) {
+        if (msgEl) {
+          msgEl.textContent = 'Дуэль с таким кодом не найдена';
+          msgEl.classList.remove('hidden');
+        }
+        SOUND.wrong();
+        return;
+      }
+
+      const duel = data.duel;
+      if (autoStart) {
+        startShift(
+          { id: `duel_${duel.code}`, title: `⚔️ Дуэль #${duel.code}` },
+          'duel',
+          { seed: duel.seed, code: duel.code }
+        );
+      } else {
+        pendingDuelInvite = duel;
+        const creator = duel.creator || (duel.participants && duel.participants[0]);
+        $('duelModalTitle').textContent = `⚔️ Вызов на дуэль #${duel.code}`;
+        $('duelModalDesc').textContent = creator
+          ? `${creator.avatar || '🧑‍⚕️'} ${creator.name} прошёл 7 вопросов с результатом ${creator.correct}/${creator.total} за ${creator.timeSec}с. Сможете лучше?`
+          : 'Вам бросили вызов на 7 одинаковых вопросов по фармакологии!';
+        $('duelInviteModal').classList.remove('hidden');
+      }
+    } catch (e) {
+      if (msgEl) {
+        msgEl.textContent = 'Нет соединения с сервером дуэлей';
+        msgEl.classList.remove('hidden');
+      }
+    }
+  }
+
+  function checkIncomingDuelParam() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      let duelCode = params.get('duel') || '';
+      if (!duelCode && TG && typeof TG.getStartParam === 'function') {
+        const sp = TG.getStartParam();
+        if (sp && sp.toLowerCase().startsWith('duel_')) {
+          duelCode = sp.slice(5);
+        }
+      }
+      if (duelCode) {
+        fetchAndPromptDuel(duelCode, false);
+      }
+    } catch (e) {}
   }
 
   function buildLeaderboardEntries(mode) {
     const st = STORAGE.get();
     const myPayload = getMyPlayerPayload();
     const myId = myPayload.id;
+    const isTg = isRealTelegramUser();
 
-    // Объединяем: реальные игроки с онлайн-сервера + ваш профиль + вручную добавленные друзья (без ботов!)
+    // Особая вкладка «🔥 Топ дня» (результаты Смены дня)
+    if (mode === 'daily') {
+      const byId = new Map();
+      dailyPlayers.forEach(p => {
+        if (p && p.id) byId.set(p.id, { ...p, isMe: p.id === myId, isDaily: true });
+      });
+      if (isTg && st.dailyResult && st.dailyResult.date === STORAGE.getTodayKey() && !byId.has(myId)) {
+        byId.set(myId, {
+          ...st.dailyResult,
+          id: myId,
+          name: myPayload.name,
+          username: myPayload.username,
+          avatar: myPayload.avatar,
+          isTelegram: true,
+          streak: st.streak || 1,
+          isMe: true,
+          isDaily: true
+        });
+      }
+      return Array.from(byId.values()).sort(
+        (a, b) => (b.correct - a.correct) || (a.timeSec - b.timeSec) || (b.xp - a.xp)
+      );
+    }
+
+    // Вкладки «Общий», «За неделю», «Блиц» — ТОЛЬКО реальные Telegram-участники + добавленные друзья
     const byId = new Map();
     globalPlayers.forEach(p => {
-      if (p && p.id) {
+      if (p && p.id && String(p.id).startsWith('tg_')) {
         byId.set(p.id, { ...p, isMe: p.id === myId, isGlobal: true });
       }
     });
@@ -6325,12 +7024,15 @@ window.STORAGE = (function () {
       }
     });
 
-    // Всегда показываем актуальные данные самого игрока
-    byId.set(myId, { ...myPayload, isMe: true });
+    // В общем рейтинге Telegram показываем себя, если мы в Telegram ИЛИ если сервер офлайн
+    if (isTg || globalSyncState !== 'online') {
+      byId.set(myId, { ...myPayload, isMe: true });
+    }
 
     const list = Array.from(byId.values());
     list.sort((a, b) => {
       if (mode === 'blitz') return (b.blitz - a.blitz) || (b.xp - a.xp);
+      if (mode === 'weekly') return ((b.weeklyXp || 0) - (a.weeklyXp || 0)) || (b.xp - a.xp);
       return (b.xp - a.xp) || (b.mastered - a.mastered);
     });
     return list;
@@ -6340,9 +7042,8 @@ window.STORAGE = (function () {
     updateSyncStatusUI();
     const entries = buildLeaderboardEntries(lbMode);
     const myIdx = entries.findIndex(e => e.isMe);
-    const myRank = myIdx + 1;
+    const myRank = myIdx >= 0 ? myIdx + 1 : null;
 
-    // Обновляем строку в шапке профиля
     const st = STORAGE.get();
     let currentRank = RANKS[0];
     for (const r of RANKS) {
@@ -6350,46 +7051,95 @@ window.STORAGE = (function () {
     }
     const rankLine = $('profileRankLine');
     if (rankLine) {
-      rankLine.textContent = `${currentRank.badge} ${currentRank.title} • Рейтинг: #${myRank} из ${entries.length}`;
+      const streakTxt = st.streak > 0 ? ` • 🔥 ${pluralDays(st.streak)}` : '';
+      rankLine.textContent = myRank
+        ? `${currentRank.badge} ${currentRank.title} • Рейтинг: #${myRank} из ${entries.length}${streakTxt}`
+        : `${currentRank.badge} ${currentRank.title}${streakTxt}`;
     }
 
-    // Баннер расстояния до следующего реального игрока
     const gapEl = $('ratingGapText');
     if (gapEl) {
-      if (entries.length === 1) {
-        gapEl.innerHTML = globalSyncState === 'online'
-          ? `👥 Вы первый реальный игрок в общем рейтинге Telegram! Как только другие откроют бота, они появятся здесь.`
-          : `👥 В таблице <strong>только реальные игроки</strong> (ботов нет). Добавьте друзей по коду ниже или подключите онлайн-сервер.`;
+      if (lbMode === 'daily') {
+        if (entries.length === 0) {
+          gapEl.innerHTML = `🔥 Сегодня ещё никто не прошёл <strong>Смену дня</strong> — станьте первым лидером дня!`;
+        } else if (myIdx === 0) {
+          gapEl.innerHTML = `👑 Вы <strong>#1 в Топе дня</strong> среди ${entries.length} участников Telegram!`;
+        } else if (myIdx > 0) {
+          const above = entries[myIdx - 1];
+          gapEl.innerHTML = `Вы на <strong>#${myRank} месте дня</strong>. Выше вас: <strong>${escapeHtml(above.name)}</strong> (${above.correct}/${above.total} за ${above.timeSec}с).`;
+        } else {
+          gapEl.innerHTML = `🔥 Пройдите <strong>Смену дня</strong> в @Phharmacy_bot, чтобы попасть в сегодняшний Топ дня!`;
+        }
+      } else if (entries.length === 0) {
+        gapEl.innerHTML = `👥 Пока нет участников Telegram в таблице. Откройте бота <strong>@Phharmacy_bot</strong> и станьте #1!`;
+      } else if (myIdx === -1) {
+        gapEl.innerHTML = `✈️ В таблице показаны <strong>только участники Telegram</strong>. Откройте @Phharmacy_bot, чтобы ваш результат попал сюда!`;
+      } else if (entries.length === 1) {
+        gapEl.innerHTML = `👑 Вы первый участник Telegram в рейтинге! Пригласите друзей или бросьте им вызов в ⚔️ Дуэли.`;
       } else if (myIdx === 0) {
-        gapEl.innerHTML = `👑 Вы на <strong>#1 месте</strong> среди всех ${entries.length} участников!`;
+        gapEl.innerHTML = `👑 Вы на <strong>#1 месте</strong> среди всех ${entries.length} участников Telegram!`;
       } else {
         const above = entries[myIdx - 1];
         const myEntry = entries[myIdx];
         const diff = lbMode === 'blitz'
-          ? Math.max(1, above.blitz - myEntry.blitz + 1)
-          : Math.max(1, above.xp - myEntry.xp + 1);
-        const unit = lbMode === 'blitz' ? 'очков в Блице' : 'XP';
+          ? Math.max(1, (above.blitz || 0) - (myEntry.blitz || 0) + 1)
+          : lbMode === 'weekly'
+            ? Math.max(1, (above.weeklyXp || 0) - (myEntry.weeklyXp || 0) + 1)
+            : Math.max(1, (above.xp || 0) - (myEntry.xp || 0) + 1);
+        const unit = lbMode === 'blitz' ? 'очков в Блице' : lbMode === 'weekly' ? 'XP за неделю' : 'XP';
         gapEl.innerHTML = `Вы на <strong>#${myRank} месте</strong>. До <strong>#${myRank - 1} (${escapeHtml(above.name)})</strong> осталось <strong>${diff} ${unit}</strong>!`;
       }
     }
 
     const box = $('leaderboardList');
     if (!box) return;
+    if (entries.length === 0) {
+      box.innerHTML = `<div style="text-align:center; padding: 24px 12px; color: var(--text-muted); font-size: 0.9rem;">Пока пусто — пройдите смену в Telegram, чтобы открыть таблицу!</div>`;
+      return;
+    }
+
     box.innerHTML = entries.map((e, idx) => {
       const pos = idx + 1;
       const medal = pos === 1 ? '🥇' : pos === 2 ? '🥈' : pos === 3 ? '🥉' : `#${pos}`;
       const topCls = pos <= 3 ? `top-${pos}` : '';
-      const league = getLeague(e.xp);
-      const valText = lbMode === 'blitz' ? `${e.blitz} очк.` : `${e.xp} XP`;
-      const subVal = lbMode === 'blitz' ? `${e.xp} XP` : `${e.mastered}/${DRUGS.length} преп.`;
       const userTag = e.username ? ` <span class="lb-tg-badge">@${escapeHtml(e.username)}</span>` : (e.isTelegram ? ' <span class="lb-tg-badge">TG</span>' : '');
+
+      if (lbMode === 'daily') {
+        return `
+          <div class="lb-row ${topCls} ${e.isMe ? 'is-me' : ''}">
+            <div class="lb-rank">${medal}</div>
+            <div class="lb-avatar">${e.avatar || '🧑‍⚕️'}</div>
+            <div class="lb-info">
+              <div class="lb-name">${escapeHtml(e.name)}${userTag} ${e.isMe ? '<span class="lb-me-tag">ВЫ</span>' : ''}</div>
+              <div class="lb-meta">⏱ ${e.timeSec} сек${e.streak > 0 ? ` • 🔥 ${pluralDays(e.streak)}` : ''}</div>
+            </div>
+            <div class="lb-score">
+              <strong>${e.correct} / ${e.total}</strong>
+              <span>+${e.xp} XP</span>
+            </div>
+          </div>
+        `;
+      }
+
+      const league = getLeague(e.xp || 0);
+      const valText = lbMode === 'blitz'
+        ? `${e.blitz || 0} очк.`
+        : lbMode === 'weekly'
+          ? `${e.weeklyXp || 0} XP`
+          : `${e.xp || 0} XP`;
+      const subVal = lbMode === 'blitz'
+        ? `${e.xp || 0} XP`
+        : lbMode === 'weekly'
+          ? `всего ${e.xp || 0} XP`
+          : `${e.mastered || 0}/${DRUGS.length} преп.`;
+      const streakMeta = e.streak > 0 ? ` • 🔥 ${e.streak}д` : '';
       return `
         <div class="lb-row ${topCls} ${e.isMe ? 'is-me' : ''}">
           <div class="lb-rank">${medal}</div>
-          <div class="lb-avatar">${e.avatar}</div>
+          <div class="lb-avatar">${e.avatar || '🧑‍⚕️'}</div>
           <div class="lb-info">
             <div class="lb-name">${escapeHtml(e.name)}${userTag} ${e.isMe ? '<span class="lb-me-tag">ВЫ</span>' : ''}</div>
-            <div class="lb-meta">${league.icon} ${league.name} • Точность ${e.acc}%</div>
+            <div class="lb-meta">${league.icon} ${league.name} • Точность ${e.acc || 0}%${streakMeta}</div>
           </div>
           <div class="lb-score">
             <strong>${valText}</strong>
@@ -6772,6 +7522,91 @@ window.STORAGE = (function () {
       if (e.target === $('themeModalBackdrop')) closeThemeModal();
     });
 
+    // Смена дня и PvP-дуэли
+    $('startDailyBtn').addEventListener('click', () => {
+      SOUND.click();
+      if (TG) TG.haptic('light');
+      startShift({ id: 'daily', title: `🔥 Смена дня (${STORAGE.getTodayKey()})` }, 'daily');
+    });
+
+    $('viewDailyTopBtn').addEventListener('click', () => {
+      SOUND.click();
+      openLeaderboardTab('daily');
+    });
+
+    $('createDuelBtn').addEventListener('click', () => {
+      SOUND.click();
+      if (TG) TG.haptic('light');
+      startShift({ id: 'duel', title: '⚔️ Дуэль с другом (PvP)' }, 'duel');
+    });
+
+    $('joinDuelBtn').addEventListener('click', () => {
+      SOUND.click();
+      fetchAndPromptDuel($('duelCodeInput').value, true);
+    });
+
+    $('duelCodeInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        $('joinDuelBtn').click();
+      }
+    });
+
+    $('duelRefreshBtn').addEventListener('click', async () => {
+      if (!activeDuelData || !activeDuelData.code || activeDuelData.code === 'LOCAL') return;
+      SOUND.click();
+      try {
+        const res = await fetch(`/api/duel?code=${encodeURIComponent(activeDuelData.code)}`);
+        const data = await res.json();
+        if (data && data.ok && data.duel) {
+          renderDuelScorecard(data.duel);
+        }
+      } catch (e) {}
+    });
+
+    $('duelInviteShareBtn').addEventListener('click', () => {
+      if (!activeDuelData || !activeDuelData.code) return;
+      if (TG) TG.haptic('light');
+      const code = activeDuelData.code;
+      const duelUrl = `${window.location.origin}/?duel=${code}`;
+      const myEntry = (activeDuelData.participants || []).find(p => p.id === getMyPlayerId()) || (activeDuelData.participants || [])[0];
+      const scoreTxt = myEntry ? `${myEntry.correct}/${myEntry.total} за ${myEntry.timeSec}с` : '7 вопросов';
+      const msg = `⚔️ Бросаю тебе вызов в «Аптечной Смене»!\nМой результат: ${scoreTxt}.\nПройди точно такие же 7 вопросов!\n\nКод дуэли в @Phharmacy_bot: ${code}\nПрямая ссылка: ${duelUrl}`;
+      const shared = TG && TG.shareText(msg);
+      if (!shared) {
+        $('duelInviteShareBtn').textContent = '✅ Ссылка скопирована!';
+        setTimeout(() => { $('duelInviteShareBtn').textContent = '⚔️ Отправить вызов в Telegram'; }, 1800);
+      }
+    });
+
+    $('duelCopyCodeBtn').addEventListener('click', () => {
+      if (!activeDuelData || !activeDuelData.code) return;
+      SOUND.click();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(activeDuelData.code).catch(() => {});
+      }
+      $('duelCopyCodeBtn').textContent = `✅ ${activeDuelData.code}`;
+      setTimeout(() => { $('duelCopyCodeBtn').textContent = '📋 Копировать код'; }, 1600);
+    });
+
+    $('duelModalCloseBtn').addEventListener('click', () => {
+      $('duelInviteModal').classList.add('hidden');
+      pendingDuelInvite = null;
+    });
+
+    $('duelModalAcceptBtn').addEventListener('click', () => {
+      $('duelInviteModal').classList.add('hidden');
+      if (!pendingDuelInvite) return;
+      const d = pendingDuelInvite;
+      pendingDuelInvite = null;
+      SOUND.click();
+      startShift(
+        { id: `duel_${d.code}`, title: `⚔️ Дуэль #${d.code}` },
+        'duel',
+        { seed: d.seed, code: d.code }
+      );
+    });
+
     $('refSearchInput').addEventListener('input', e => {
       refSearch = e.target.value;
       renderReferenceGrid();
@@ -6826,8 +7661,9 @@ window.STORAGE = (function () {
     bindEvents();
     renderShiftsHome();
 
-    // Инициализация онлайн-рейтинга
+    // Инициализация онлайн-рейтинга и проверка входящей дуэли (?duel= / startapp=duel_)
     syncLeaderboard(true, false);
+    checkIncomingDuelParam();
 
     // Подтягиваем облачное сохранение Telegram (если открыто в Mini App)
     STORAGE.syncFromTelegram(() => {
