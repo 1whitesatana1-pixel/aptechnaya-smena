@@ -2988,10 +2988,11 @@ body[data-theme="clinical"] .duel-code-badge { color: #0369a1; }
   position: sticky;
   top: 0;
   z-index: 140;
+  height: 24px;
   display: flex;
   justify-content: space-around;
   align-items: center;
-  padding: 6px 10px 5px;
+  padding: 5px 10px 4px;
   background: rgba(7, 20, 16, 0.9);
   border-bottom: 1px dashed rgba(251, 191, 36, 0.42);
   backdrop-filter: blur(8px);
@@ -3101,7 +3102,7 @@ body[data-theme="holiday"] .shift-icon {
 
 @media (max-width: 760px) {
   body[data-theme="holiday"] .main-nav {
-    top: calc(28px + var(--tg-safe-top, env(safe-area-inset-top, 0px)));
+    top: calc(24px + var(--tg-safe-top, env(safe-area-inset-top, 0px)));
   }
 }
 
@@ -3385,7 +3386,7 @@ body[data-theme="holiday"] .shift-icon {
             </div>
             <div class="metric-box">
               <span class="metric-val" id="summaryBestStreak">7</span>
-              <span class="metric-lbl">Макс. серия</span>
+              <span class="metric-lbl" id="summaryBestStreakLabel">Макс. серия</span>
             </div>
           </div>
 
@@ -3744,7 +3745,7 @@ body[data-theme="holiday"] .shift-icon {
       <div class="theme-modal-head">
         <div>
           <h3>🎨 Выбор темы и дизайна</h3>
-          <p style="font-size: 0.84rem; color: var(--text-secondary);">Сравните 5 готовых стилей оформления — переключение происходит мгновенно</p>
+          <p style="font-size: 0.84rem; color: var(--text-secondary);">Сравните 6 готовых стилей оформления — переключение происходит мгновенно</p>
         </div>
         <button class="icon-btn" id="closeThemeModalBtn" aria-label="Закрыть">✕</button>
       </div>
@@ -6260,9 +6261,9 @@ window.STORAGE = (function () {
     $('summaryAccuracy').textContent = `${accuracy}%`;
     $('summaryCorrect').textContent = `${s.correctCount} / ${s.answeredCount}`;
     $('summaryXp').textContent = `+${s.xpEarned} XP`;
-    $('summaryBestStreak').textContent = (s.mode === 'daily' || s.mode === 'duel')
-      ? `${elapsedSec}с`
-      : String(s.bestStreak);
+    const isTimed = s.mode === 'daily' || s.mode === 'duel';
+    $('summaryBestStreak').textContent = isTimed ? `${elapsedSec}с` : String(s.bestStreak);
+    $('summaryBestStreakLabel').textContent = isTimed ? 'Время' : 'Макс. серия';
 
     // Ошибки смены
     const mistakesBox = $('summaryMistakesBox');
@@ -6295,6 +6296,7 @@ window.STORAGE = (function () {
       const currIdx = SHIFTS.findIndex(sh => sh.id === s.config.id);
       if (currIdx >= 0 && currIdx + 1 < SHIFTS.length) {
         nextBtn.classList.remove('hidden');
+        nextBtn.textContent = 'Следующая смена →';
         nextBtn.onclick = () => startShift(SHIFTS[currIdx + 1], 'campaign');
       } else {
         nextBtn.classList.add('hidden');
@@ -8027,11 +8029,26 @@ window.STORAGE = (function () {
 
     // Сброс прогресса
     $('resetProgressBtn').addEventListener('click', () => {
-      const doReset = confirmed => {
+      const doReset = async confirmed => {
         if (confirmed) {
+          const prevId = getMyPlayerId();
           STORAGE.reset();
+          applyVisualAppearance();
           updateHeader();
           renderStatsView();
+          if (window.location.protocol !== 'file:' && isRealTelegramUser()) {
+            try {
+              await fetch('/api/leaderboard', {
+                method: 'DELETE',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  initData: TG && typeof TG.getInitData === 'function' ? TG.getInitData() : '',
+                  id: prevId
+                })
+              });
+              syncLeaderboard(false, false);
+            } catch (e) {}
+          }
         }
       };
       if (TG) {
