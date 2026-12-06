@@ -190,7 +190,7 @@ async function fetchDailyLeaderboard(store, dateKey) {
 
 export default async (req) => {
   try {
-    const store = getStore(STORE_NAME);
+    const store = getStore({ name: STORE_NAME, consistency: "strong" });
     const url = new URL(req.url);
     const dateKey = url.searchParams.get("date") || getTodayKey();
     const safeDate = /^\d{4}-\d{2}-\d{2}$/.test(dateKey) ? dateKey : getTodayKey();

@@ -58,7 +58,7 @@ function sanitizeEntry(raw) {
 
 export default async (req) => {
   try {
-    const store = getStore(STORE_NAME);
+    const store = getStore({ name: STORE_NAME, consistency: "strong" });
     const url = new URL(req.url);
 
     // GET /api/duel?code=ABC123 -> получить дуэль и результаты участников
