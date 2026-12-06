@@ -124,7 +124,7 @@ function sanitizePlayer(payload, tgParsed) {
     weekKey: currentWeek,
     blitz: Math.min(50000, Math.max(0, Math.round(Number(payload && payload.blitz) || 0))),
     acc: Math.min(100, Math.max(0, Math.round(Number(payload && payload.acc) || 0))),
-    mastered: Math.min(100, Math.max(0, Math.round(Number(payload && payload.mastered) || 0))),
+    mastered: Math.min(500, Math.max(0, Math.round(Number(payload && payload.mastered) || 0))),
     streak: Math.min(3650, Math.max(0, Math.round(Number(payload && payload.streak) || 0))),
     updatedAt: Date.now()
   };
