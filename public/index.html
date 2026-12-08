@@ -10306,6 +10306,57 @@ window.I18N = (function () {
       duelLoading: '⏳ Загрузка дуэли...',
       duelNotFound: '❌ Дуэль не найдена — проверьте код',
       duelNetError: '❌ Ошибка сети при загрузке дуэли',
+      defaultPharmacistName: 'Фармацевт',
+      hudPatientNum: 'Пациент #{n}',
+      copiedBtn: '✅ Скопировано!',
+      linkCopiedBtn: '✅ Ссылка скопирована!',
+      duelCreating: 'создаём...',
+      duelSaving: '⏳ Сохраняем результат дуэли на сервер...',
+      duelFirstDone: 'Вы первый завершили дуэль! Отправьте код или ссылку другу — он пройдёт те же 7 вопросов.',
+      duelYouLead: '👑 Вы лидируете в дуэли ({correct}/{total} за {time}с)!',
+      duelLeader: '🏆 Лидер дуэли: {name} ({correct}/{total} за {time}с)',
+      duelCorrectShort: 'верно',
+      duelLocalHint: 'Локальный режим — откройте игру в @Phharmacy_bot, чтобы отправлять дуэли друзьям!',
+      duelSaveFail: 'Не удалось сохранить дуэль на сервере.',
+      duelSaveNetErr: 'Ошибка сети при сохранении дуэли.',
+      duelModalChallenge: '⚔️ Вызов на дуэль #{code}',
+      duelModalDescStats: '{avatar} {name} прошёл 7 вопросов с результатом {correct}/{total} за {time}с. Сможете лучше?',
+      duelModalDescDefault: 'Вам бросили вызов на 7 одинаковых вопросов по фармакологии!',
+      lbSyncLoading: '⏳ Синхронизация с участниками Telegram...',
+      lbSyncOpenBot: ' • Откройте через @Phharmacy_bot, чтобы попасть в таблицу',
+      lbSyncOnline: '🟢 Только Telegram-аккаунты • Участников: {count}{suffix}',
+      lbSyncOffline: '📡 Локальный режим (нет связи с сервером)',
+      lbSyncConnecting: '⏳ Подключение к рейтингу...',
+      rankLineTotal: '{badge} {title} • Рейтинг: #{rank} из {total}',
+      lbAccShort: 'Точность {acc}%',
+      lbGapDailyEmpty: '🔥 Сегодня ещё никто не прошёл <strong>Смену дня</strong> — станьте первым лидером дня!',
+      lbGapDailyFirst: '👑 Вы <strong>#1 в Топе дня</strong> среди {count} участников Telegram!',
+      lbGapDailyBehind: 'Вы на <strong>#{rank} месте дня</strong>. Выше вас: <strong>{name}</strong> ({correct}/{total} за {time}с).',
+      lbGapDailyJoin: '🔥 Пройдите <strong>Смену дня</strong> в @Phharmacy_bot, чтобы попасть в сегодняшний Топ дня!',
+      lbGapEmpty: '👥 Пока нет участников Telegram в таблице. Откройте бота <strong>@Phharmacy_bot</strong> и станьте #1!',
+      lbGapTgOnly: '✈️ В таблице показаны <strong>только участники Telegram</strong>. Откройте @Phharmacy_bot, чтобы ваш результат попал сюда!',
+      lbGapSolo: '👑 Вы первый участник Telegram в рейтинге! Пригласите друзей или бросьте им вызов в ⚔️ Дуэли.',
+      lbGapFirst: '👑 Вы на <strong>#1 месте</strong> среди всех {count} участников Telegram!',
+      lbGapBehind: 'Вы на <strong>#{rank} месте</strong>. До <strong>#{prevRank} ({name})</strong> осталось <strong>{diff} {unit}</strong>!',
+      lbUnitBlitz: 'очков в Блице',
+      lbUnitWeekly: 'XP за неделю',
+      lbUnitXp: 'XP',
+      avatarProcessing: '⏳ Обрабатываем фото...',
+      avatarUpdated: '✅ Аватар обновлён и синхронизирован с рейтингом!',
+      avatarRemoved: 'Фото удалено — используется эмодзи-аватар',
+      avatarErrType: 'Выберите файл изображения (JPG, PNG или WebP).',
+      avatarErrRead: 'Не удалось прочитать файл.',
+      avatarErrFormat: 'Формат изображения не поддерживается.',
+      avatarErrSize: 'Изображение получилось слишком большим.',
+      friendCodeCopied: '✅ Ваш код скопирован: {code}',
+      friendCodeInvalid: '❌ Неверный код. Вставьте код вида AS1:..., который прислал друг.',
+      friendAdded: '✅ Игрок «{name}» добавлен в ваш рейтинг!',
+      shareDailyText: '🔥 Смена дня в «Аптечной Смене» ({date}):\nРезультат: {correct}/{total} за {time}с • Серия: {streak}!\nПопробуй обогнать меня в @Phharmacy_bot!',
+      shareShiftText: '💊 Аптечная Смена — {title}\nРезультат: {stars} Точность {acc}% ({correct}/{total}), +{xp} XP!\nПопробуй побить мой результат в @Phharmacy_bot!',
+      shareBlitzText: '⚡ Блиц в «Аптечной Смене»: {score} очков за 60 секунд (точность {acc}%, рекорд {best})! 💊',
+      shareProfileText: '💊 Мой профиль в «Аптечной Смене»:\n{avatar} {name} ({league})\n⭐ Опыт: {xp} XP • Изучено: {mastered}/{total} • Блиц: {blitz}\n\nДобавь меня в рейтинг по коду:\n{code}',
+      shareCodeInvite: '💊 Добавь меня в рейтинг «Аптечной Смены»!\nМой код: {code}',
+      shareDuelText: '⚔️ Бросаю тебе вызов в «Аптечной Смене»!\nМой результат: {score}.\nПройди точно такие же 7 вопросов!\n\nКод дуэли в @Phharmacy_bot: {code}\nСсылка: {url}',
       themes: {
         holiday: { name: 'Новогодняя Дежурка', badge: '🎄 Праздник', desc: 'Уютная зимняя аптека с гирляндой, падающим снегом и хвойно-золотыми акцентами.' },
         night: { name: 'Ночная Дежурка', badge: 'По умолчанию', desc: 'Глубокий тёмный неон и бирюзовый акцент — бережёт глаза на ночных сменах.' },
@@ -10548,6 +10599,57 @@ window.I18N = (function () {
       duelLoading: '⏳ Loading duel...',
       duelNotFound: '❌ Duel not found — check the code',
       duelNetError: '❌ Network error loading duel',
+      defaultPharmacistName: 'Pharmacist',
+      hudPatientNum: 'Patient #{n}',
+      copiedBtn: '✅ Copied!',
+      linkCopiedBtn: '✅ Link Copied!',
+      duelCreating: 'creating...',
+      duelSaving: '⏳ Saving duel result to server...',
+      duelFirstDone: 'You finished first! Send the code or link to a friend — they get the exact same 7 questions.',
+      duelYouLead: '👑 You are leading the duel ({correct}/{total} in {time}s)!',
+      duelLeader: '🏆 Duel leader: {name} ({correct}/{total} in {time}s)',
+      duelCorrectShort: 'correct',
+      duelLocalHint: 'Offline mode — open @Phharmacy_bot in Telegram to challenge friends!',
+      duelSaveFail: 'Could not save duel to server.',
+      duelSaveNetErr: 'Network error saving duel.',
+      duelModalChallenge: '⚔️ Duel Challenge #{code}',
+      duelModalDescStats: '{avatar} {name} finished 7 questions with {correct}/{total} in {time}s. Can you beat them?',
+      duelModalDescDefault: 'You were challenged to 7 identical pharmacology cases!',
+      lbSyncLoading: '⏳ Syncing Telegram players...',
+      lbSyncOpenBot: ' • Open via @Phharmacy_bot to appear on the board',
+      lbSyncOnline: '🟢 Telegram Players Only • Participants: {count}{suffix}',
+      lbSyncOffline: '📡 Local mode (cannot reach server)',
+      lbSyncConnecting: '⏳ Connecting to leaderboard...',
+      rankLineTotal: '{badge} {title} • Rank: #{rank} of {total}',
+      lbAccShort: 'Accuracy {acc}%',
+      lbGapDailyEmpty: '🔥 Nobody has finished today\'s <strong>Daily Shift</strong> yet — take #1!',
+      lbGapDailyFirst: '👑 You are <strong>#1 in Daily Top</strong> among {count} Telegram players!',
+      lbGapDailyBehind: 'You are <strong>#{rank} today</strong>. Ahead of you: <strong>{name}</strong> ({correct}/{total} in {time}s).',
+      lbGapDailyJoin: '🔥 Complete today\'s <strong>Daily Shift</strong> in @Phharmacy_bot to enter Daily Top!',
+      lbGapEmpty: '👥 No Telegram players on the board yet. Open <strong>@Phharmacy_bot</strong> and claim #1!',
+      lbGapTgOnly: '✈️ Leaderboard shows <strong>Telegram players only</strong>. Open @Phharmacy_bot to join the rankings!',
+      lbGapSolo: '👑 You\'re the first Telegram player here! Invite friends or challenge them in a ⚔️ PvP Duel.',
+      lbGapFirst: '👑 You are <strong>#1 overall</strong> out of {count} Telegram players!',
+      lbGapBehind: 'You are <strong>#{rank}</strong>. Only <strong>{diff} {unit}</strong> behind <strong>#{prevRank} ({name})</strong>!',
+      lbUnitBlitz: 'Blitz pts',
+      lbUnitWeekly: 'weekly XP',
+      lbUnitXp: 'XP',
+      avatarProcessing: '⏳ Processing photo...',
+      avatarUpdated: '✅ Avatar updated and synced to leaderboard!',
+      avatarRemoved: 'Photo removed — using emoji avatar',
+      avatarErrType: 'Please choose an image file (JPG, PNG, or WebP).',
+      avatarErrRead: 'Could not read the file.',
+      avatarErrFormat: 'Unsupported image format.',
+      avatarErrSize: 'Image size is too large.',
+      friendCodeCopied: '✅ Your code was copied: {code}',
+      friendCodeInvalid: '❌ Invalid code. Paste a friend code starting with AS1:...',
+      friendAdded: '✅ Player «{name}» added to your leaderboard!',
+      shareDailyText: '🔥 Daily Shift in Pharmacy Shift ({date}):\nScore: {correct}/{total} in {time}s • Streak: {streak}!\nTry to beat me in @Phharmacy_bot!',
+      shareShiftText: '💊 Pharmacy Shift — {title}\nResult: {stars} Accuracy {acc}% ({correct}/{total}), +{xp} XP!\nCan you beat my score in @Phharmacy_bot?',
+      shareBlitzText: '⚡ 60s Pharmacology Blitz: {score} pts (accuracy {acc}%, best {best})! 💊 @Phharmacy_bot',
+      shareProfileText: '💊 My Pharmacy Shift Profile:\n{avatar} {name} ({league})\n⭐ XP: {xp} • Mastered: {mastered}/{total} • Blitz: {blitz}\n\nAdd me using code:\n{code}',
+      shareCodeInvite: '💊 Add me to your Pharmacy Shift leaderboard!\nMy code: {code}',
+      shareDuelText: '⚔️ I challenge you in Pharmacy Shift!\nMy score: {score}.\nPlay the exact same 7 questions!\n\nDuel code in @Phharmacy_bot: {code}\nDirect link: {url}',
       themes: {
         holiday: { name: 'Winter Holiday Shift', badge: '🎄 Festive', desc: 'Cozy winter pharmacy with twinkling garland, falling snow, and pine-gold accents.' },
         night: { name: 'Night Duty', badge: 'Default', desc: 'Deep dark slate with crisp teal highlights — easy on the eyes for late-night study.' },
@@ -10790,6 +10892,57 @@ window.I18N = (function () {
       duelLoading: '⏳ 正在加载对决…',
       duelNotFound: '❌ 未找到该对决 — 请检查对决码',
       duelNetError: '❌ 加载对决时网络出错',
+      defaultPharmacistName: '药师',
+      hudPatientNum: '第 {n} 位患者',
+      copiedBtn: '✅ 已复制！',
+      linkCopiedBtn: '✅ 链接已复制！',
+      duelCreating: '创建中…',
+      duelSaving: '⏳ 正在保存对决成绩到服务器…',
+      duelFirstDone: '你率先完成对决！把对决码或链接发给好友，对方将挑战完全相同的 7 道题。',
+      duelYouLead: '👑 你目前领先（{correct}/{total}，用时 {time}秒）！',
+      duelLeader: '🏆 当前领先：{name}（{correct}/{total}，用时 {time}秒）',
+      duelCorrectShort: '答对',
+      duelLocalHint: '离线模式 — 请在 Telegram 打开 @Phharmacy_bot 与好友对决！',
+      duelSaveFail: '无法保存对决到服务器。',
+      duelSaveNetErr: '保存对决时网络出错。',
+      duelModalChallenge: '⚔️ 对决战书 #{code}',
+      duelModalDescStats: '{avatar} {name} 完成了 7 道题，成绩 {correct}/{total}（{time}秒）。你能赢过 TA 吗？',
+      duelModalDescDefault: '好友向你发起 7 道相同药理学考题的限时对决！',
+      lbSyncLoading: '⏳ 正在同步 Telegram 玩家数据…',
+      lbSyncOpenBot: ' • 在 @Phharmacy_bot 打开即可上榜',
+      lbSyncOnline: '🟢 仅含 Telegram 真实玩家 • 参与人数：{count}{suffix}',
+      lbSyncOffline: '📡 离线模式（暂无法连接服务器）',
+      lbSyncConnecting: '⏳ 正在连接排行榜…',
+      rankLineTotal: '{badge} {title} • 排名：#{rank} / {total}',
+      lbAccShort: '正确率 {acc}%',
+      lbGapDailyEmpty: '🔥 今天还没有人完成<strong>每日值班</strong> — 快来抢占榜首！',
+      lbGapDailyFirst: '👑 你是 <strong>今日榜 #1</strong>（共 {count} 位 Telegram 玩家）！',
+      lbGapDailyBehind: '你目前排在 <strong>今日第 #{rank} 名</strong>。前一名：<strong>{name}</strong>（{correct}/{total}，{time}秒）。',
+      lbGapDailyJoin: '🔥 在 @Phharmacy_bot 完成<strong>每日值班</strong>即可进入今日榜！',
+      lbGapEmpty: '👥 榜单暂无玩家。打开 <strong>@Phharmacy_bot</strong> 成为第 #1 名！',
+      lbGapTgOnly: '✈️ 排行榜仅显示 <strong>Telegram 真实玩家</strong>。在 @Phharmacy_bot 打开即可同步成绩！',
+      lbGapSolo: '👑 你是首位上榜的 Telegram 玩家！快邀请好友或在 ⚔️ PvP 对决中一较高下。',
+      lbGapFirst: '👑 你目前位列总榜 <strong>第 #1 名</strong>（共 {count} 位玩家）！',
+      lbGapBehind: '你目前排在 <strong>第 #{rank} 名</strong>，距离 <strong>#{prevRank}（{name}）</strong>仅差 <strong>{diff} {unit}</strong>！',
+      lbUnitBlitz: '闪击分',
+      lbUnitWeekly: '本周 XP',
+      lbUnitXp: 'XP',
+      avatarProcessing: '⏳ 正在处理图片…',
+      avatarUpdated: '✅ 头像已更新并同步至排行榜！',
+      avatarRemoved: '照片已移除 — 使用表情头像',
+      avatarErrType: '请选择图片文件（JPG、PNG 或 WebP）。',
+      avatarErrRead: '无法读取该文件。',
+      avatarErrFormat: '不支持的图片格式。',
+      avatarErrSize: '图片体积过大。',
+      friendCodeCopied: '✅ 你的排行码已复制：{code}',
+      friendCodeInvalid: '❌ 排行码无效。请粘贴以 AS1: 开头的好友代码。',
+      friendAdded: '✅ 已将玩家「{name}」添加到你的排行榜！',
+      shareDailyText: '🔥 药房值班 · 每日值班（{date}）：\n成绩：{correct}/{total}（{time}秒）• 连胜：{streak}！\n来 @Phharmacy_bot 挑战我吧！',
+      shareShiftText: '💊 药房值班 — {title}\n成绩：{stars} 正确率 {acc}%（{correct}/{total}），+{xp} XP！\n来 @Phharmacy_bot 试试能否超过我！',
+      shareBlitzText: '⚡ 药房值班 60秒闪击战：{score} 分（正确率 {acc}%，最高纪录 {best}）！💊 @Phharmacy_bot',
+      shareProfileText: '💊 我的药房值班档案：\n{avatar} {name}（{league}）\n⭐ 经验：{xp} XP • 已掌握：{mastered}/{total} • 闪击：{blitz}\n\n输入排行码加我好友：\n{code}',
+      shareCodeInvite: '💊 加我进入药房值班排行榜！\n我的排行码：{code}',
+      shareDuelText: '⚔️ 在「药房值班」向你发起药学对决！\n我的成绩：{score}。\n来挑战完全相同的 7 道题！\n\n@Phharmacy_bot 对决码：{code}\n直达链接：{url}',
       themes: {
         holiday: { name: '冬日节日值班', badge: '🎄 节日', desc: '温馨冬日药房，配有彩灯串、飘雪效果与松绿鎏金配色。' },
         night: { name: '夜间值班', badge: '默认', desc: '深邃暗夜配色搭配青碧高亮 — 深夜刷题护眼舒适。' },
@@ -11244,18 +11397,25 @@ window.I18N = (function () {
 
   // ---------------- ГЕНЕРАЦИЯ ВОПРОСОВ СМЕНЫ ----------------
   function buildDrugQuestion(drug, pool, rng = Math.random) {
-    const patient = pickRandom(PATIENT_NAMES, rng);
+    const patientIdx = Math.floor(rng() * PATIENT_NAMES.length);
+    const patient = PATIENT_NAMES[patientIdx];
     const roll = rng();
-    let taskType = 'По назначению';
+    let taskType = T('taskTypeIndication');
     let prompt = '';
+    let qKind = 'indication';
+    let promptIdx = 0;
 
     if (roll < 0.45 && drug.patientPrompts && drug.patientPrompts.length > 0) {
+      qKind = 'prompt';
+      promptIdx = Math.floor(rng() * drug.patientPrompts.length);
       taskType = T('taskTypePrompt');
-      prompt = pickRandom(drug.patientPrompts, rng);
+      prompt = drug.patientPrompts[promptIdx];
     } else if (roll < 0.75) {
+      qKind = 'class';
       taskType = T('taskTypeClass');
       prompt = T('promptByClass', { drugClass: drug.drugClass, mechanism: drug.mechanism });
     } else {
+      qKind = 'indication';
       taskType = T('taskTypeIndication');
       const indList = drug.indications.slice(0, 2).join('; ');
       prompt = T('promptByIndication', { indications: indList, drugClassLower: drug.drugClass.toLowerCase() });
@@ -11270,6 +11430,9 @@ window.I18N = (function () {
     const options = shuffle([drug, ...distractors], rng);
     return {
       isSafety: false,
+      qKind,
+      promptIdx,
+      patientIdx,
       patientName: patient.name,
       patientAvatar: patient.avatar,
       patientSub: T('patientSubDefault'),
@@ -11290,6 +11453,7 @@ window.I18N = (function () {
 
     return {
       isSafety: true,
+      safetyId: safetyCase.id,
       patientName: safetyCase.patientName,
       patientAvatar: safetyCase.patientAvatar,
       patientSub: T('patientSubSafety'),
@@ -11300,6 +11464,37 @@ window.I18N = (function () {
       safetyExplanation: safetyCase.explanation,
       hint: T('hintSafetyTemplate', { drugClass: correctDrug.drugClass, mnemonic: correctDrug.mnemonic })
     };
+  }
+
+  function refreshQuestionLanguage(q) {
+    if (!q) return;
+    if (q.isSafety) {
+      const sc = SAFETY_CASES.find(x => x.id === q.safetyId);
+      if (sc) {
+        q.patientName = sc.patientName;
+        q.patientSub = T('patientSubSafety');
+        q.taskType = sc.badge;
+        q.prompt = sc.prompt;
+        q.safetyExplanation = sc.explanation;
+        q.hint = T('hintSafetyTemplate', { drugClass: q.correctDrug.drugClass, mnemonic: q.correctDrug.mnemonic });
+      }
+      return;
+    }
+    const d = q.correctDrug;
+    const p = PATIENT_NAMES[q.patientIdx] || PATIENT_NAMES[0];
+    q.patientName = p.name;
+    q.patientSub = T('patientSubDefault');
+    if (q.qKind === 'prompt' && d.patientPrompts && d.patientPrompts.length > 0) {
+      q.taskType = T('taskTypePrompt');
+      q.prompt = d.patientPrompts[q.promptIdx % d.patientPrompts.length];
+    } else if (q.qKind === 'class') {
+      q.taskType = T('taskTypeClass');
+      q.prompt = T('promptByClass', { drugClass: d.drugClass, mechanism: d.mechanism });
+    } else {
+      q.taskType = T('taskTypeIndication');
+      q.prompt = T('promptByIndication', { indications: d.indications.slice(0, 2).join('; '), drugClassLower: d.drugClass.toLowerCase() });
+    }
+    q.hint = `${d.mnemonic} (${d.form})`;
   }
 
   function buildSeededQuestions(seedNum, totalCount = 7) {
@@ -11412,7 +11607,7 @@ window.I18N = (function () {
     // HUD
     $('hudShiftTitle').textContent = s.config.title;
     if (s.mode === 'endless') {
-      $('hudProgressText').textContent = `Пациент #${s.index + 1}`;
+      $('hudProgressText').textContent = T('hudPatientNum', { n: s.index + 1 });
       $('hudProgressFill').style.width = '100%';
     } else {
       const pct = Math.round((s.index / s.questions.length) * 100);
@@ -11678,8 +11873,8 @@ window.I18N = (function () {
     const duelBox = $('duelResultBox');
     if (s.mode === 'duel') {
       duelBox.classList.remove('hidden');
-      $('duelResultCode').textContent = s.duelCode ? `#${s.duelCode}` : 'создаём...';
-      $('duelParticipantsList').innerHTML = '<p style="color:var(--text-muted);font-size:0.85rem;">⏳ Сохраняем результат дуэли на сервер...</p>';
+      $('duelResultCode').textContent = s.duelCode ? `#${s.duelCode}` : T('duelCreating');
+      $('duelParticipantsList').innerHTML = `<p style="color:var(--text-muted);font-size:0.85rem;">${T('duelSaving')}</p>`;
       finalizeDuelResult(s, elapsedSec);
     } else {
       duelBox.classList.add('hidden');
@@ -11708,7 +11903,7 @@ window.I18N = (function () {
       if (s.mode === 'mistakes' && STORAGE.get().mistakes.length === 0) {
         showView('shifts');
       } else if (s.mode === 'duel') {
-        startShift({ id: 'duel', title: '⚔️ Новая дуэль PvP' }, 'duel');
+        startShift({ id: 'duel', title: T('duelNewTitle') }, 'duel');
       } else {
         startShift(s.config, s.mode);
       }
@@ -11717,13 +11912,14 @@ window.I18N = (function () {
     $('summaryShareBtn').onclick = () => {
       if (TG) TG.haptic('light');
       const starText = failedByHearts ? '💔' : '⭐'.repeat(stars);
+      const streakStr = I18N ? I18N.formatStreakDays(STORAGE.get().streak || 1) : String(STORAGE.get().streak || 1);
       const msg = s.mode === 'daily'
-        ? `🔥 Смена дня в «Аптечной Смене» (${STORAGE.getTodayKey()}):\nРезультат: ${s.correctCount}/${s.answeredCount} за ${elapsedSec}с • Серия: 🔥 ${pluralDays(STORAGE.get().streak || 1)}!\nПопробуй обогнать меня в @Phharmacy_bot!`
-        : `💊 Аптечная Смена — ${s.config.title}\nРезультат: ${starText} Точность ${accuracy}% (${s.correctCount}/${s.answeredCount}), +${s.xpEarned} XP!\nПопробуй побить мой результат в @Phharmacy_bot!`;
+        ? T('shareDailyText', { date: STORAGE.getTodayKey(), correct: s.correctCount, total: s.answeredCount, time: elapsedSec, streak: streakStr })
+        : T('shareShiftText', { title: s.config.title, stars: starText, acc: accuracy, correct: s.correctCount, total: s.answeredCount, xp: s.xpEarned });
       const shared = TG && TG.shareText(msg);
       if (!shared) {
-        $('summaryShareBtn').textContent = '✅ Скопировано!';
-        setTimeout(() => { $('summaryShareBtn').textContent = '📤 Поделиться в Telegram'; }, 1800);
+        $('summaryShareBtn').textContent = T('copiedBtn');
+        setTimeout(() => { $('summaryShareBtn').textContent = T('summaryShareBtn'); }, 1800);
       }
     };
 
@@ -11940,11 +12136,11 @@ window.I18N = (function () {
 
     $('blitzShareBtn').onclick = () => {
       if (TG) TG.haptic('light');
-      const msg = `⚡ Блиц в «Аптечной Смене»: ${res.score} очков за 60 секунд (точность ${acc}%, рекорд ${STORAGE.get().blitzBest})! 💊`;
+      const msg = T('shareBlitzText', { score: res.score, acc, best: STORAGE.get().blitzBest });
       const shared = TG && TG.shareText(msg);
       if (!shared) {
-        $('blitzShareBtn').textContent = '✅ Скопировано!';
-        setTimeout(() => { $('blitzShareBtn').textContent = '📤 Поделиться в Telegram'; }, 1800);
+        $('blitzShareBtn').textContent = T('copiedBtn');
+        setTimeout(() => { $('blitzShareBtn').textContent = T('summaryShareBtn'); }, 1800);
       }
     };
   }
@@ -12292,7 +12488,7 @@ window.I18N = (function () {
       const u = TG.getUser();
       if (u && u.first_name) return u.first_name;
     }
-    return 'Фармацевт';
+    return T('defaultPharmacistName');
   }
 
   function ensureHolidayDecorations() {
@@ -12473,14 +12669,14 @@ window.I18N = (function () {
   function compressAvatarFile(file) {
     return new Promise((resolve, reject) => {
       if (!file || !file.type || !file.type.startsWith('image/')) {
-        reject(new Error('Выберите файл изображения (JPG, PNG или WebP).'));
+        reject(new Error(T('avatarErrType')));
         return;
       }
       const reader = new FileReader();
-      reader.onerror = () => reject(new Error('Не удалось прочитать файл.'));
+      reader.onerror = () => reject(new Error(T('avatarErrRead')));
       reader.onload = () => {
         const img = new Image();
-        img.onerror = () => reject(new Error('Формат изображения не поддерживается.'));
+        img.onerror = () => reject(new Error(T('avatarErrFormat')));
         img.onload = () => {
           const size = 96;
           const canvas = document.createElement('canvas');
@@ -12501,7 +12697,7 @@ window.I18N = (function () {
             out = canvas.toDataURL('image/jpeg', 0.55);
           }
           if (!isSafeAvatarImg(out)) {
-            reject(new Error('Изображение получилось слишком большим.'));
+            reject(new Error(T('avatarErrSize')));
             return;
           }
           resolve(out);
@@ -12517,18 +12713,18 @@ window.I18N = (function () {
     if (!el) return;
     el.classList.remove('is-online', 'is-offline');
     if (globalSyncState === 'loading') {
-      el.textContent = '⏳ Синхронизация с участниками Telegram...';
+      el.textContent = T('lbSyncLoading');
     } else if (globalSyncState === 'online') {
       el.classList.add('is-online');
       const suffix = (!isRealTelegramUser() || telegramOnlyNotice)
-        ? ' • Откройте через @Phharmacy_bot, чтобы попасть в таблицу'
+        ? T('lbSyncOpenBot')
         : '';
-      el.textContent = `🟢 Только Telegram-аккаунты • Участников: ${globalPlayers.length}${suffix}`;
+      el.textContent = T('lbSyncOnline', { count: globalPlayers.length, suffix });
     } else if (globalSyncState === 'offline') {
       el.classList.add('is-offline');
-      el.textContent = '📡 Локальный режим (нет связи с сервером)';
+      el.textContent = T('lbSyncOffline');
     } else {
-      el.textContent = '⏳ Подключение к рейтингу...';
+      el.textContent = T('lbSyncConnecting');
     }
   }
 
@@ -12616,12 +12812,12 @@ window.I18N = (function () {
     const box = $('duelParticipantsList');
 
     if (list.length <= 1) {
-      $('duelResultHint').textContent = 'Вы первый завершили дуэль! Отправьте код или ссылку другу — он пройдёт те же 7 вопросов.';
+      $('duelResultHint').textContent = T('duelFirstDone');
     } else {
       const winner = list[0];
       $('duelResultHint').textContent = winner.id === myId
-        ? `👑 Вы лидируете в дуэли (${winner.correct}/${winner.total} за ${winner.timeSec}с)!`
-        : `🏆 Лидер дуэли: ${winner.name} (${winner.correct}/${winner.total} за ${winner.timeSec}с)`;
+        ? T('duelYouLead', { correct: winner.correct, total: winner.total, time: winner.timeSec })
+        : T('duelLeader', { name: winner.name, correct: winner.correct, total: winner.total, time: winner.timeSec });
     }
 
     box.innerHTML = list.map((p, idx) => {
@@ -12634,12 +12830,12 @@ window.I18N = (function () {
           <div class="lb-rank">${medal}</div>
           <div class="lb-avatar">${renderAvatarInner(p.avatar, p.avatarImg)}</div>
           <div class="lb-info">
-            <div class="lb-name">${escapeHtml(p.name)}${userTag} ${isMe ? '<span class="lb-me-tag">ВЫ</span>' : ''}</div>
-            <div class="lb-meta">⏱ ${p.timeSec} сек • +${p.xp} XP</div>
+            <div class="lb-name">${escapeHtml(p.name)}${userTag} ${isMe ? `<span class="lb-me-tag">${T('lbYouBadge')}</span>` : ''}</div>
+            <div class="lb-meta">⏱ ${p.timeSec}s • +${p.xp} XP</div>
           </div>
           <div class="lb-score">
             <strong>${p.correct} / ${p.total}</strong>
-            <span>верно</span>
+            <span>${T('duelCorrectShort')}</span>
           </div>
         </div>
       `;
@@ -12666,7 +12862,7 @@ window.I18N = (function () {
         seed: s.duelSeed,
         participants: [entry]
       });
-      $('duelResultHint').textContent = 'Локальный режим — откройте игру в @Phharmacy_bot, чтобы отправлять дуэли друзьям!';
+      $('duelResultHint').textContent = T('duelLocalHint');
       return;
     }
 
@@ -12686,10 +12882,10 @@ window.I18N = (function () {
         STORAGE.addRecentDuel(data.duel.code);
         renderDuelScorecard(data.duel);
       } else {
-        $('duelParticipantsList').innerHTML = '<p style="color:var(--accent-red);font-size:0.85rem;">Не удалось сохранить дуэль на сервере.</p>';
+        $('duelParticipantsList').innerHTML = `<p style="color:var(--accent-red);font-size:0.85rem;">${T('duelSaveFail')}</p>`;
       }
     } catch (e) {
-      $('duelParticipantsList').innerHTML = '<p style="color:var(--accent-red);font-size:0.85rem;">Ошибка сети при сохранении дуэли.</p>';
+      $('duelParticipantsList').innerHTML = `<p style="color:var(--accent-red);font-size:0.85rem;">${T('duelSaveNetErr')}</p>`;
     }
   }
 
@@ -12698,7 +12894,7 @@ window.I18N = (function () {
     const msgEl = $('duelHomeMsg');
     if (code.length < 4) {
       if (msgEl) {
-        msgEl.textContent = 'Введите 6-значный код дуэли';
+        msgEl.textContent = T('duelInvalidCode');
         msgEl.classList.remove('hidden');
       }
       return;
@@ -12710,7 +12906,7 @@ window.I18N = (function () {
       const data = await res.json();
       if (!res.ok || !data || !data.ok || !data.duel) {
         if (msgEl) {
-          msgEl.textContent = 'Дуэль с таким кодом не найдена';
+          msgEl.textContent = T('duelNotFound');
           msgEl.classList.remove('hidden');
         }
         SOUND.wrong();
@@ -12720,22 +12916,22 @@ window.I18N = (function () {
       const duel = data.duel;
       if (autoStart) {
         startShift(
-          { id: `duel_${duel.code}`, title: `⚔️ Дуэль #${duel.code}` },
+          { id: `duel_${duel.code}`, title: T('duelShiftTitle', { code: duel.code }) },
           'duel',
           { seed: duel.seed, code: duel.code }
         );
       } else {
         pendingDuelInvite = duel;
         const creator = duel.creator || (duel.participants && duel.participants[0]);
-        $('duelModalTitle').textContent = `⚔️ Вызов на дуэль #${duel.code}`;
+        $('duelModalTitle').textContent = T('duelModalChallenge', { code: duel.code });
         $('duelModalDesc').textContent = creator
-          ? `${creator.avatar || '🧑‍⚕️'} ${creator.name} прошёл 7 вопросов с результатом ${creator.correct}/${creator.total} за ${creator.timeSec}с. Сможете лучше?`
-          : 'Вам бросили вызов на 7 одинаковых вопросов по фармакологии!';
+          ? T('duelModalDescStats', { avatar: creator.avatar || '🧑‍⚕️', name: creator.name, correct: creator.correct, total: creator.total, time: creator.timeSec })
+          : T('duelModalDescDefault');
         $('duelInviteModal').classList.remove('hidden');
       }
     } catch (e) {
       if (msgEl) {
-        msgEl.textContent = 'Нет соединения с сервером дуэлей';
+        msgEl.textContent = T('duelNetError');
         msgEl.classList.remove('hidden');
       }
     }
@@ -12829,9 +13025,9 @@ window.I18N = (function () {
     }
     const rankLine = $('profileRankLine');
     if (rankLine) {
-      const streakTxt = st.streak > 0 ? ` • 🔥 ${pluralDays(st.streak)}` : '';
+      const streakTxt = st.streak > 0 ? ` • ${I18N ? I18N.formatStreakDays(st.streak) : ('🔥 ' + st.streak)}` : '';
       rankLine.textContent = myRank
-        ? `${currentRank.badge} ${currentRank.title} • Рейтинг: #${myRank} из ${entries.length}${streakTxt}`
+        ? `${T('rankLineTotal', { badge: currentRank.badge, title: currentRank.title, rank: myRank, total: entries.length })}${streakTxt}`
         : `${currentRank.badge} ${currentRank.title}${streakTxt}`;
     }
 
@@ -12839,23 +13035,23 @@ window.I18N = (function () {
     if (gapEl) {
       if (lbMode === 'daily') {
         if (entries.length === 0) {
-          gapEl.innerHTML = `🔥 Сегодня ещё никто не прошёл <strong>Смену дня</strong> — станьте первым лидером дня!`;
+          gapEl.innerHTML = T('lbGapDailyEmpty');
         } else if (myIdx === 0) {
-          gapEl.innerHTML = `👑 Вы <strong>#1 в Топе дня</strong> среди ${entries.length} участников Telegram!`;
+          gapEl.innerHTML = T('lbGapDailyFirst', { count: entries.length });
         } else if (myIdx > 0) {
           const above = entries[myIdx - 1];
-          gapEl.innerHTML = `Вы на <strong>#${myRank} месте дня</strong>. Выше вас: <strong>${escapeHtml(above.name)}</strong> (${above.correct}/${above.total} за ${above.timeSec}с).`;
+          gapEl.innerHTML = T('lbGapDailyBehind', { rank: myRank, name: escapeHtml(above.name), correct: above.correct, total: above.total, time: above.timeSec });
         } else {
-          gapEl.innerHTML = `🔥 Пройдите <strong>Смену дня</strong> в @Phharmacy_bot, чтобы попасть в сегодняшний Топ дня!`;
+          gapEl.innerHTML = T('lbGapDailyJoin');
         }
       } else if (entries.length === 0) {
-        gapEl.innerHTML = `👥 Пока нет участников Telegram в таблице. Откройте бота <strong>@Phharmacy_bot</strong> и станьте #1!`;
+        gapEl.innerHTML = T('lbGapEmpty');
       } else if (myIdx === -1) {
-        gapEl.innerHTML = `✈️ В таблице показаны <strong>только участники Telegram</strong>. Откройте @Phharmacy_bot, чтобы ваш результат попал сюда!`;
+        gapEl.innerHTML = T('lbGapTgOnly');
       } else if (entries.length === 1) {
-        gapEl.innerHTML = `👑 Вы первый участник Telegram в рейтинге! Пригласите друзей или бросьте им вызов в ⚔️ Дуэли.`;
+        gapEl.innerHTML = T('lbGapSolo');
       } else if (myIdx === 0) {
-        gapEl.innerHTML = `👑 Вы на <strong>#1 месте</strong> среди всех ${entries.length} участников Telegram!`;
+        gapEl.innerHTML = T('lbGapFirst', { count: entries.length });
       } else {
         const above = entries[myIdx - 1];
         const myEntry = entries[myIdx];
@@ -12864,15 +13060,15 @@ window.I18N = (function () {
           : lbMode === 'weekly'
             ? Math.max(1, (above.weeklyXp || 0) - (myEntry.weeklyXp || 0) + 1)
             : Math.max(1, (above.xp || 0) - (myEntry.xp || 0) + 1);
-        const unit = lbMode === 'blitz' ? 'очков в Блице' : lbMode === 'weekly' ? 'XP за неделю' : 'XP';
-        gapEl.innerHTML = `Вы на <strong>#${myRank} месте</strong>. До <strong>#${myRank - 1} (${escapeHtml(above.name)})</strong> осталось <strong>${diff} ${unit}</strong>!`;
+        const unit = lbMode === 'blitz' ? T('lbUnitBlitz') : lbMode === 'weekly' ? T('lbUnitWeekly') : T('lbUnitXp');
+        gapEl.innerHTML = T('lbGapBehind', { rank: myRank, prevRank: myRank - 1, name: escapeHtml(above.name), diff, unit });
       }
     }
 
     const box = $('leaderboardList');
     if (!box) return;
     if (entries.length === 0) {
-      box.innerHTML = `<div style="text-align:center; padding: 24px 12px; color: var(--text-muted); font-size: 0.9rem;">Пока пусто — пройдите смену в Telegram, чтобы открыть таблицу!</div>`;
+      box.innerHTML = `<div style="text-align:center; padding: 24px 12px; color: var(--text-muted); font-size: 0.9rem;">${lbMode === 'daily' ? T('lbDailyEmpty') : T('lbEmpty')}</div>`;
       return;
     }
 
@@ -12911,13 +13107,14 @@ window.I18N = (function () {
           ? `${e.xp || 0} XP`
           : T('lbMasteredShort', { n: e.mastered || 0, total: DRUGS.length });
       const streakMeta = e.streak > 0 ? ` • 🔥 ${e.streak}` : '';
+      const leagueLabel = league.key ? T(league.key) : `${league.icon} ${league.name}`;
       return `
         <div class="lb-row ${topCls} ${e.isMe ? 'is-me' : ''}">
           <div class="lb-rank">${medal}</div>
           <div class="lb-avatar">${renderAvatarInner(e.avatar, e.avatarImg)}</div>
           <div class="lb-info">
-            <div class="lb-name">${escapeHtml(e.name)}${userTag} ${e.isMe ? '<span class="lb-me-tag">ВЫ</span>' : ''}</div>
-            <div class="lb-meta">${league.icon} ${league.name} • Точность ${e.acc || 0}%${streakMeta}</div>
+            <div class="lb-name">${escapeHtml(e.name)}${userTag} ${e.isMe ? `<span class="lb-me-tag">${T('lbYouBadge')}</span>` : ''}</div>
+            <div class="lb-meta">${leagueLabel} • ${T('lbAccShort', { acc: e.acc || 0 })}${streakMeta}</div>
           </div>
           <div class="lb-score">
             <strong>${valText}</strong>
@@ -13085,12 +13282,12 @@ window.I18N = (function () {
     // Быстрые режимы смены
     $('quickEndlessBtn').addEventListener('click', () => {
       SOUND.click();
-      startShift({ id: 'endless', title: '🌙 Бесконечная смена' }, 'endless');
+      startShift({ id: 'endless', title: T('endlessTitle') }, 'endless');
     });
 
     $('mistakesDrillBtn').addEventListener('click', () => {
       SOUND.click();
-      startShift({ id: 'mistakes', title: '🔁 Работа над ошибками' }, 'mistakes');
+      startShift({ id: 'mistakes', title: T('mistakesTitle') }, 'mistakes');
     });
 
     // Кнопки внутри смены
@@ -13243,7 +13440,7 @@ window.I18N = (function () {
       e.target.value = '';
       if (!file) return;
       const hint = $('avatarUploadHint');
-      hint.textContent = '⏳ Обрабатываем фото...';
+      hint.textContent = T('avatarProcessing');
       try {
         const dataUrl = await compressAvatarFile(file);
         STORAGE.setAvatarImg(dataUrl);
@@ -13251,10 +13448,10 @@ window.I18N = (function () {
         if (TG) TG.haptic('success');
         renderStatsView();
         syncLeaderboard(true, true);
-        hint.textContent = '✅ Аватар обновлён и синхронизирован с рейтингом!';
+        hint.textContent = T('avatarUpdated');
       } catch (err) {
         SOUND.wrong();
-        hint.textContent = `❌ ${err.message || 'Не удалось загрузить фото'}`;
+        hint.textContent = `❌ ${err.message || T('avatarErrRead')}`;
       }
     });
 
@@ -13263,7 +13460,7 @@ window.I18N = (function () {
       STORAGE.setAvatarImg('');
       renderStatsView();
       syncLeaderboard(true, true);
-      $('avatarUploadHint').textContent = 'Фото удалено — используется эмодзи-аватар';
+      $('avatarUploadHint').textContent = T('avatarRemoved');
     });
 
     $('refreshLeaderboardBtn').addEventListener('click', () => {
@@ -13278,16 +13475,24 @@ window.I18N = (function () {
 
     $('shareProfileBtn').addEventListener('click', () => {
       if (TG) TG.haptic('light');
-      const entries = buildLeaderboardEntries('xp');
-      const pos = entries.findIndex(e => e.isMe) + 1;
       const st = STORAGE.get();
       const league = getLeague(st.xp);
+      const leagueLabel = league.key ? T(league.key) : `${league.icon} ${league.name}`;
       const code = getMyRatingCode();
-      const msg = `💊 Мой профиль в «Аптечной Смене»:\n${st.profileAvatar || '🧑‍⚕️'} ${getPlayerDisplayName()} (${league.icon} ${league.name})\n⭐ Опыт: ${st.xp} XP • Изучено: ${st.masteredDrugs.length}/${DRUGS.length} • Блиц: ${st.blitzBest}\n\nДобавь меня в свой рейтинг по коду:\n${code}`;
+      const msg = T('shareProfileText', {
+        avatar: st.profileAvatar || '🧑‍⚕️',
+        name: getPlayerDisplayName(),
+        league: leagueLabel,
+        xp: st.xp,
+        mastered: st.masteredDrugs.length,
+        total: DRUGS.length,
+        blitz: st.blitzBest,
+        code
+      });
       const shared = TG && TG.shareText(msg);
       if (!shared) {
-        $('shareProfileBtn').textContent = '✅ Скопировано!';
-        setTimeout(() => { $('shareProfileBtn').textContent = '📤 Поделиться'; }, 1800);
+        $('shareProfileBtn').textContent = T('copiedBtn');
+        setTimeout(() => { $('shareProfileBtn').textContent = T('shareProfileBtn'); }, 1800);
       }
     });
 
@@ -13306,9 +13511,9 @@ window.I18N = (function () {
         navigator.clipboard.writeText(code).catch(() => {});
       }
       if (TG && TG.isTelegram) {
-        TG.shareText(`💊 Добавь меня в рейтинг «Аптечной Смены»!\nМой код: ${code}`);
+        TG.shareText(T('shareCodeInvite', { code }));
       }
-      showFriendMsg(`✅ Ваш код скопирован: ${code}`, false);
+      showFriendMsg(T('friendCodeCopied', { code }), false);
     });
 
     $('addFriendBtn').addEventListener('click', () => {
@@ -13316,7 +13521,7 @@ window.I18N = (function () {
       const parsed = decodeFriendCode(raw);
       if (!parsed) {
         SOUND.wrong();
-        showFriendMsg('❌ Неверный код. Вставьте код вида AS1:..., который прислал друг.', true);
+        showFriendMsg(T('friendCodeInvalid'), true);
         return;
       }
       SOUND.correct();
@@ -13324,7 +13529,7 @@ window.I18N = (function () {
       STORAGE.upsertFriend(parsed);
       $('friendCodeInput').value = '';
       renderLeaderboard();
-      showFriendMsg(`✅ Игрок «${parsed.name}» добавлен в ваш рейтинг!`, false);
+      showFriendMsg(T('friendAdded', { name: parsed.name }), false);
     });
 
     // Модалка быстрого выбора дизайна из шапки
@@ -13343,7 +13548,7 @@ window.I18N = (function () {
     $('startDailyBtn').addEventListener('click', () => {
       SOUND.click();
       if (TG) TG.haptic('light');
-      startShift({ id: 'daily', title: `🔥 Смена дня (${STORAGE.getTodayKey()})` }, 'daily');
+      startShift({ id: 'daily', title: T('dailyShiftTitle', { date: STORAGE.getTodayKey() }) }, 'daily');
     });
 
     $('viewDailyTopBtn').addEventListener('click', () => {
@@ -13354,7 +13559,7 @@ window.I18N = (function () {
     $('createDuelBtn').addEventListener('click', () => {
       SOUND.click();
       if (TG) TG.haptic('light');
-      startShift({ id: 'duel', title: '⚔️ Дуэль с другом (PvP)' }, 'duel');
+      startShift({ id: 'duel', title: T('duelNewTitle') }, 'duel');
     });
 
     $('joinDuelBtn').addEventListener('click', () => {
@@ -13387,12 +13592,12 @@ window.I18N = (function () {
       const code = activeDuelData.code;
       const duelUrl = `${window.location.origin}/?duel=${code}`;
       const myEntry = (activeDuelData.participants || []).find(p => p.id === getMyPlayerId()) || (activeDuelData.participants || [])[0];
-      const scoreTxt = myEntry ? `${myEntry.correct}/${myEntry.total} за ${myEntry.timeSec}с` : '7 вопросов';
-      const msg = `⚔️ Бросаю тебе вызов в «Аптечной Смене»!\nМой результат: ${scoreTxt}.\nПройди точно такие же 7 вопросов!\n\nКод дуэли в @Phharmacy_bot: ${code}\nПрямая ссылка: ${duelUrl}`;
+      const scoreTxt = myEntry ? `${myEntry.correct}/${myEntry.total} (${myEntry.timeSec}s)` : '7';
+      const msg = T('shareDuelText', { score: scoreTxt, code, url: duelUrl });
       const shared = TG && TG.shareText(msg);
       if (!shared) {
-        $('duelInviteShareBtn').textContent = '✅ Ссылка скопирована!';
-        setTimeout(() => { $('duelInviteShareBtn').textContent = '⚔️ Отправить вызов в Telegram'; }, 1800);
+        $('duelInviteShareBtn').textContent = T('linkCopiedBtn');
+        setTimeout(() => { $('duelInviteShareBtn').textContent = T('duelInviteShareBtn'); }, 1800);
       }
     });
 
@@ -13403,7 +13608,7 @@ window.I18N = (function () {
         navigator.clipboard.writeText(activeDuelData.code).catch(() => {});
       }
       $('duelCopyCodeBtn').textContent = `✅ ${activeDuelData.code}`;
-      setTimeout(() => { $('duelCopyCodeBtn').textContent = '📋 Копировать код'; }, 1600);
+      setTimeout(() => { $('duelCopyCodeBtn').textContent = T('duelCopyCodeBtn'); }, 1600);
     });
 
     $('duelModalCloseBtn').addEventListener('click', () => {
@@ -13418,7 +13623,7 @@ window.I18N = (function () {
       pendingDuelInvite = null;
       SOUND.click();
       startShift(
-        { id: `duel_${d.code}`, title: `⚔️ Дуэль #${d.code}` },
+        { id: `duel_${d.code}`, title: T('duelShiftTitle', { code: d.code }) },
         'duel',
         { seed: d.seed, code: d.code }
       );
@@ -13493,6 +13698,13 @@ window.I18N = (function () {
 
     // Горячие клавиши
     document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        ['langModalBackdrop', 'themeModalBackdrop', 'duelInviteModal'].forEach(id => {
+          const m = $(id);
+          if (m) m.classList.add('hidden');
+        });
+        return;
+      }
       if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
 
       if (activeView === 'play-shift' && shiftSession) {
@@ -13517,6 +13729,7 @@ window.I18N = (function () {
 
   function refreshAllLanguageViews() {
     updateHeader();
+    updateSyncStatusUI();
     renderShiftsHome();
     renderThemesGrid('profileThemesGrid');
     renderThemesGrid('modalThemesGrid');
@@ -13534,13 +13747,18 @@ window.I18N = (function () {
     } else if (activeView === 'stats') {
       renderStatsView();
     } else if (activeView === 'play-shift' && shiftSession) {
-      const q = shiftSession.questions[shiftSession.index];
-      if (q && !shiftSession.locked) {
-        // Re-render options and labels in new language
-        if (shiftSession.mode === 'campaign' && shiftSession.config && shiftSession.config.id) {
-          const freshShift = SHIFTS.find(s => s.id === shiftSession.config.id);
-          if (freshShift) $('hudShiftTitle').textContent = freshShift.title;
-        }
+      shiftSession.questions.forEach(refreshQuestionLanguage);
+      if (shiftSession.mode === 'campaign' && shiftSession.config && shiftSession.config.id) {
+        const freshShift = SHIFTS.find(s => s.id === shiftSession.config.id);
+        if (freshShift) $('hudShiftTitle').textContent = freshShift.title;
+      } else if (shiftSession.mode === 'endless') {
+        $('hudShiftTitle').textContent = T('endlessTitle');
+      } else if (shiftSession.mode === 'mistakes') {
+        $('hudShiftTitle').textContent = T('mistakesTitle');
+      } else if (shiftSession.mode === 'daily') {
+        $('hudShiftTitle').textContent = T('dailyShiftTitle', { date: STORAGE.getTodayKey() });
+      }
+      if (!shiftSession.locked) {
         renderCurrentPatient();
       }
     }
