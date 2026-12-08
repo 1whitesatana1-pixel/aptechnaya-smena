@@ -183,29 +183,41 @@ button, input {
 /* ================= NAV ================= */
 .main-nav {
   display: flex;
-  gap: 8px;
+  flex-direction: column;
+  gap: 6px;
   margin: 18px 0 24px;
   padding: 6px;
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
-  overflow-x: auto;
+}
+
+.nav-row {
+  display: flex;
+  gap: 6px;
+  width: 100%;
+}
+
+.nav-row-pro {
+  padding-top: 6px;
+  border-top: 1px solid var(--border-subtle);
 }
 
 .nav-tab {
+  position: relative;
   flex: 1;
-  min-width: 110px;
+  min-width: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 11px 14px;
-  border: none;
+  gap: 7px;
+  padding: 10px 12px;
+  border: 1px solid transparent;
   border-radius: 11px;
   background: transparent;
   color: var(--text-secondary);
   font-weight: 600;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   cursor: pointer;
   transition: all var(--transition);
   white-space: nowrap;
@@ -220,6 +232,25 @@ button, input {
   background: linear-gradient(135deg, rgba(45, 212, 191, 0.18), rgba(16, 185, 129, 0.14));
   color: #5eead4;
   box-shadow: inset 0 0 0 1px rgba(45, 212, 191, 0.35);
+}
+
+.nav-tab-pro {
+  padding: 8px 10px;
+  font-size: 0.86rem;
+  background: rgba(251, 191, 36, 0.07);
+  border-color: rgba(251, 191, 36, 0.22);
+  color: var(--text-primary);
+}
+
+.nav-tab-pro:hover {
+  background: rgba(251, 191, 36, 0.14);
+  border-color: rgba(251, 191, 36, 0.42);
+}
+
+.nav-lock {
+  font-size: 0.78rem;
+  line-height: 1;
+  opacity: 0.9;
 }
 
 /* ================= VIEWS ================= */
@@ -1867,20 +1898,41 @@ html, body {
     border-radius: var(--radius-md);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
     z-index: 100;
+    gap: 5px;
+  }
+
+  .nav-row {
     gap: 4px;
+  }
+
+  .nav-row-pro {
+    padding-top: 5px;
   }
 
   .nav-tab {
     min-width: 0;
     flex-direction: column;
-    gap: 3px;
-    padding: 7px 4px;
-    font-size: 0.7rem;
+    gap: 2px;
+    padding: 6px 3px;
+    font-size: 0.68rem;
     border-radius: 10px;
   }
 
+  .nav-tab-pro {
+    padding: 6px 3px;
+    font-size: 0.68rem;
+  }
+
+  .nav-tab-pro .nav-lock {
+    position: absolute;
+    top: 3px;
+    right: 4px;
+    font-size: 0.64rem;
+    line-height: 1;
+  }
+
   .nav-icon {
-    font-size: 1.15rem;
+    font-size: 1.1rem;
     line-height: 1;
   }
 
@@ -3482,6 +3534,28 @@ body[data-theme="holiday"] .shift-icon {
 
 
 /* ==================== PRO-ЛАБОРАТОРИЯ: РЕЦЕПТЫ, БРЕНДЫ, ШПРИЦ-ДОЗАТОР, КВЕСТЫ ==================== */
+.nav-tab.nav-tab-pro.active,
+body[data-theme="telegram"] .nav-tab.nav-tab-pro.active,
+body[data-theme="holiday"] .nav-tab.nav-tab-pro.active {
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.26), rgba(245, 158, 11, 0.16));
+  color: #fde68a;
+  border-color: rgba(251, 191, 36, 0.58);
+  box-shadow: inset 0 0 0 1px rgba(251, 191, 36, 0.36);
+}
+
+body[data-theme="clinical"] .nav-tab.nav-tab-pro {
+  background: rgba(245, 158, 11, 0.08);
+  border-color: rgba(217, 119, 6, 0.28);
+  color: #78350f;
+}
+
+body[data-theme="clinical"] .nav-tab.nav-tab-pro.active {
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.3), rgba(245, 158, 11, 0.18));
+  color: #78350f;
+  border-color: rgba(217, 119, 6, 0.56);
+  box-shadow: inset 0 0 0 1px rgba(217, 119, 6, 0.32);
+}
+
 .prolab-header {
   display: flex;
   align-items: center;
@@ -4122,30 +4196,50 @@ body[data-theme="clinical"] .syringe-tick-lbl {
 
     <!-- Навигация -->
     <nav class="main-nav" aria-label="Разделы игры">
-      <button class="nav-tab active" data-view="shifts">
-        <span class="nav-icon">🏥</span>
-        <span data-i18n="navShifts">Смены</span>
-      </button>
-      <button class="nav-tab" data-view="blitz">
-        <span class="nav-icon">⚡</span>
-        <span data-i18n="navBlitz">Блиц</span>
-      </button>
-      <button class="nav-tab" data-view="flashcards">
-        <span class="nav-icon">🃏</span>
-        <span data-i18n="navFlashcards">Карточки</span>
-      </button>
-      <button class="nav-tab" data-view="reference">
-        <span class="nav-icon">📖</span>
-        <span data-i18n="navReference">Справочник</span>
-      </button>
-      <button class="nav-tab" data-view="prolab">
-        <span class="nav-icon">👑</span>
-        <span data-i18n="navProLab">PRO</span>
-      </button>
-      <button class="nav-tab" data-view="stats">
-        <span class="nav-icon">👤</span>
-        <span data-i18n="navProfile">Профиль</span>
-      </button>
+      <div class="nav-row nav-row-main">
+        <button class="nav-tab active" data-view="shifts">
+          <span class="nav-icon">🏥</span>
+          <span data-i18n="navShifts">Смены</span>
+        </button>
+        <button class="nav-tab" data-view="blitz">
+          <span class="nav-icon">⚡</span>
+          <span data-i18n="navBlitz">Блиц</span>
+        </button>
+        <button class="nav-tab" data-view="flashcards">
+          <span class="nav-icon">🃏</span>
+          <span data-i18n="navFlashcards">Карточки</span>
+        </button>
+        <button class="nav-tab" data-view="reference">
+          <span class="nav-icon">📖</span>
+          <span data-i18n="navReference">Справочник</span>
+        </button>
+        <button class="nav-tab" data-view="stats">
+          <span class="nav-icon">👤</span>
+          <span data-i18n="navProfile">Профиль</span>
+        </button>
+      </div>
+      <div class="nav-row nav-row-pro">
+        <button class="nav-tab nav-tab-pro" data-view="prolab" data-prolab-jump="rx">
+          <span class="nav-icon">🧪</span>
+          <span data-i18n="navProRx">Рецепты</span>
+          <span class="nav-lock" data-pro-lock aria-hidden="true">🔒</span>
+        </button>
+        <button class="nav-tab nav-tab-pro" data-view="prolab" data-prolab-jump="brands">
+          <span class="nav-icon">🏷️</span>
+          <span data-i18n="navProBrands">Бренды</span>
+          <span class="nav-lock" data-pro-lock aria-hidden="true">🔒</span>
+        </button>
+        <button class="nav-tab nav-tab-pro" data-view="prolab" data-prolab-jump="dose">
+          <span class="nav-icon">💉</span>
+          <span data-i18n="navProDose">Дозатор</span>
+          <span class="nav-lock" data-pro-lock aria-hidden="true">🔒</span>
+        </button>
+        <button class="nav-tab nav-tab-pro" data-view="prolab" data-prolab-jump="quests">
+          <span class="nav-icon">🎁</span>
+          <span data-i18n="navProQuests">Квесты</span>
+          <span class="nav-lock" data-pro-lock aria-hidden="true">🔒</span>
+        </button>
+      </div>
     </nav>
 
     <!-- Контент разделов -->
@@ -11611,6 +11705,10 @@ window.I18N = (function () {
       proNeedTelegram: 'Откройте игру в Telegram (@Phharmacy_bot), чтобы привязать PRO к вашему аккаунту.',
       proFrameSaved: '✅ Рамка аватара сохранена и обновлена в рейтинге!',
       navProLab: 'PRO',
+      navProRx: 'Рецепты',
+      navProBrands: 'Бренды',
+      navProDose: 'Дозатор',
+      navProQuests: 'Квесты',
       proLabTitle: '👑 PRO-лаборатория провизора',
       proLabSub: '4 эксклюзивных практических режима подписки PRO (49 ₽/мес • СБП): Рецепты, Бренды ↔ МНН, Шприц-дозатор и Сундук дня.',
       proLabActiveSub: '👑 Подписка PRO активна ({days} дн.) — все 4 режима и Сундук дня открыты!',
@@ -11995,6 +12093,10 @@ window.I18N = (function () {
       proNeedTelegram: 'Open @Phharmacy_bot in Telegram to link PRO to your account.',
       proFrameSaved: '✅ Avatar frame saved and synced to leaderboard!',
       navProLab: 'PRO',
+      navProRx: 'Rx Check',
+      navProBrands: 'Brands',
+      navProDose: 'Doser',
+      navProQuests: 'Quests',
       proLabTitle: '👑 Pharmacist PRO Lab',
       proLabSub: '4 exclusive clinical PRO modes (49 ₽/mo • SBP): Prescription Check, Brand ↔ INN, Syringe Doser & Daily Chest.',
       proLabActiveSub: '👑 PRO Active ({days} days left) — all 4 clinical modes & Daily Chest unlocked!',
@@ -12379,6 +12481,10 @@ window.I18N = (function () {
       proNeedTelegram: '请在 Telegram 中打开 @Phharmacy_bot 以绑定您的 PRO 会员。',
       proFrameSaved: '✅ 头像框已保存并同步到排行榜！',
       navProLab: 'PRO',
+      navProRx: '处方',
+      navProBrands: '商品名',
+      navProDose: '配药',
+      navProQuests: '任务',
       proLabTitle: '👑 药师 PRO 实战实验室',
       proLabSub: 'PRO 月度会员专属 4 大实战模式（49 ₽/月 • SBP）：处方审核、商品名↔通用名、注射器配药与每日宝箱。',
       proLabActiveSub: '👑 PRO 会员生效中（剩余 {days} 天）— 全部 4 大临床实战模式已解锁！',
@@ -12758,8 +12864,13 @@ window.I18N = (function () {
 
     document.querySelectorAll('.nav-tab').forEach(tab => {
       const tabView = tab.dataset.view;
-      const isShiftChild = (viewId === 'play-shift' || viewId === 'shift-summary') && tabView === 'shifts';
-      tab.classList.toggle('active', tabView === viewId || isShiftChild);
+      const jump = tab.dataset.prolabJump;
+      if (jump) {
+        tab.classList.toggle('active', viewId === 'prolab' && proLabTab === jump);
+      } else {
+        const isShiftChild = (viewId === 'play-shift' || viewId === 'shift-summary') && tabView === 'shifts';
+        tab.classList.toggle('active', tabView === viewId || isShiftChild);
+      }
     });
 
     if (viewId === 'shifts') renderShiftsHome();
@@ -14155,10 +14266,12 @@ window.I18N = (function () {
     });
   }
 
-  function switchProLabTab(tabId) {
-    proLabTab = tabId || 'rx';
+  function syncProLabTabUI() {
     document.querySelectorAll('[data-prolab-tab]').forEach(b => {
       b.classList.toggle('active', b.getAttribute('data-prolab-tab') === proLabTab);
+    });
+    document.querySelectorAll('.nav-tab[data-prolab-jump]').forEach(tab => {
+      tab.classList.toggle('active', activeView === 'prolab' && tab.dataset.prolabJump === proLabTab);
     });
     const panels = {
       rx: 'proTabRxPanel',
@@ -14170,6 +14283,11 @@ window.I18N = (function () {
       const p = $(panels[k]);
       if (p) p.classList.toggle('hidden', k !== proLabTab);
     });
+  }
+
+  function switchProLabTab(tabId) {
+    proLabTab = tabId || 'rx';
+    syncProLabTabUI();
     renderProLabView();
   }
 
@@ -14441,6 +14559,7 @@ window.I18N = (function () {
   }
 
   function renderProLabView() {
+    syncProLabTabUI();
     renderProLabLocks();
     if (!proState.isPro) return;
     if (proLabTab === 'rx') renderRxCase();
@@ -15209,7 +15328,13 @@ window.I18N = (function () {
     document.querySelectorAll('.nav-tab').forEach(tab => {
       tab.addEventListener('click', () => {
         SOUND.click();
-        showView(tab.dataset.view);
+        const jump = tab.dataset.prolabJump;
+        if (jump) {
+          proLabTab = jump;
+          showView('prolab');
+        } else {
+          showView(tab.dataset.view);
+        }
       });
     });
 
