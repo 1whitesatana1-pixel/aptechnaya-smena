@@ -2,8 +2,13 @@ import { DurableObject } from "cloudflare:workers";
 import crypto from "node:crypto";
 
 const ALLOWED_AVATARS = new Set(["🧑‍⚕️", "👩‍⚕️", "👨‍⚕️", "💊", "🩺", "🧬", "🦊", "🦉", "🎅", "⛄", "🦌"]);
-const SAFE_DATA_IMG_RE = /^data:image\/(webp|jpeg|jpg|png);base64,[A-Za-z0-9+\/=]+$/;
+const SAFE_DATA_IMG_RE = /^data:image\/(webp|jpeg|jpg|png);base64,[A-Za-z0-9+/=]+$/;
 const DUEL_CODE_CHARS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // 32 chars (power of 2)
+const PRO_PRICE_RUB = 49;
+const PRO_PRICE_STR = "49.00";
+const PRO_DURATION_MS = 30 * 24 * 60 * 60 * 1000;
+const ALLOWED_PRO_FRAMES = new Set(["", "gold", "neon", "emerald", "ice"]);
+const SAFE_EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 function sanitizeAvatarImg(raw) {
   if (typeof raw !== "string") return "";
@@ -194,12 +199,45 @@ export class GameStore extends DurableObject {
           data TEXT NOT NULL,
           created_at INTEGER NOT NULL DEFAULT 0
         );
+        CREATE TABLE IF NOT EXISTS subscriptions (
+          player_id TEXT PRIMARY KEY,
+          active_until INTEGER NOT NULL DEFAULT 0,
+          plan TEXT NOT NULL DEFAULT 'pro_1m',
+          frame TEXT NOT NULL DEFAULT 'gold',
+          updated_at INTEGER NOT NULL DEFAULT 0
+        );
+        CREATE TABLE IF NOT EXISTS payments (
+          order_id TEXT PRIMARY KEY,
+          yookassa_id TEXT,
+          player_id TEXT NOT NULL,
+          email TEXT,
+          amount_rub INTEGER NOT NULL DEFAULT 49,
+          status TEXT NOT NULL DEFAULT 'pending',
+          created_at INTEGER NOT NULL DEFAULT 0,
+          paid_at INTEGER NOT NULL DEFAULT 0
+        );
       `);
     });
   }
 
+  _getProMap() {
+    const now = Date.now();
+    const map = new Map();
+    const rows = this.ctx.storage.sql
+      .exec("SELECT player_id, active_until, frame FROM subscriptions WHERE active_until > ?", now)
+      .toArray();
+    for (const r of rows) {
+      map.set(r.player_id, {
+        activeUntil: Number(r.active_until) || 0,
+        frame: ALLOWED_PRO_FRAMES.has(r.frame) ? r.frame : "gold"
+      });
+    }
+    return map;
+  }
+
   _fetchPlayers() {
     const currentWeek = getWeekKey();
+    const proMap = this._getProMap();
     const rows = this.ctx.storage.sql
       .exec(
         "SELECT data FROM players WHERE id LIKE 'tg_%' ORDER BY xp DESC, blitz DESC, mastered DESC LIMIT 100"
@@ -211,9 +249,12 @@ export class GameStore extends DurableObject {
       try {
         const p = JSON.parse(row.data);
         if (!p || !p.id || !String(p.id).startsWith("tg_") || !p.name) continue;
+        const pro = proMap.get(p.id);
         players.push({
           ...p,
           isTelegram: true,
+          isPro: Boolean(pro),
+          proFrame: pro ? pro.frame : "",
           weeklyXp: p.weekKey === currentWeek ? (Number(p.weeklyXp) || 0) : 0,
           streak: Number(p.streak) || 0
         });
@@ -436,6 +477,118 @@ export class GameStore extends DurableObject {
 
     return duel;
   }
+
+  async getProStatus(playerId) {
+    if (!playerId) {
+      return { isPro: false, activeUntil: 0, daysLeft: 0, frame: "" };
+    }
+    const rows = this.ctx.storage.sql
+      .exec("SELECT active_until, frame FROM subscriptions WHERE player_id = ?", playerId)
+      .toArray();
+    if (rows.length === 0) {
+      return { isPro: false, activeUntil: 0, daysLeft: 0, frame: "" };
+    }
+    const now = Date.now();
+    const activeUntil = Number(rows[0].active_until) || 0;
+    const isPro = activeUntil > now;
+    const daysLeft = isPro ? Math.max(1, Math.ceil((activeUntil - now) / 86400000)) : 0;
+    const frame = ALLOWED_PRO_FRAMES.has(rows[0].frame) ? rows[0].frame : "gold";
+    return { isPro, activeUntil, daysLeft, frame: isPro ? frame : "" };
+  }
+
+  async setProFrame(playerId, frame) {
+    const status = await this.getProStatus(playerId);
+    if (!status.isPro) {
+      return { ok: false, error: "PRO subscription required" };
+    }
+    const safeFrame = ALLOWED_PRO_FRAMES.has(frame) ? frame : "gold";
+    this.ctx.storage.sql.exec(
+      "UPDATE subscriptions SET frame = ?, updated_at = ? WHERE player_id = ?",
+      safeFrame,
+      Date.now(),
+      playerId
+    );
+    return { ok: true, status: { ...status, frame: safeFrame } };
+  }
+
+  async createPaymentRecord(orderId, yookassaId, playerId, email) {
+    this.ctx.storage.sql.exec(
+      `INSERT INTO payments (order_id, yookassa_id, player_id, email, amount_rub, status, created_at, paid_at)
+       VALUES (?, ?, ?, ?, ?, 'pending', ?, 0)`,
+      orderId,
+      yookassaId || "",
+      playerId,
+      email || "",
+      PRO_PRICE_RUB,
+      Date.now()
+    );
+    return { ok: true };
+  }
+
+  async getPaymentRecord(orderId) {
+    const rows = this.ctx.storage.sql
+      .exec(
+        "SELECT order_id, yookassa_id, player_id, email, amount_rub, status, created_at, paid_at FROM payments WHERE order_id = ?",
+        orderId
+      )
+      .toArray();
+    return rows.length > 0 ? rows[0] : null;
+  }
+
+  async activatePayment(orderId, yookassaId) {
+    const rows = this.ctx.storage.sql
+      .exec(
+        "SELECT order_id, yookassa_id, player_id, status FROM payments WHERE order_id = ? OR (yookassa_id != '' AND yookassa_id = ?)",
+        orderId || "",
+        yookassaId || ""
+      )
+      .toArray();
+
+    if (rows.length === 0) {
+      return { ok: false, error: "Order not found" };
+    }
+
+    const rec = rows[0];
+    if (rec.status === "succeeded") {
+      const status = await this.getProStatus(rec.player_id);
+      return { ok: true, alreadyActivated: true, playerId: rec.player_id, status };
+    }
+
+    const now = Date.now();
+    this.ctx.storage.sql.exec(
+      "UPDATE payments SET status = 'succeeded', yookassa_id = COALESCE(NULLIF(?, ''), yookassa_id), paid_at = ? WHERE order_id = ?",
+      yookassaId || "",
+      now,
+      rec.order_id
+    );
+
+    const existingSub = this.ctx.storage.sql
+      .exec("SELECT active_until, frame FROM subscriptions WHERE player_id = ?", rec.player_id)
+      .toArray();
+
+    const prevUntil = existingSub.length > 0 ? (Number(existingSub[0].active_until) || 0) : 0;
+    const prevFrame = existingSub.length > 0 && ALLOWED_PRO_FRAMES.has(existingSub[0].frame)
+      ? existingSub[0].frame
+      : "gold";
+    const nextUntil = Math.max(now, prevUntil) + PRO_DURATION_MS;
+
+    this.ctx.storage.sql.exec(
+      `INSERT INTO subscriptions (player_id, active_until, plan, frame, updated_at)
+       VALUES (?, ?, 'pro_1m', ?, ?)
+       ON CONFLICT(player_id) DO UPDATE SET
+         active_until = excluded.active_until,
+         plan = 'pro_1m',
+         frame = excluded.frame,
+         updated_at = excluded.updated_at`,
+      rec.player_id,
+      nextUntil,
+      prevFrame || "gold",
+      now
+    );
+
+    const status = await this.getProStatus(rec.player_id);
+    return { ok: true, activated: true, playerId: rec.player_id, status };
+  }
 }
 
 async function handleLeaderboard(request, env, url) {
@@ -584,6 +737,257 @@ async function handleDuel(request, env, url) {
   }
 }
 
+function getYooKassaAuthHeader(env) {
+  const shopId = env.YOOKASSA_SHOP_ID && String(env.YOOKASSA_SHOP_ID).trim();
+  const secretKey = env.YOOKASSA_SECRET_KEY && String(env.YOOKASSA_SECRET_KEY).trim();
+  if (!shopId || !secretKey) return null;
+  return "Basic " + btoa(`${shopId}:${secretKey}`);
+}
+
+async function fetchYooKassaPayment(paymentId, authHeader) {
+  const res = await fetch(`https://api.yookassa.ru/v3/payments/${encodeURIComponent(paymentId)}`, {
+    method: "GET",
+    headers: {
+      "Authorization": authHeader,
+      "Content-Type": "application/json"
+    }
+  });
+  if (!res.ok) return null;
+  return res.json().catch(() => null);
+}
+
+async function handleProStatus(request, env, url) {
+  try {
+    const rawId = url.searchParams.get("playerId") || "";
+    const playerId = /^tg_[0-9]{4,20}$/.test(rawId) ? rawId : "";
+    const stub = env.GAME_STORE.getByName("leaderboard-main");
+    const status = await stub.getProStatus(playerId);
+    const configured = Boolean(getYooKassaAuthHeader(env));
+    return jsonResponse({
+      ok: true,
+      ...status,
+      plan: { id: "pro_1m", priceRub: PRO_PRICE_RUB, days: 30, paymentMethod: "sbp" },
+      configured
+    });
+  } catch (err) {
+    console.error(JSON.stringify({ event: "pro_status_error", message: String(err && err.message ? err.message : err) }));
+    return jsonResponse({ ok: false, error: "PRO status error" }, 500);
+  }
+}
+
+async function handleProFrame(request, env) {
+  try {
+    if (request.method !== "POST") {
+      return jsonResponse({ ok: false, error: "Method not allowed" }, 405);
+    }
+    const body = await request.json().catch(() => null);
+    if (!body) return jsonResponse({ ok: false, error: "Invalid body" }, 400);
+
+    const tgParsed = parseInitData(body.initData, env.TELEGRAM_BOT_TOKEN);
+    if (tgParsed && tgParsed.invalidSignature) {
+      return jsonResponse({ ok: false, error: "Invalid Telegram signature" }, 401);
+    }
+    const playerId = sanitizeTelegramId({ id: body.playerId }, tgParsed);
+    if (!playerId) {
+      return jsonResponse({ ok: false, error: "Telegram account required" }, 400);
+    }
+    const frame = typeof body.frame === "string" ? body.frame.trim() : "gold";
+    const stub = env.GAME_STORE.getByName("leaderboard-main");
+    const res = await stub.setProFrame(playerId, frame);
+    if (!res.ok) {
+      return jsonResponse(res, 403);
+    }
+    return jsonResponse({ ok: true, ...res.status });
+  } catch (err) {
+    console.error(JSON.stringify({ event: "pro_frame_error", message: String(err && err.message ? err.message : err) }));
+    return jsonResponse({ ok: false, error: "Frame update error" }, 500);
+  }
+}
+
+async function handleYooKassaCreate(request, env, url) {
+  try {
+    if (request.method !== "POST") {
+      return jsonResponse({ ok: false, error: "Method not allowed" }, 405);
+    }
+    const body = await request.json().catch(() => null);
+    if (!body) return jsonResponse({ ok: false, error: "Missing payload" }, 400);
+
+    const tgParsed = parseInitData(body.initData, env.TELEGRAM_BOT_TOKEN);
+    if (tgParsed && tgParsed.invalidSignature) {
+      return jsonResponse({ ok: false, error: "Invalid Telegram signature" }, 401);
+    }
+
+    const playerId = sanitizeTelegramId({ id: body.playerId }, tgParsed);
+    if (!playerId) {
+      return jsonResponse({ ok: false, error: "Откройте игру через @Phharmacy_bot в Telegram, чтобы привязать подписку к вашему аккаунту." }, 400);
+    }
+
+    const email = typeof body.email === "string" ? body.email.trim().slice(0, 120) : "";
+    if (!SAFE_EMAIL_RE.test(email)) {
+      return jsonResponse({ ok: false, error: "Укажите корректный email для электронного чека (54-ФЗ)." }, 400);
+    }
+
+    const authHeader = getYooKassaAuthHeader(env);
+    if (!authHeader) {
+      return jsonResponse({
+        ok: false,
+        notConfigured: true,
+        error: "Оплата через ЮKassa СБП подключается: добавьте секреты YOOKASSA_SHOP_ID и YOOKASSA_SECRET_KEY в Cloudflare Workers."
+      }, 503);
+    }
+
+    const orderId = crypto.randomUUID();
+    const returnUrl = `${url.origin}/?pro_order=${encodeURIComponent(orderId)}`;
+
+    const ykPayload = {
+      amount: {
+        value: PRO_PRICE_STR,
+        currency: "RUB"
+      },
+      capture: true,
+      confirmation: {
+        type: "redirect",
+        return_url: returnUrl
+      },
+      payment_method_data: {
+        type: "sbp"
+      },
+      description: "PRO-подписка «Аптечная Смена» на 1 месяц (30 дней)",
+      metadata: {
+        order_id: orderId,
+        player_id: playerId,
+        plan: "pro_1m"
+      },
+      receipt: {
+        customer: { email },
+        items: [
+          {
+            description: "PRO-подписка «Аптечная Смена» (1 месяц)",
+            quantity: "1.00",
+            amount: {
+              value: PRO_PRICE_STR,
+              currency: "RUB"
+            },
+            vat_code: 1,
+            payment_subject: "service",
+            payment_mode: "full_payment"
+          }
+        ]
+      }
+    };
+
+    const ykRes = await fetch("https://api.yookassa.ru/v3/payments", {
+      method: "POST",
+      headers: {
+        "Authorization": authHeader,
+        "Idempotence-Key": orderId,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(ykPayload)
+    });
+
+    const ykData = await ykRes.json().catch(() => null);
+    if (!ykRes.ok || !ykData || !ykData.id || !ykData.confirmation || !ykData.confirmation.confirmation_url) {
+      console.error(JSON.stringify({ event: "yookassa_create_failed", status: ykRes.status, detail: ykData }));
+      return jsonResponse({
+        ok: false,
+        error: (ykData && ykData.description) || "Не удалось создать платёж СБП в ЮKassa"
+      }, 502);
+    }
+
+    const stub = env.GAME_STORE.getByName("leaderboard-main");
+    await stub.createPaymentRecord(orderId, ykData.id, playerId, email);
+
+    return jsonResponse({
+      ok: true,
+      orderId,
+      paymentId: ykData.id,
+      confirmationUrl: ykData.confirmation.confirmation_url
+    });
+  } catch (err) {
+    console.error(JSON.stringify({ event: "yookassa_create_error", message: String(err && err.message ? err.message : err) }));
+    return jsonResponse({ ok: false, error: "Payment creation error" }, 500);
+  }
+}
+
+async function handleYooKassaWebhook(request, env) {
+  try {
+    if (request.method !== "POST") {
+      return jsonResponse({ ok: false, error: "Method not allowed" }, 405);
+    }
+    const authHeader = getYooKassaAuthHeader(env);
+    if (!authHeader) {
+      return jsonResponse({ ok: false, error: "YooKassa not configured" }, 503);
+    }
+
+    const body = await request.json().catch(() => null);
+    const event = body && body.event;
+    const paymentObj = body && body.object;
+    const paymentId = paymentObj && typeof paymentObj.id === "string" ? paymentObj.id : "";
+
+    if (!paymentId) {
+      return jsonResponse({ ok: false, error: "Missing payment id" }, 400);
+    }
+
+    if (event !== "payment.succeeded") {
+      return jsonResponse({ ok: true, ignored: true });
+    }
+
+    // Verify payment status directly with YooKassa API to prevent forged webhooks
+    const verified = await fetchYooKassaPayment(paymentId, authHeader);
+    if (!verified || verified.status !== "succeeded" || !verified.paid) {
+      return jsonResponse({ ok: false, error: "Payment not verified as succeeded" }, 400);
+    }
+    if (!verified.amount || verified.amount.currency !== "RUB" || Number(verified.amount.value) < PRO_PRICE_RUB) {
+      return jsonResponse({ ok: false, error: "Invalid payment amount" }, 400);
+    }
+
+    const orderId = verified.metadata && verified.metadata.order_id ? String(verified.metadata.order_id) : "";
+    const stub = env.GAME_STORE.getByName("leaderboard-main");
+    const result = await stub.activatePayment(orderId, verified.id);
+    console.log(JSON.stringify({ event: "yookassa_webhook_processed", paymentId: verified.id, orderId, ok: result.ok }));
+    return jsonResponse({ ok: true });
+  } catch (err) {
+    console.error(JSON.stringify({ event: "yookassa_webhook_error", message: String(err && err.message ? err.message : err) }));
+    return jsonResponse({ ok: false, error: "Webhook error" }, 500);
+  }
+}
+
+async function handleYooKassaCheck(request, env, url) {
+  try {
+    const orderId = String(url.searchParams.get("orderId") || "").trim();
+    if (!orderId || orderId.length > 64) {
+      return jsonResponse({ ok: false, error: "Invalid orderId" }, 400);
+    }
+
+    const stub = env.GAME_STORE.getByName("leaderboard-main");
+    const rec = await stub.getPaymentRecord(orderId);
+    if (!rec) {
+      return jsonResponse({ ok: false, error: "Order not found" }, 404);
+    }
+
+    if (rec.status === "succeeded") {
+      const status = await stub.getProStatus(rec.player_id);
+      return jsonResponse({ ok: true, paid: true, ...status });
+    }
+
+    const authHeader = getYooKassaAuthHeader(env);
+    if (authHeader && rec.yookassa_id) {
+      const verified = await fetchYooKassaPayment(rec.yookassa_id, authHeader);
+      if (verified && verified.status === "succeeded" && verified.paid) {
+        const activated = await stub.activatePayment(orderId, verified.id);
+        return jsonResponse({ ok: true, paid: true, ...(activated.status || {}) });
+      }
+      return jsonResponse({ ok: true, paid: false, status: verified ? verified.status : rec.status });
+    }
+
+    return jsonResponse({ ok: true, paid: false, status: rec.status });
+  } catch (err) {
+    console.error(JSON.stringify({ event: "yookassa_check_error", message: String(err && err.message ? err.message : err) }));
+    return jsonResponse({ ok: false, error: "Payment check error" }, 500);
+  }
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -592,6 +996,21 @@ export default {
     }
     if (url.pathname === "/api/duel") {
       return handleDuel(request, env, url);
+    }
+    if (url.pathname === "/api/pro/status") {
+      return handleProStatus(request, env, url);
+    }
+    if (url.pathname === "/api/pro/frame") {
+      return handleProFrame(request, env);
+    }
+    if (url.pathname === "/api/yookassa/create") {
+      return handleYooKassaCreate(request, env, url);
+    }
+    if (url.pathname === "/api/yookassa/webhook") {
+      return handleYooKassaWebhook(request, env);
+    }
+    if (url.pathname === "/api/yookassa/check") {
+      return handleYooKassaCheck(request, env, url);
     }
     return env.ASSETS.fetch(request);
   }
