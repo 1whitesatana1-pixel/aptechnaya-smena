@@ -3480,6 +3480,396 @@ body[data-theme="holiday"] .shift-icon {
   box-shadow: 0 0 0 2.5px #93c5fd, 0 0 12px rgba(147, 197, 253, 0.45);
 }
 
+
+/* ==================== PRO-ЛАБОРАТОРИЯ: РЕЦЕПТЫ, БРЕНДЫ, ШПРИЦ-ДОЗАТОР, КВЕСТЫ ==================== */
+.prolab-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 16px 20px;
+  border-radius: 18px;
+  border: 1px solid rgba(251, 191, 36, 0.34);
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.12), rgba(45, 212, 191, 0.06));
+  margin-bottom: 16px;
+}
+
+.prolab-header h2 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.prolab-header p {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-top: 3px;
+}
+
+.prolab-subtabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.prolab-lock-badge {
+  font-size: 0.78rem;
+  margin-left: 4px;
+  opacity: 0.85;
+}
+
+.pro-gate-card {
+  text-align: center;
+  padding: 32px 20px;
+  border-radius: 18px;
+  border: 1px dashed rgba(251, 191, 36, 0.44);
+  background: var(--bg-surface);
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.pro-gate-icon {
+  font-size: 2.6rem;
+  margin-bottom: 8px;
+}
+
+.pro-gate-card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+  color: var(--text-primary);
+}
+
+.pro-gate-card p {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  max-width: 480px;
+  margin: 0 auto 18px;
+}
+
+.prolab-stage {
+  max-width: 680px;
+  margin: 0 auto;
+  display: grid;
+  gap: 14px;
+}
+
+.prolab-hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+/* Бланк рецепта */
+.rx-paper-card {
+  position: relative;
+  border-radius: 16px;
+  padding: 20px;
+  background: #fffdf7;
+  color: #1e293b;
+  border: 2px solid #cbd5e1;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+
+.rx-paper-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px dashed #94a3b8;
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #475569;
+  letter-spacing: 0.04em;
+}
+
+.rx-patient-line {
+  font-weight: 800;
+  font-size: 1rem;
+  color: #0f172a;
+  margin-bottom: 6px;
+}
+
+.rx-note-line {
+  font-size: 0.88rem;
+  color: #334155;
+  margin-bottom: 14px;
+  line-height: 1.45;
+}
+
+.rx-drugs-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.rx-drug-pill {
+  padding: 6px 12px;
+  border-radius: 10px;
+  background: #e2e8f0;
+  color: #0f172a;
+  font-weight: 800;
+  font-size: 0.86rem;
+  border: 1px solid #cbd5e1;
+}
+
+.rx-stamp-mark {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  border: 3px solid transparent;
+  font-weight: 900;
+  font-size: 1rem;
+  letter-spacing: 0.08em;
+  transform: rotate(-12deg) scale(1.3);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.rx-stamp-mark.show {
+  opacity: 1;
+  transform: rotate(-12deg) scale(1);
+}
+
+.rx-stamp-mark.is-approve {
+  color: #047857;
+  border-color: #047857;
+  background: rgba(236, 253, 245, 0.96);
+}
+
+.rx-stamp-mark.is-reject {
+  color: #b91c1c;
+  border-color: #b91c1c;
+  background: rgba(254, 242, 242, 0.96);
+}
+
+.rx-actions-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+@media (max-width: 520px) {
+  .rx-actions-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Тренажёр Бренд <-> МНН */
+.brand-dir-switch {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.brand-hero-box {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 18px;
+  border-radius: 16px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.brand-pack-visual {
+  min-width: 150px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  text-align: center;
+  font-weight: 900;
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+  background: linear-gradient(135deg, rgba(45, 212, 191, 0.16), rgba(251, 191, 36, 0.14));
+  border: 1px solid rgba(45, 212, 191, 0.36);
+  color: var(--text-primary);
+}
+
+.brand-opts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (max-width: 520px) {
+  .brand-opts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.brand-choice-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.brand-choice-btn:hover:not(:disabled) {
+  border-color: var(--accent-teal);
+  background: var(--bg-card-hover);
+}
+
+.brand-choice-btn strong { font-size: 0.95rem; }
+.brand-choice-btn span { font-size: 0.78rem; color: var(--text-secondary); }
+.brand-choice-btn.ok { border-color: #10b981; background: rgba(16, 185, 129, 0.16); }
+.brand-choice-btn.bad { border-color: #ef4444; background: rgba(239, 68, 68, 0.16); }
+
+/* Шприц-дозатор */
+.dose-card {
+  padding: 20px;
+  border-radius: 16px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+}
+
+.syringe-shell {
+  position: relative;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--bg-elevated);
+  border: 2px solid var(--border-strong);
+  overflow: hidden;
+  margin: 16px 0 12px;
+}
+
+.syringe-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, rgba(45, 212, 191, 0.55), rgba(52, 211, 153, 0.85));
+  transition: width 0.12s ease;
+}
+
+.syringe-scale {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+  font-variant-numeric: tabular-nums;
+}
+
+.dose-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.dose-slider-row input[type="range"] {
+  flex: 1;
+  accent-color: var(--accent-teal);
+  cursor: pointer;
+}
+
+.dose-readout-pill {
+  min-width: 78px;
+  text-align: center;
+  padding: 6px 10px;
+  border-radius: 10px;
+  font-weight: 800;
+  font-size: 0.92rem;
+  background: rgba(45, 212, 191, 0.14);
+  color: var(--accent-teal);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Обратная связь и квесты PRO */
+.prolab-feedback {
+  padding: 13px 16px;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  border: 1px solid var(--border-subtle);
+}
+
+.prolab-feedback.ok {
+  background: rgba(16, 185, 129, 0.14);
+  border-color: rgba(16, 185, 129, 0.42);
+  color: var(--text-primary);
+}
+
+.prolab-feedback.bad {
+  background: rgba(239, 68, 68, 0.14);
+  border-color: rgba(239, 68, 68, 0.42);
+  color: var(--text-primary);
+}
+
+.pro-quests-card {
+  padding: 18px;
+  border-radius: 16px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  display: grid;
+  gap: 12px;
+}
+
+.pro-quest-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+.pro-quest-row.done {
+  border-color: rgba(52, 211, 153, 0.45);
+}
+
+.pro-quest-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  margin-top: 6px;
+  overflow: hidden;
+}
+
+.pro-quest-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #2dd4bf, #fbbf24);
+  transition: width 0.25s ease;
+}
+
+.pro-chest-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.14), rgba(45, 212, 191, 0.08));
+  border: 1px solid rgba(251, 191, 36, 0.36);
+}
+
 </style>
 </head>
 <body>
@@ -3573,6 +3963,10 @@ body[data-theme="holiday"] .shift-icon {
       <button class="nav-tab" data-view="reference">
         <span class="nav-icon">📖</span>
         <span data-i18n="navReference">Справочник</span>
+      </button>
+      <button class="nav-tab" data-view="prolab">
+        <span class="nav-icon">👑</span>
+        <span data-i18n="navProLab">PRO</span>
       </button>
       <button class="nav-tab" data-view="stats">
         <span class="nav-icon">👤</span>
@@ -3976,6 +4370,146 @@ body[data-theme="holiday"] .shift-icon {
         </div>
       </section>
 
+      <!-- ================= РАЗДЕЛ 4.5: PRO-ЛАБОРАТОРИЯ (РЕЦЕПТЫ, БРЕНДЫ, ДОЗАТОР, КВЕСТЫ) ================= -->
+      <section id="view-prolab" class="view">
+        <div class="prolab-header">
+          <div>
+            <h2 data-i18n="proLabTitle">👑 PRO-лаборатория провизора</h2>
+            <p id="proLabSubtitle" data-i18n="proLabSub">4 эксклюзивных практических режима подписки PRO (49 ₽/мес • СБП): Рецепты, Бренды ↔ МНН, Шприц-дозатор и Сундук дня.</p>
+          </div>
+          <button class="btn btn-primary btn-sm" id="proLabOpenModalBtn" type="button" data-i18n="proOpenBtn">👑 Подключить 49 ₽</button>
+        </div>
+
+        <div class="prolab-subtabs">
+          <button class="subtab active" data-prolab-tab="rx"><span data-i18n="proTabRx">🧪 Рецепты</span><span class="prolab-lock-badge" data-pro-lock>🔒</span></button>
+          <button class="subtab" data-prolab-tab="brands"><span data-i18n="proTabBrands">🏷️ Бренды ↔ МНН</span><span class="prolab-lock-badge" data-pro-lock>🔒</span></button>
+          <button class="subtab" data-prolab-tab="dose"><span data-i18n="proTabDose">💉 Дозатор</span><span class="prolab-lock-badge" data-pro-lock>🔒</span></button>
+          <button class="subtab" data-prolab-tab="quests"><span data-i18n="proTabQuests">🎁 Квесты PRO</span><span class="prolab-lock-badge" data-pro-lock>🔒</span></button>
+        </div>
+
+        <!-- 1. Проверка рецептов -->
+        <div id="proTabRxPanel">
+          <div id="rxLockedGate" class="pro-gate-card">
+            <div class="pro-gate-icon">🧪🔒</div>
+            <h3 data-i18n="gateRxTitle">Режим «Проверка рецептов» открывается в PRO</h3>
+            <p data-i18n="gateRxDesc">12 клинических бланков в стиле «Papers, Please»: проверяйте рецепты на опасные лекарственные взаимодействия и ставьте штамп «ВЫДАНО» или «СТОП!».</p>
+            <button class="btn btn-primary btn-lg" type="button" data-open-pro-buy data-i18n="gateUnlockBtn">👑 Открыть все PRO-режимы — 49 ₽/мес (СБП)</button>
+          </div>
+          <div id="rxPlayArea" class="prolab-stage hidden">
+            <div class="prolab-hud">
+              <span id="rxCounterText">Рецепт 1 / 12</span>
+              <span id="rxScoreText">Верно: 0 • 🔥 0</span>
+            </div>
+            <div class="rx-paper-card">
+              <div class="rx-paper-top">
+                <span id="rxCodeText">РЕЦЕПТ №408</span>
+                <span data-i18n="rxFormCode">Форма №107-1/у</span>
+              </div>
+              <div class="rx-patient-line" id="rxPatientText"></div>
+              <div class="rx-note-line" id="rxNoteText"></div>
+              <div class="rx-drugs-row" id="rxDrugsRow"></div>
+              <div class="rx-stamp-mark" id="rxStampMark">СТОП!</div>
+            </div>
+            <div class="rx-actions-row">
+              <button class="btn btn-success btn-lg" id="rxApproveBtn" type="button" data-i18n="rxApproveBtn">✅ ВЫДАТЬ ПО РЕЦЕПТУ</button>
+              <button class="btn btn-danger-soft btn-lg" id="rxRejectBtn" type="button" data-i18n="rxRejectBtn">🚫 ОПАСНО — СТОП!</button>
+            </div>
+            <div class="prolab-feedback hidden" id="rxFeedbackBox"></div>
+            <div style="display:flex; justify-content:flex-end;">
+              <button class="btn btn-primary hidden" id="rxNextBtn" type="button" data-i18n="rxNextBtn">Следующий рецепт →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Тренажёр Бренд <-> МНН -->
+        <div id="proTabBrandsPanel" class="hidden">
+          <div id="brandsLockedGate" class="pro-gate-card">
+            <div class="pro-gate-icon">🏷️🔒</div>
+            <h3 data-i18n="gateBrandsTitle">Тренажёр «Бренд ↔ МНН» открывается в PRO</h3>
+            <p data-i18n="gateBrandsDesc">20 хитовых аптечных брендов (Конкор, Ксарелто, Омник, Ксалатан, Монурал, Атаракс…) в двух направлениях: Бренд → МНН и МНН → Бренд.</p>
+            <button class="btn btn-primary btn-lg" type="button" data-open-pro-buy data-i18n="gateUnlockBtn">👑 Открыть все PRO-режимы — 49 ₽/мес (СБП)</button>
+          </div>
+          <div id="brandsPlayArea" class="prolab-stage hidden">
+            <div class="prolab-hud">
+              <span id="brandCounterText">Бренд 1 / 20</span>
+              <div class="brand-dir-switch">
+                <button class="btn btn-outline btn-sm active" id="brandDirToMnnBtn" type="button" data-i18n="brandDirToMnn">Бренд → МНН</button>
+                <button class="btn btn-outline btn-sm" id="brandDirToBrandBtn" type="button" data-i18n="brandDirToBrand">МНН → Бренд</button>
+              </div>
+            </div>
+            <div class="brand-hero-box">
+              <div class="brand-pack-visual" id="brandPackTitle">КОНКОР</div>
+              <div style="flex:1; min-width:200px;">
+                <div style="font-size:0.78rem; color:var(--accent-teal); font-weight:700; margin-bottom:4px;" id="brandAskLabel">Покупатель у кассы:</div>
+                <div style="font-size:0.95rem;" id="brandQuoteText"></div>
+              </div>
+            </div>
+            <div class="brand-opts-grid" id="brandOptionsGrid"></div>
+            <div class="prolab-feedback hidden" id="brandFeedbackBox"></div>
+            <div style="display:flex; justify-content:flex-end;">
+              <button class="btn btn-primary hidden" id="brandNextBtn" type="button" data-i18n="brandNextBtn">Следующий бренд →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Шприц-дозатор -->
+        <div id="proTabDosePanel" class="hidden">
+          <div id="doseLockedGate" class="pro-gate-card">
+            <div class="pro-gate-icon">💉🔒</div>
+            <h3 data-i18n="gateDoseTitle">Тренажёр «Шприц-дозатор» открывается в PRO</h3>
+            <p data-i18n="gateDoseDesc">8 клинических задач на расчёт детских и взрослых дозировок (мг/кг → мл) с интерактивным шприцем и разбором формулы.</p>
+            <button class="btn btn-primary btn-lg" type="button" data-open-pro-buy data-i18n="gateUnlockBtn">👑 Открыть все PRO-режимы — 49 ₽/мес (СБП)</button>
+          </div>
+          <div id="dosePlayArea" class="prolab-stage hidden">
+            <div class="prolab-hud">
+              <span id="doseCounterText">Задача 1 / 8</span>
+              <span id="doseScoreText">Верно: 0</span>
+            </div>
+            <div class="dose-card">
+              <span class="task-badge" id="doseTagText">👶 Педиатрия</span>
+              <h3 id="doseTitleText" style="margin: 8px 0 6px;"></h3>
+              <p id="doseProblemText" style="color: var(--text-secondary); font-size: 0.92rem;"></p>
+
+              <div class="syringe-shell">
+                <div class="syringe-fill" id="syringeFillBar" style="width: 33%"></div>
+                <div class="syringe-scale" id="syringeScaleRow"></div>
+              </div>
+              <div class="dose-slider-row">
+                <input type="range" id="doseSliderInput" min="0" max="15" step="0.5" value="5" />
+                <span class="dose-readout-pill" id="doseReadoutText">5.0 мл</span>
+              </div>
+              <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button class="btn btn-primary" id="doseCheckBtn" type="button" data-i18n="doseCheckBtn">💉 Проверить дозу</button>
+                <button class="btn btn-outline hidden" id="doseNextBtn" type="button" data-i18n="doseNextBtn">Следующая задача →</button>
+              </div>
+            </div>
+            <div class="prolab-feedback hidden" id="doseFeedbackBox"></div>
+          </div>
+        </div>
+
+        <!-- 4. Ежедневные квесты PRO и Сундук -->
+        <div id="proTabQuestsPanel" class="hidden">
+          <div id="questsLockedGate" class="pro-gate-card">
+            <div class="pro-gate-icon">🎁🔒</div>
+            <h3 data-i18n="gateQuestsTitle">Квесты дня и Сундук PRO (+150 XP)</h3>
+            <p data-i18n="gateQuestsDesc">Выполняйте задания в «Рецептах», «Брендах» и «Дозаторе», чтобы каждый день открывать Сундук дежурного с наградой +150 XP!</p>
+            <button class="btn btn-primary btn-lg" type="button" data-open-pro-buy data-i18n="gateUnlockBtn">👑 Открыть все PRO-режимы — 49 ₽/мес (СБП)</button>
+          </div>
+          <div id="questsPlayArea" class="prolab-stage hidden">
+            <div class="pro-quests-card">
+              <div id="proQuestsList"></div>
+              <div class="pro-chest-row">
+                <div>
+                  <strong id="proChestTitle" data-i18n="proChestTitle">🎁 Сундук дежурного PRO</strong>
+                  <p style="font-size:0.82rem; color:var(--text-secondary);" id="proChestSub" data-i18n="proChestSub">Закройте 2 любых квеста, чтобы забрать +150 XP!</p>
+                </div>
+                <button class="btn btn-primary" id="proOpenChestBtn" type="button" disabled data-i18n="proOpenChestBtn">🎁 Открыть (+150 XP)</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- ================= РАЗДЕЛ 5: ПРОФИЛЬ, РЕЙТИНГ И ДИЗАЙНЫ ================= -->
       <section id="view-stats" class="view">
         <!-- Карточка профиля -->
@@ -4159,9 +4693,10 @@ body[data-theme="holiday"] .shift-icon {
           <span class="pro-sbp-pill" data-i18n="proSbpBadge">⚡ СБП • ЮKassa</span>
         </div>
         <ul class="pro-perks-list">
-          <li><span>👑</span><span data-i18n="proPerk1">Значок PRO рядом с именем в профиле и глобальном рейтинге Telegram</span></li>
-          <li><span>✨</span><span data-i18n="proPerk2">4 эксклюзивные светящиеся рамки аватара (Золото, Неон, Изумруд, Лёд)</span></li>
-          <li><span>⚡</span><span data-i18n="proPerk3">+50% к опыту (XP) за правильные ответы в сменах и Блице</span></li>
+          <li><span>🧪</span><span data-i18n="proPerkRx">Проверка рецептов — 12 бланков на опасные взаимодействия (Papers, Please)</span></li>
+          <li><span>🏷️</span><span data-i18n="proPerkBrands">Тренажёр «Бренд ↔ МНН» — 20 топовых брендов аптеки в обоих направлениях</span></li>
+          <li><span>💉</span><span data-i18n="proPerkDose">Шприц-дозатор (8 задач мг/кг → мл) + 🎁 Ежедневные квесты PRO (+150 XP)</span></li>
+          <li><span>👑</span><span data-i18n="proPerk1">Значок PRO в рейтинге Telegram, 4 рамки аватара и +50% XP</span></li>
         </ul>
       </div>
 
@@ -9975,6 +10510,162 @@ window.PHARMA_I18N_CONTENT = {"en":{"categories":{"cardio":{"name":"Cardiology",
 
 </script>
   <script>
+// Данные PRO-режимов: Проверка рецептов (12), Бренд ↔ МНН (20), Шприц-дозатор (8) — RU / EN / ZH
+window.PRO_MODES_DATA = (function () {
+  const RX_CASES = [
+    {
+      id: 'rx_408', code: '№408', safe: false,
+      ru: { patient: 'Мужчина, 58 лет • Стенокардия', note: 'Постоянно носит спрей от болей в груди, просит добавить препарат от эректильной дисфункции.', drugs: ['Нитроглицерин', 'Силденафил'], explain: 'Смертельно опасное падение давления (коллапс)! Органические нитраты + ингибиторы ФДЭ-5 строго несовместимы.' },
+      en: { patient: 'Male, 58 y.o. • Angina Pectoris', note: 'Carries sublingual spray for chest pain; asks to add an ED tablet.', drugs: ['Nitroglycerin', 'Sildenafil'], explain: 'Fatal blood pressure collapse! Organic nitrates and PDE-5 inhibitors are strictly contraindicated together.' },
+      zh: { patient: '男性，58岁 • 心绞痛', note: '随身携带缓解胸痛的喷雾剂，要求同时配一种改善勃起功能的药。', drugs: ['硝酸甘油', '西地那非'], explain: '致命性血压骤降（休克）！硝酸酯类与PDE-5抑制剂严禁联用。' }
+    },
+    {
+      id: 'rx_409', code: '№409', safe: false,
+      ru: { patient: 'Женщина, 64 года • Механический клапан сердца', note: 'Постоянно принимает антикоагулянт, пожаловалась на боль в колене.', drugs: ['Варфарин', 'Ибупрофен'], explain: 'Опасно! НПВС повреждают слизистую ЖКТ и усиливают антикоагулянтный эффект — высокий риск желудочно-кишечного кровотечения.' },
+      en: { patient: 'Female, 64 y.o. • Mechanical Heart Valve', note: 'Takes a daily anticoagulant; complains of knee pain.', drugs: ['Warfarin', 'Ibuprofen'], explain: 'Dangerous! NSAIDs injure gastric mucosa and potentiate warfarin — high risk of major GI bleeding.' },
+      zh: { patient: '女性，64岁 • 机械心脏瓣膜置换术后', note: '长期口服抗凝药，因膝关节疼痛来配止痛药。', drugs: ['华法林', '布洛芬'], explain: '危险！NSAIDs 损伤胃黏膜并增强抗凝作用，极易诱发严重消化道出血。' }
+    },
+    {
+      id: 'rx_410', code: '№410', safe: true,
+      ru: { patient: 'Мужчина, 42 года • Язва ДПК (H. pylori +)', note: 'Назначена стандартная эрадикационная терапия на 14 дней.', drugs: ['Омепразол', 'Амоксициллин', 'Кларитромицин'], explain: 'Корректный рецепт! ИПП + амоксициллин + кларитромицин — классическая тройная схема эрадикации H. pylori.' },
+      en: { patient: 'Male, 42 y.o. • Duodenal Ulcer (H. pylori +)', note: 'Prescribed 14-day standard eradication therapy.', drugs: ['Omeprazole', 'Amoxicillin', 'Clarithromycin'], explain: 'Valid prescription! PPI + amoxicillin + clarithromycin is the classic triple therapy for H. pylori eradication.' },
+      zh: { patient: '男性，42岁 • 十二指肠溃疡（幽门螺杆菌阳性）', note: '医生开具14天标准根除治疗方案。', drugs: ['奥美拉唑', '阿莫西林', '克拉霉素'], explain: '处方合理！PPI + 阿莫西林 + 克拉霉素是经典的幽门螺杆菌三联根除方案。' }
+    },
+    {
+      id: 'rx_411', code: '№411', safe: false,
+      ru: { patient: 'Ребёнок, 6 лет • Грипп, жар 39.1 °C', note: 'Родители принесли рецепт на жаропонижающее.', drugs: ['Ацетилсалициловая кислота (Аспирин)'], explain: 'СТОП! Аспирин строго противопоказан детям при вирусных инфекциях из-за риска синдрома Рея (острое поражение печени и мозга).' },
+      en: { patient: 'Child, 6 y.o. • Influenza, 39.1 °C fever', note: 'Parents bring a prescription for fever reduction.', drugs: ['Acetylsalicylic Acid (Aspirin)'], explain: 'STOP! Aspirin is strictly contraindicated in children with viral infections due to fatal Reye\'s syndrome.' },
+      zh: { patient: '儿童，6岁 • 流感高热 39.1°C', note: '家长拿来退热药处方。', drugs: ['阿司匹林（乙酰水杨酸）'], explain: '立即拦截！儿童病毒感染期间严禁使用阿司匹林，否则有致命瑞氏综合征风险。' }
+    },
+    {
+      id: 'rx_412', code: '№412', safe: false,
+      ru: { patient: 'Мужчина, 55 лет • После стентирования коронарных артерий', note: 'Получает антиагрегант, жалуется на изжогу.', drugs: ['Клопидогрел', 'Омепразол'], explain: 'Опасное взаимодействие! Омепразол блокирует CYP2C19 и мешает активации клопидогрела — риск тромбоза стента! Заменить на пантопразол.' },
+      en: { patient: 'Male, 55 y.o. • Post Coronary Stent', note: 'On antiplatelet therapy, complains of heartburn.', drugs: ['Clopidogrel', 'Omeprazole'], explain: 'Dangerous interaction! Omeprazole inhibits CYP2C19 and blocks clopidogrel activation (stent thrombosis risk). Switch to pantoprazole.' },
+      zh: { patient: '男性，55岁 • 冠脉支架术后', note: '正在服用抗血小板药，近期出现胃烧心。', drugs: ['氯吡格雷', '奥美拉唑'], explain: '危险相互作用！奥美拉唑抑制CYP2C19，阻碍氯吡格雷活化，增加支架血栓风险，应换用泮托拉唑。' }
+    },
+    {
+      id: 'rx_413', code: '№413', safe: true,
+      ru: { patient: 'Женщина, 59 лет • Артериальная гипертензия II ст.', note: 'Давление 155/95, пульс 88 уд/мин.', drugs: ['Бисопролол', 'Амлодипин'], explain: 'Рациональная комбинация! β1-блокатор контролирует пульс, а блокатор кальциевых каналов мягко расширяет сосуды.' },
+      en: { patient: 'Female, 59 y.o. • Stage II Hypertension', note: 'BP 155/95 mmHg, resting HR 88 bpm.', drugs: ['Bisoprolol', 'Amlodipine'], explain: 'Rational combination! Selective β1-blocker controls heart rate while the CCB smoothly dilates arteries.' },
+      zh: { patient: '女性，59岁 • 2级高血压', note: '血压 155/95 mmHg，心率 88 次/分。', drugs: ['比索洛尔', '氨氯地平'], explain: '合理联合方案！高选择性β1阻滞剂控制心率，钙拮抗剂平稳扩血管降压。' }
+    },
+    {
+      id: 'rx_414', code: '№414', safe: false,
+      ru: { patient: 'Мужчина, 71 год • ХСН и гипертония', note: 'Назначены три препарата одновременно без контроля калия.', drugs: ['Эналаприл', 'Спиронолактон', 'Калия хлорид'], explain: 'Риск жизнеугрожающей гиперкалиемии и остановки сердца! иАПФ + калийсберегающий диуретик + добавка калия крайне опасны.' },
+      en: { patient: 'Male, 71 y.o. • Heart Failure & Hypertension', note: 'All three agents prescribed together without potassium monitoring.', drugs: ['Enalapril', 'Spironolactone', 'Potassium Chloride'], explain: 'Life-threatening hyperkalemia & cardiac arrest risk! Combining an ACEI + potassium-sparing diuretic + K+ supplement is dangerous.' },
+      zh: { patient: '男性，71岁 • 慢性心衰合并高血压', note: '同时开具三种药物且未监测血钾。', drugs: ['依那普利', '螺内酯', '氯化钾'], explain: '高致死性高钾血症与心脏骤停风险！ACEI + 保钾利尿剂 + 补钾剂严禁盲目联用。' }
+    },
+    {
+      id: 'rx_415', code: '№415', safe: false,
+      ru: { patient: 'Женщина, 31 год • Боррелиоз после укуса клеща', note: 'Врач написал: «запивать стаканом молока вместе с препаратами кальция».', drugs: ['Доксициклин', 'Кальция карбонат (одновременно)'], explain: 'Ошибка приёма! Кальций и молоко образуют нерастворимые хелаты с тетрациклинами — антибиотик не всосётся.' },
+      en: { patient: 'Female, 31 y.o. • Early Lyme Disease', note: 'Directions say: "take together with a glass of milk and calcium tablets."', drugs: ['Doxycycline', 'Calcium Carbonate (simultaneously)'], explain: 'Absorption failure! Calcium and dairy chelate tetracyclines in the gut, blocking antibiotic absorption.' },
+      zh: { patient: '女性，31岁 • 蜱虫叮咬后早期莱姆病', note: '医嘱竟写着“用牛奶与钙片一起送服”。', drugs: ['多西环素', '碳酸钙（同时服用）'], explain: '服药错误！钙离子和牛奶会与四环素类形成难溶性螯合物，导致抗生素失效。' }
+    },
+    {
+      id: 'rx_416', code: '№416', safe: true,
+      ru: { patient: 'Мужчина, 52 года • Диабет 2 типа + ХСН', note: 'Базисная терапия диабета с кардиопротекцией.', drugs: ['Метформин', 'Эмпаглифлозин'], explain: 'Отличное современное назначение! Бигуанид + ингибитор SGLT2 снижают глюкозу без гипогликемии и защищают сердце.' },
+      en: { patient: 'Male, 52 y.o. • Type 2 Diabetes + Heart Failure', note: 'Guideline-directed diabetes regimen with cardioprotection.', drugs: ['Metformin', 'Empagliflozin'], explain: 'Excellent modern regimen! Metformin + SGLT2 inhibitor lower glucose without hypoglycemia while protecting heart & kidneys.' },
+      zh: { patient: '男性，52岁 • 2型糖尿病合并心衰', note: '兼顾降糖与护心肾的基础方案。', drugs: ['二甲双胍', '恩格列净'], explain: '非常规范的现代方案！双胍类联合SGLT2抑制剂既稳妥降糖又显著保护心肾。' }
+    },
+    {
+      id: 'rx_417', code: '№417', safe: false,
+      ru: { patient: 'Женщина, 29 лет • Депрессия + госпитальная инфекция', note: 'Постоянно пьёт антидепрессант, добавлен антибиотик резерва.', drugs: ['Сертралин', 'Линезолид'], explain: 'Опасно! Линезолид обладает свойствами ингибитора МАО — в паре с СИОЗС (сертралином) грозит серотониновый синдром!' },
+      en: { patient: 'Female, 29 y.o. • Depression + MRSA Infection', note: 'On chronic SSRI therapy; reserve antibiotic added.', drugs: ['Sertraline', 'Linezolid'], explain: 'Dangerous! Linezolid acts as a weak MAO inhibitor — combining with SSRIs risks fatal serotonin syndrome!' },
+      zh: { patient: '女性，29岁 • 抑郁症合并耐药菌感染', note: '长期口服抗抑郁药，新加用二线抗生素。', drugs: ['舍曲林', '利奈唑胺'], explain: '危险！利奈唑胺具有MAO抑制活性，与SSRI合用极易引发致命的5-羟色胺综合征！' }
+    },
+    {
+      id: 'rx_418', code: '№418', safe: false,
+      ru: { patient: 'Женщина, 62 года • Бронхиальная астма + глаукома', note: 'Офтальмолог выписал глазные капли от повышенного ВГД.', drugs: ['Тимолол (глазные капли 0.5%)'], explain: 'СТОП! Глазной тимолол всасывается системно и способен вызвать тяжелейший бронхоспазм при астме. Безопасный выбор — латанопрост!' },
+      en: { patient: 'Female, 62 y.o. • Bronchial Asthma + Glaucoma', note: 'Eye drops prescribed for elevated intraocular pressure.', drugs: ['Timolol 0.5% Eye Drops'], explain: 'STOP! Ophthalmic timolol absorbs systemically and can trigger severe bronchospasm in asthma. Latanoprost is safe!' },
+      zh: { patient: '女性，62岁 • 支气管哮喘合并青光眼', note: '眼科开具降眼压滴眼液。', drugs: ['0.5% 噻吗洛尔滴眼液'], explain: '立即拦截！噻吗洛尔滴眼液也会吸收入血诱发严重哮喘发作，哮喘患者应改用拉坦前列素。' }
+    },
+    {
+      id: 'rx_419', code: '№419', safe: true,
+      ru: { patient: 'Женщина, 27 лет • Беременность 9 недель, молочница', note: 'Гинеколог выписал местное противогрибковое средство.', drugs: ['Натамицин (Пимафуцин свечи)'], explain: 'Безопасный рецепт! Натамицин не всасывается через слизистые и официально разрешён с I триместра беременности.' },
+      en: { patient: 'Female, 27 y.o. • 9 Weeks Pregnant, Vaginal Candidiasis', note: 'OB/GYN prescribed local antifungal suppositories.', drugs: ['Natamycin (Pimafucin suppositories)'], explain: 'Safe prescription! Natamycin is not systemically absorbed and is approved even in the first trimester of pregnancy.' },
+      zh: { patient: '女性，27岁 • 孕9周合并念珠菌性阴道炎', note: '产科医生开具局部抗真菌栓剂。', drugs: ['那他霉素栓（皮马夫辛）'], explain: '处方安全！那他霉素几乎不经黏膜吸收，孕早期也可安全使用。' }
+    }
+  ];
+
+  const BRAND_LIST = [
+    { brand: 'Конкор', brandEn: 'Concor', mnnRu: 'Бисопролол', mnnEn: 'Bisoprolol', mnnZh: '比索洛尔', clsRu: 'Селективный β1-блокатор', clsEn: 'Selective β1-blocker', clsZh: '选择性β1阻滞剂', quoteRu: '«Дайте Конкор 5 мг от учащённого пульса!»', quoteEn: '"I need Concor 5 mg for a fast heart rate!"', quoteZh: '“请给我拿康忻 (Concor) 5mg 控制心率！”' },
+    { brand: 'Омез', brandEn: 'Omez', mnnRu: 'Омепразол', mnnEn: 'Omeprazole', mnnZh: '奥美拉唑', clsRu: 'Ингибитор протонной помпы', clsEn: 'Proton pump inhibitor (PPI)', clsZh: '质子泵抑制剂 (PPI)', quoteRu: '«Нужен Омез в капсулах от утренней изжоги.»', quoteEn: '"Need Omez capsules for morning heartburn."', quoteZh: '“买一盒奥美拉唑肠溶胶囊 (Omez) 治烧心。”' },
+    { brand: 'Сумамед', brandEn: 'Sumamed', mnnRu: 'Азитромицин', mnnEn: 'Azithromycin', mnnZh: '阿奇霉素', clsRu: 'Макролид (антибиотик)', clsEn: 'Macrolide antibiotic', clsZh: '大环内酯类抗生素', quoteRu: '«Врач прописал Сумамед курсом на 3 дня.»', quoteEn: '"Doctor prescribed Sumamed for a 3-day course."', quoteZh: '“医生开了3天疗程的舒美特 (Sumamed)。”' },
+    { brand: 'Нурофен', brandEn: 'Nurofen', mnnRu: 'Ибупрофен', mnnEn: 'Ibuprofen', mnnZh: '布洛芬', clsRu: 'Неселективный НПВС', clsEn: 'Non-selective NSAID', clsZh: '非选择性 NSAID', quoteRu: '«Дайте Нурофен от головной боли и жара.»', quoteEn: '"Give me Nurofen for headache and fever."', quoteZh: '“请拿一盒 Nurofen 退烧止痛。”' },
+    { brand: 'Ксарелто', brandEn: 'Xarelto', mnnRu: 'Ривароксабан', mnnEn: 'Rivaroxaban', mnnZh: '利伐沙班', clsRu: 'Прямой ингибитор фактора Xa', clsEn: 'Direct Factor Xa inhibitor', clsZh: '直接Xa因子抑制剂', quoteRu: '«Нужен Ксарелто 20 мг после тромбоза.»', quoteEn: '"Need Xarelto 20 mg for thrombosis prevention."', quoteZh: '“需要拜瑞妥 (Xarelto) 20mg 抗凝。”' },
+    { brand: 'Эликвис', brandEn: 'Eliquis', mnnRu: 'Апиксабан', mnnEn: 'Apixaban', mnnZh: '阿哌沙班', clsRu: 'Прямой ингибитор фактора Xa', clsEn: 'Direct Factor Xa inhibitor', clsZh: '直接Xa因子抑制剂', quoteRu: '«Кардиолог назначил Эликвис 5 мг дважды в день.»', quoteEn: '"Cardiologist prescribed Eliquis 5 mg twice daily."', quoteZh: '“心内科开了艾乐妥 (Eliquis) 5mg 每日两次。”' },
+    { brand: 'Глюкофаж', brandEn: 'Glucophage', mnnRu: 'Метформин', mnnEn: 'Metformin', mnnZh: '二甲双胍', clsRu: 'Бигуанид (диабет 2 типа)', clsEn: 'Biguanide (T2DM first-line)', clsZh: '双胍类降糖药', quoteRu: '«Мне Глюкофаж Лонг 1000 мг по рецепту эндокринолога.»', quoteEn: '"Glucophage XR 1000 mg per endocrinologist Rx."', quoteZh: '“请拿格华止 (Glucophage) 1000mg 控糖。”' },
+    { brand: 'Липримар', brandEn: 'Lipitor', mnnRu: 'Аторвастатин', mnnEn: 'Atorvastatin', mnnZh: '阿托伐他汀', clsRu: 'Статин (ингибитор ГМГ-КоА)', clsEn: 'Statin (HMG-CoA inhibitor)', clsZh: '他汀类降脂药', quoteRu: '«Выписали Липримар 20 мг от высокого холестерина.»', quoteEn: '"Prescribed Lipitor 20 mg for high LDL cholesterol."', quoteZh: '“医生开了立普妥 (Lipitor) 20mg 降血脂。”' },
+    { brand: 'Лориста', brandEn: 'Cozaar', mnnRu: 'Лозартан', mnnEn: 'Losartan', mnnZh: '氯沙坦', clsRu: 'БРА (сартан)', clsEn: 'ARB (AT1 blocker)', clsZh: '血管紧张素II受体拮抗剂', quoteRu: '«После кашля от иАПФ перевели на Лористу 50 мг.»', quoteEn: '"Switched to Cozaar 50 mg after ACEI cough."', quoteZh: '“普利类干咳后改用科素亚 (Cozaar) 50mg。”' },
+    { brand: 'Норваск', brandEn: 'Norvasc', mnnRu: 'Амлодипин', mnnEn: 'Amlodipine', mnnZh: '氨氯地平', clsRu: 'Блокатор кальциевых каналов', clsEn: 'Calcium channel blocker', clsZh: '钙通道阻滞剂', quoteRu: '«Дайте Норваск 5 мг от повышенного давления.»', quoteEn: '"Need Norvasc 5 mg for blood pressure."', quoteZh: '“请拿络活喜 (Norvasc) 5mg 降血压。”' },
+    { brand: 'Зодак', brandEn: 'Zyrtec', mnnRu: 'Цетиризин', mnnEn: 'Cetirizine', mnnZh: '西替利嗪', clsRu: 'Антигистаминный II поколения', clsEn: '2nd-gen H1 antihistamine', clsZh: '二代抗组胺药', quoteRu: '«Начался поллиноз, дайте Зодак в таблетках.»', quoteEn: '"Pollen allergy started — need Zyrtec tablets."', quoteZh: '“花粉过敏犯了，买仙特明 (Zyrtec)。”' },
+    { brand: 'Вентолин', brandEn: 'Ventolin', mnnRu: 'Сальбутамол', mnnEn: 'Salbutamol (Albuterol)', mnnZh: '沙丁胺醇', clsRu: 'Короткий β2-агонист (SABA)', clsEn: 'Short-acting β2-agonist', clsZh: '短效β2受体激动剂', quoteRu: '«Срочно нужен ингалятор Вентолин при приступах астмы!»', quoteEn: '"Need a Ventolin rescue inhaler for asthma!"', quoteZh: '“哮喘急救需要万托林 (Ventolin) 吸入剂！”' },
+    { brand: 'Пульмикорт', brandEn: 'Pulmicort', mnnRu: 'Будесонид', mnnEn: 'Budesonide', mnnZh: '布地奈德', clsRu: 'Ингаляционный ГКС', clsEn: 'Inhaled corticosteroid (ICS)', clsZh: '吸入性糖皮质激素', quoteRu: '«Нужны небулы Пульмикорт для ингаляций ребёнку.»', quoteEn: '"Need Pulmicort nebulizer ampoules for my child."', quoteZh: '“买普米克令舒 (Pulmicort) 雾化混悬液。”' },
+    { brand: 'Оземпик', brandEn: 'Ozempic', mnnRu: 'Семаглутид', mnnEn: 'Semaglutide', mnnZh: '司美格鲁肽', clsRu: 'Агонист рецепторов ГПП-1', clsEn: 'GLP-1 receptor agonist', clsZh: 'GLP-1受体激动剂', quoteRu: '«Спрашивают шприц-ручку Оземпик — какое у неё МНН?»', quoteEn: '"Customer asks for Ozempic pen — what is the INN?"', quoteZh: '“顾客询问诺和泰 (Ozempic) 注射笔的通用名？”' },
+    { brand: 'Беталок ЗОК', brandEn: 'Betaloc ZOK', mnnRu: 'Метопролол', mnnEn: 'Metoprolol succinate', mnnZh: '美托洛尔缓释片', clsRu: 'Кардиоселективный β1-блокатор', clsEn: 'Cardioselective β1-blocker', clsZh: '选择性β1受体阻滞剂', quoteRu: '«Кардиолог выписал Беталок ЗОК 50 мг 1 раз утром.»', quoteEn: '"Cardiologist prescribed Betaloc ZOK 50 mg once daily."', quoteZh: '“医生开了倍他乐克缓释片 (Betaloc ZOK)。”' },
+    { brand: 'Омник', brandEn: 'Flomax / Omnic', mnnRu: 'Тамсулозин', mnnEn: 'Tamsulosin', mnnZh: '坦索罗辛', clsRu: 'Уроселективный α1A-блокатор', clsEn: 'Uroselective α1A-blocker', clsZh: '高选择性α1A阻滞剂', quoteRu: '«Уролог выписал Омник 0.4 мг при аденоме простаты.»', quoteEn: '"Urologist prescribed Flomax / Omnic 0.4 mg for BPH."', quoteZh: '“泌尿科开了哈乐 (Omnic/Flomax) 治前列腺增生。”' },
+    { brand: 'Ксалатан', brandEn: 'Xalatan', mnnRu: 'Латанопрост', mnnEn: 'Latanoprost', mnnZh: '拉坦前列素', clsRu: 'Аналог простагландина (глаукома)', clsEn: 'Prostaglandin analog (glaucoma)', clsZh: '前列腺素类似物（青光眼）', quoteRu: '«Глазные капли Ксалатан по 1 капле на ночь от глаукомы.»', quoteEn: '"Xalatan eye drops, 1 drop at bedtime for glaucoma."', quoteZh: '“睡前滴1滴适利达 (Xalatan) 降眼压。”' },
+    { brand: 'Монурал', brandEn: 'Monurol', mnnRu: 'Фосфомицин', mnnEn: 'Fosfomycin', mnnZh: '磷霉素', clsRu: 'Антибиотик (острый цистит)', clsEn: 'Phosphonic acid antibiotic (UTI)', clsZh: '急性膀胱炎单剂抗生素', quoteRu: '«Нужен один пакетик Монурала 3 г на ночь при цистите.»', quoteEn: '"Need a single 3 g sachet of Monurol at bedtime for UTI."', quoteZh: '“买一包 3g 莫努拉 (Monurol) 睡前冲服治膀胱炎。”' },
+    { brand: 'Атаракс', brandEn: 'Atarax', mnnRu: 'Гидроксизин', mnnEn: 'Hydroxyzine', mnnZh: '羟嗪', clsRu: 'Анксиолитик (H1-блокатор)', clsEn: 'Non-benzo anxiolytic (H1 blocker)', clsZh: '抗焦虑药（H1阻滞剂）', quoteRu: '«Выписали Атаракс 25 мг для снятия тревоги и зуда.»', quoteEn: '"Prescribed Atarax 25 mg for anxiety and pruritus."', quoteZh: '“开了安泰乐 (Atarax) 25mg 缓解焦虑和瘙痒。”' },
+    { brand: 'Детралекс', brandEn: 'Detralex / Daflon', mnnRu: 'Диосмин', mnnEn: 'Diosmin (+ Hesperidin)', mnnZh: '地奥司明', clsRu: 'Венотоник и ангиопротектор', clsEn: 'Venotonic flavonoid', clsZh: '静脉活性药物（黄酮类）', quoteRu: '«Нужен Детралекс 1000 мг от тяжести и отёков в ногах.»', quoteEn: '"Need Detralex / Daflon 1000 mg for heavy swollen legs."', quoteZh: '“买爱脉朗 (Detralex/Daflon) 缓解下肢静脉浮肿。”' }
+  ];
+
+  const DOSE_CASES = [
+    {
+      max: 15, step: 0.5, answer: 10.0,
+      ru: { tag: '👶 Педиатрия • Жар', title: 'Сироп Парацетамола (120 мг / 5 мл)', problem: 'Ребёнок весит 16 кг. Разовая доза — 15 мг/кг. Сколько мл суспензии набрать в шприц?', formula: '16 кг × 15 мг/кг = 240 мг. В 5 мл — 120 мг → 240 / 120 × 5 = 10.0 мл.' },
+      en: { tag: '👶 Pediatrics • Fever', title: 'Paracetamol Syrup (120 mg / 5 mL)', problem: 'Child weighs 16 kg. Single dose is 15 mg/kg. How many mL should you draw?', formula: '16 kg × 15 mg/kg = 240 mg. 120 mg per 5 mL → 240 / 120 × 5 = 10.0 mL.' },
+      zh: { tag: '👶 儿科 • 退热', title: '对乙酰氨基酚混悬液 (120 mg / 5 mL)', problem: '患儿体重 16 kg，单次剂量 15 mg/kg。需要抽取多少毫升？', formula: '16 kg × 15 mg/kg = 240 mg。每 5 mL 含 120 mg → 240 / 120 × 5 = 10.0 mL。' }
+    },
+    {
+      max: 15, step: 0.5, answer: 7.5,
+      ru: { tag: '👶 Педиатрия • Боль и жар', title: 'Суспензия Ибупрофена (100 мг / 5 мл)', problem: 'Ребёнок весит 15 кг. Разовая доза — 10 мг/кг. Сколько мл набрать?', formula: '15 кг × 10 мг/кг = 150 мг. В 5 мл — 100 мг → 150 / 100 × 5 = 7.5 мл.' },
+      en: { tag: '👶 Pediatrics • Pain & Fever', title: 'Ibuprofen Suspension (100 mg / 5 mL)', problem: 'Child weighs 15 kg. Single dose is 10 mg/kg. How many mL to draw?', formula: '15 kg × 10 mg/kg = 150 mg. 100 mg per 5 mL → 150 / 100 × 5 = 7.5 mL.' },
+      zh: { tag: '👶 儿科 • 镇痛退热', title: '布洛芬混悬液 (100 mg / 5 mL)', problem: '患儿体重 15 kg，单次剂量 10 mg/kg。需要抽取多少毫升？', formula: '15 kg × 10 mg/kg = 150 mg。每 5 mL 含 100 mg → 150 / 100 × 5 = 7.5 mL。' }
+    },
+    {
+      max: 15, step: 0.5, answer: 6.0,
+      ru: { tag: '🦠 Антибиотик детям', title: 'Суспензия Амоксициллина (250 мг / 5 мл)', problem: 'Ребёнок весит 20 кг. Разовая доза — 15 мг/кг. Сколько мл выдать за 1 приём?', formula: '20 кг × 15 мг/кг = 300 мг. В 5 мл — 250 мг → 300 / 250 × 5 = 6.0 мл.' },
+      en: { tag: '🦠 Pediatric Antibiotic', title: 'Amoxicillin Suspension (250 mg / 5 mL)', problem: 'Child weighs 20 kg. Single dose is 15 mg/kg. How many mL per dose?', formula: '20 kg × 15 mg/kg = 300 mg. 250 mg per 5 mL → 300 / 250 × 5 = 6.0 mL.' },
+      zh: { tag: '🦠 儿科抗生素', title: '阿莫西林干混悬剂 (250 mg / 5 mL)', problem: '患儿体重 20 kg，单次剂量 15 mg/kg。每次应服多少毫升？', formula: '20 kg × 15 mg/kg = 300 mg。每 5 mL 含 250 mg → 300 / 250 × 5 = 6.0 mL。' }
+    },
+    {
+      max: 15, step: 0.5, answer: 4.5,
+      ru: { tag: '🦠 Макролид', title: 'Суспензия Азитромицина (200 мг / 5 мл)', problem: 'Ребёнок весит 18 кг. Суточная доза — 10 мг/кг (1 раз в день). Сколько мл набрать?', formula: '18 кг × 10 мг/кг = 180 мг. В 5 мл — 200 мг → 180 / 200 × 5 = 4.5 мл.' },
+      en: { tag: '🦠 Macrolide', title: 'Azithromycin Suspension (200 mg / 5 mL)', problem: 'Child weighs 18 kg. Daily dose is 10 mg/kg once daily. How many mL?', formula: '18 kg × 10 mg/kg = 180 mg. 200 mg per 5 mL → 180 / 200 × 5 = 4.5 mL.' },
+      zh: { tag: '🦠 大环内酯类', title: '阿奇霉素混悬液 (200 mg / 5 mL)', problem: '患儿体重 18 kg，每日1次 10 mg/kg。需要抽取多少毫升？', formula: '18 kg × 10 mg/kg = 180 mg。每 5 mL 含 200 mg → 180 / 200 × 5 = 4.5 mL。' }
+    },
+    {
+      max: 15, step: 0.5, answer: 7.5,
+      ru: { tag: '🚑 Неотложная помощь', title: 'Раствор Парацетамола (120 мг / 5 мл)', problem: 'Малыш весит 12 кг. Разовая доза — 15 мг/кг. Наберите точный объём в шприц.', formula: '12 кг × 15 мг/кг = 180 мг → 180 / 120 × 5 = 7.5 мл.' },
+      en: { tag: '🚑 Acute Care', title: 'Paracetamol Oral Solution (120 mg / 5 mL)', problem: 'Toddler weighs 12 kg. Single dose is 15 mg/kg. Draw the exact volume.', formula: '12 kg × 15 mg/kg = 180 mg → 180 / 120 × 5 = 7.5 mL.' },
+      zh: { tag: '🚑 急诊退热', title: '对乙酰氨基酚口服液 (120 mg / 5 mL)', problem: '幼儿体重 12 kg，单次 15 mg/kg。请精确抽取毫升数。', formula: '12 kg × 15 mg/kg = 180 mg → 180 / 120 × 5 = 7.5 mL。' }
+    },
+    {
+      max: 20, step: 0.5, answer: 15.0,
+      ru: { tag: '🩺 Гастроэнтерология', title: 'Сироп Лактулозы (667 мг / мл)', problem: 'Взрослому назначено 10 г лактулозы. Концентрация — 667 мг/мл. Сколько мл нужно?', formula: '10 г = 10 000 мг. 10 000 / 667 ≈ 15.0 мл.' },
+      en: { tag: '🩺 Gastroenterology', title: 'Lactulose Syrup (667 mg / mL)', problem: 'Adult prescribed 10 g lactulose. Concentration is 667 mg/mL. How many mL?', formula: '10 g = 10,000 mg. 10,000 / 667 ≈ 15.0 mL.' },
+      zh: { tag: '🩺 消化科', title: '乳果糖口服液 (667 mg / mL)', problem: '成人起始剂量 10 g，浓度 667 mg/mL。需要多少毫升？', formula: '10 g = 10,000 mg。10,000 / 667 ≈ 15.0 mL。' }
+    },
+    {
+      max: 15, step: 0.5, answer: 5.0,
+      ru: { tag: '🫁 Педиатрия • Кашель', title: 'Сироп Амброксола (15 мг / 5 мл)', problem: 'Ребёнку назначено 15 мг амброксола на приём. Сколько мл сиропа (15 мг / 5 мл) набрать?', formula: '15 мг / 15 мг × 5 мл = 5.0 мл.' },
+      en: { tag: '🫁 Pediatrics • Cough', title: 'Ambroxol Syrup (15 mg / 5 mL)', problem: 'Child prescribed 15 mg ambroxol per dose. How many mL of 15 mg/5 mL syrup?', formula: '15 mg / 15 mg × 5 mL = 5.0 mL.' },
+      zh: { tag: '🫁 儿科 • 祛痰', title: '氨溴索糖浆 (15 mg / 5 mL)', problem: '患儿单次需服氨溴索 15 mg，该糖浆为 15 mg/5 mL。应抽取多少毫升？', formula: '15 mg / 15 mg × 5 mL = 5.0 mL。' }
+    },
+    {
+      max: 15, step: 0.5, answer: 8.0,
+      ru: { tag: '🦠 Цефалоспорин II', title: 'Суспензия Цефуроксима (125 мг / 5 мл)', problem: 'Ребёнок весит 20 кг. Разовая доза — 10 мг/кг (после еды). Сколько мл набрать?', formula: '20 кг × 10 мг/кг = 200 мг. В 5 мл — 125 мг → 200 / 125 × 5 = 8.0 мл.' },
+      en: { tag: '🦠 2nd-Gen Cephalosporin', title: 'Cefuroxime Suspension (125 mg / 5 mL)', problem: 'Child weighs 20 kg. Single dose is 10 mg/kg (after food). How many mL?', formula: '20 kg × 10 mg/kg = 200 mg. 125 mg per 5 mL → 200 / 125 × 5 = 8.0 mL.' },
+      zh: { tag: '🦠 二代头孢', title: '头孢呋辛混悬液 (125 mg / 5 mL)', problem: '患儿体重 20 kg，单次 10 mg/kg（餐后服）。需要抽取多少毫升？', formula: '20 kg × 10 mg/kg = 200 mg。每 5 mL 含 125 mg → 200 / 125 × 5 = 8.0 mL。' }
+    }
+  ];
+
+  return { RX_CASES, BRAND_LIST, DOSE_CASES };
+})();
+
+</script>
+  <script>
 // Синтезатор мягких звуковых эффектов на Web Audio API (без внешних файлов)
 window.SOUND = (function () {
   let ctx = null;
@@ -10092,7 +10783,8 @@ window.STORAGE = (function () {
     shiftStars: {},
     masteredDrugs: [],
     mistakes: [],
-    safetySolved: 0
+    safetySolved: 0,
+    proQuests: { date: '', rx: 0, brands: 0, dose: 0, chestOpened: false }
   };
 
   let state = loadLocal();
@@ -10355,6 +11047,32 @@ window.STORAGE = (function () {
     removeFriend(friendId) {
       state.friends = state.friends.filter(f => f.id !== friendId);
       save();
+    },
+    getProQuests() {
+      const today = getTodayKey();
+      if (!state.proQuests || state.proQuests.date !== today) {
+        state.proQuests = { date: today, rx: 0, brands: 0, dose: 0, chestOpened: false };
+      }
+      return state.proQuests;
+    },
+    incrementProQuest(kind) {
+      const q = this.getProQuests();
+      if (kind === 'rx' || kind === 'brands' || kind === 'dose') {
+        q[kind] = (Number(q[kind]) || 0) + 1;
+        touchDailyActivity();
+        save();
+      }
+      return q;
+    },
+    claimProChest() {
+      const q = this.getProQuests();
+      if (q.chestOpened) return false;
+      q.chestOpened = true;
+      state.xp += 150;
+      state.weeklyXp += 150;
+      touchDailyActivity();
+      save();
+      return true;
     },
     reset() {
       state = normalize(DEFAULT_STATE);
@@ -10701,6 +11419,64 @@ window.I18N = (function () {
       proNeedEmail: 'Введите корректный email для электронного чека (например, name@mail.ru).',
       proNeedTelegram: 'Откройте игру в Telegram (@Phharmacy_bot), чтобы привязать PRO к вашему аккаунту.',
       proFrameSaved: '✅ Рамка аватара сохранена и обновлена в рейтинге!',
+      navProLab: 'PRO',
+      proLabTitle: '👑 PRO-лаборатория провизора',
+      proLabSub: '4 эксклюзивных практических режима подписки PRO (49 ₽/мес • СБП): Рецепты, Бренды ↔ МНН, Шприц-дозатор и Сундук дня.',
+      proLabActiveSub: '👑 Подписка PRO активна ({days} дн.) — все 4 режима и Сундук дня открыты!',
+      proTabRx: '🧪 Рецепты',
+      proTabBrands: '🏷️ Бренды ↔ МНН',
+      proTabDose: '💉 Дозатор',
+      proTabQuests: '🎁 Квесты PRO',
+      proPerkRx: 'Проверка рецептов — 12 бланков на опасные взаимодействия (Papers, Please)',
+      proPerkBrands: 'Тренажёр «Бренд ↔ МНН» — 20 топовых брендов аптеки в обоих направлениях',
+      proPerkDose: 'Шприц-дозатор (8 задач мг/кг → мл) + 🎁 Ежедневные квесты PRO (+150 XP)',
+      gateRxTitle: 'Режим «Проверка рецептов» открывается в PRO',
+      gateRxDesc: '12 клинических бланков в стиле «Papers, Please»: проверяйте рецепты на опасные лекарственные взаимодействия и ставьте штамп «ВЫДАНО» или «СТОП!».',
+      gateBrandsTitle: 'Тренажёр «Бренд ↔ МНН» открывается в PRO',
+      gateBrandsDesc: '20 хитовых аптечных брендов (Конкор, Ксарелто, Омник, Ксалатан, Монурал, Атаракс…) в двух направлениях: Бренд → МНН и МНН → Бренд.',
+      gateDoseTitle: 'Тренажёр «Шприц-дозатор» открывается в PRO',
+      gateDoseDesc: '8 клинических задач на расчёт детских и взрослых дозировок (мг/кг → мл) с интерактивным шприцем и разбором формулы.',
+      gateQuestsTitle: 'Квесты дня и Сундук PRO (+150 XP)',
+      gateQuestsDesc: 'Выполняйте задания в «Рецептах», «Брендах» и «Дозаторе», чтобы каждый день открывать Сундук дежурного с наградой +150 XP!',
+      gateUnlockBtn: '👑 Открыть все PRO-режимы — 49 ₽/мес (СБП)',
+      rxFormCode: 'Форма №107-1/у',
+      rxCounter: 'Рецепт {cur} / {total}',
+      rxScore: 'Верно: {ok} • Серия: 🔥 {streak}',
+      rxCodeLabel: 'РЕЦЕПТ {code}',
+      rxApproveBtn: '✅ ВЫДАТЬ ПО РЕЦЕПТУ',
+      rxRejectBtn: '🚫 ОПАСНО — СТОП!',
+      rxStampApprove: 'ВЫДАНО',
+      rxStampReject: 'СТОП!',
+      rxNextBtn: 'Следующий рецепт →',
+      rxCorrectPrefix: '✅ Верно! (+{xp} XP) ',
+      rxWrongPrefix: '❌ Ошибка! ',
+      brandCounter: 'Бренд {cur} / {total}',
+      brandDirToMnn: 'Бренд → МНН',
+      brandDirToBrand: 'МНН → Бренд',
+      brandAskToMnn: 'Покупатель просит бренд — выберите МНН:',
+      brandAskToBrand: 'В рецепте указано МНН — какой это популярный бренд?',
+      brandQuoteToBrand: '«Врач выписал {mnn} ({cls}). Какое торговое название знает пациент?»',
+      brandTradeTag: 'Торговое название',
+      brandCorrect: '✅ Точно! (+{xp} XP) {brand} = {mnn} ({cls}).',
+      brandWrong: '❌ Неверно. {brand} — это {mnn} ({cls}).',
+      brandNextBtn: 'Следующий бренд →',
+      doseCounter: 'Задача {cur} / {total}',
+      doseScore: 'Решено верно: {ok}',
+      doseMlUnit: 'мл',
+      doseCheckBtn: '💉 Проверить дозу',
+      doseNextBtn: 'Следующая задача →',
+      doseCorrect: '✅ Точное попадание! (+{xp} XP)',
+      doseWrong: '❌ Вы набрали {val} мл, а нужно {ans} мл.',
+      doseFormulaLabel: 'Формула:',
+      proQuestRxTitle: 'Проверь 2 рецепта без ошибок',
+      proQuestBrandTitle: 'Угадай 3 бренда (Бренд ↔ МНН)',
+      proQuestDoseTitle: 'Рассчитай 1 точную дозу в шприце',
+      proQuestProgress: 'Прогресс: {cur} / {target}',
+      proChestTitle: '🎁 Сундук дежурного PRO ({done} / 2 квеста)',
+      proChestSub: 'Закройте 2 любых квеста, чтобы забрать +150 XP!',
+      proChestOpenedTitle: '✅ Сундук дня открыт! (+150 XP)',
+      proChestOpenedSub: 'Отличная смена! Завтра появятся новые квесты PRO.',
+      proOpenChestBtn: '🎁 Открыть (+150 XP)',
       themes: {
         holiday: { name: 'Новогодняя Дежурка', badge: '🎄 Праздник', desc: 'Уютная зимняя аптека с гирляндой, падающим снегом и хвойно-золотыми акцентами.' },
         night: { name: 'Ночная Дежурка', badge: 'По умолчанию', desc: 'Глубокий тёмный неон и бирюзовый акцент — бережёт глаза на ночных сменах.' },
@@ -11027,6 +11803,64 @@ window.I18N = (function () {
       proNeedEmail: 'Enter a valid email address for your receipt.',
       proNeedTelegram: 'Open @Phharmacy_bot in Telegram to link PRO to your account.',
       proFrameSaved: '✅ Avatar frame saved and synced to leaderboard!',
+      navProLab: 'PRO',
+      proLabTitle: '👑 Pharmacist PRO Lab',
+      proLabSub: '4 exclusive clinical PRO modes (49 ₽/mo • SBP): Prescription Check, Brand ↔ INN, Syringe Doser & Daily Chest.',
+      proLabActiveSub: '👑 PRO Active ({days} days left) — all 4 clinical modes & Daily Chest unlocked!',
+      proTabRx: '🧪 Rx Check',
+      proTabBrands: '🏷️ Brand ↔ INN',
+      proTabDose: '💉 Syringe Doser',
+      proTabQuests: '🎁 PRO Quests',
+      proPerkRx: 'Prescription Check — 12 clinical Rx blanks to catch dangerous interactions',
+      proPerkBrands: 'Brand ↔ INN Trainer — 20 top pharmacy brands in both directions',
+      proPerkDose: 'Syringe Doser (8 mg/kg → mL tasks) + 🎁 Daily PRO Quests (+150 XP)',
+      gateRxTitle: '«Prescription Check» Unlocks in PRO',
+      gateRxDesc: '12 Papers-Please style clinical prescriptions: inspect drug combinations for fatal interactions and stamp DISPENSE or STOP!',
+      gateBrandsTitle: '«Brand ↔ INN» Trainer Unlocks in PRO',
+      gateBrandsDesc: '20 top pharmacy brands (Concor, Xarelto, Flomax, Xalatan, Monurol, Atarax…) in both directions: Brand → INN and INN → Brand.',
+      gateDoseTitle: '«Syringe Doser» Unlocks in PRO',
+      gateDoseDesc: '8 pediatric & clinical dosing cases (mg/kg → mL) with a live visual syringe slider and formula breakdown.',
+      gateQuestsTitle: 'Daily PRO Quests & Chest (+150 XP)',
+      gateQuestsDesc: 'Complete tasks across Rx Check, Brands, and Syringe Doser to unlock the Daily PRO Chest (+150 XP) every day!',
+      gateUnlockBtn: '👑 Unlock All PRO Modes — 49 ₽/mo (SBP)',
+      rxFormCode: 'Rx Form #107-1',
+      rxCounter: 'Prescription {cur} / {total}',
+      rxScore: 'Correct: {ok} • Streak: 🔥 {streak}',
+      rxCodeLabel: 'RX {code}',
+      rxApproveBtn: '✅ APPROVE & DISPENSE',
+      rxRejectBtn: '🚫 DANGEROUS — STOP!',
+      rxStampApprove: 'APPROVED',
+      rxStampReject: 'STOP!',
+      rxNextBtn: 'Next Prescription →',
+      rxCorrectPrefix: '✅ Correct! (+{xp} XP) ',
+      rxWrongPrefix: '❌ Incorrect! ',
+      brandCounter: 'Brand {cur} / {total}',
+      brandDirToMnn: 'Brand → INN',
+      brandDirToBrand: 'INN → Brand',
+      brandAskToMnn: 'Customer asks for a brand — pick the INN:',
+      brandAskToBrand: 'Rx lists the INN — which popular brand is it?',
+      brandQuoteToBrand: '"Doctor prescribed {mnn} ({cls}). Which trade name does the patient know?"',
+      brandTradeTag: 'Trade Brand Name',
+      brandCorrect: '✅ Spot on! (+{xp} XP) {brand} = {mnn} ({cls}).',
+      brandWrong: '❌ Incorrect. {brand} is {mnn} ({cls}).',
+      brandNextBtn: 'Next Brand →',
+      doseCounter: 'Case {cur} / {total}',
+      doseScore: 'Solved accurately: {ok}',
+      doseMlUnit: 'mL',
+      doseCheckBtn: '💉 Check Dose',
+      doseNextBtn: 'Next Case →',
+      doseCorrect: '✅ Exact dose! (+{xp} XP)',
+      doseWrong: '❌ You drew {val} mL, exact answer is {ans} mL.',
+      doseFormulaLabel: 'Formula:',
+      proQuestRxTitle: 'Verify 2 prescriptions accurately',
+      proQuestBrandTitle: 'Match 3 brands (Brand ↔ INN)',
+      proQuestDoseTitle: 'Calculate 1 exact syringe dose',
+      proQuestProgress: 'Progress: {cur} / {target}',
+      proChestTitle: '🎁 Daily PRO Chest ({done} / 2 quests)',
+      proChestSub: 'Complete any 2 quests today to claim +150 XP!',
+      proChestOpenedTitle: '✅ Daily Chest Opened! (+150 XP)',
+      proChestOpenedSub: 'Great shift! Fresh PRO quests reset tomorrow.',
+      proOpenChestBtn: '🎁 Open (+150 XP)',
       themes: {
         holiday: { name: 'Winter Holiday Shift', badge: '🎄 Festive', desc: 'Cozy winter pharmacy with twinkling garland, falling snow, and pine-gold accents.' },
         night: { name: 'Night Duty', badge: 'Default', desc: 'Deep dark slate with crisp teal highlights — easy on the eyes for late-night study.' },
@@ -11353,6 +12187,64 @@ window.I18N = (function () {
       proNeedEmail: '请输入有效的电子邮箱以接收电子收据。',
       proNeedTelegram: '请在 Telegram 中打开 @Phharmacy_bot 以绑定您的 PRO 会员。',
       proFrameSaved: '✅ 头像框已保存并同步到排行榜！',
+      navProLab: 'PRO',
+      proLabTitle: '👑 药师 PRO 实战实验室',
+      proLabSub: 'PRO 月度会员专属 4 大实战模式（49 ₽/月 • SBP）：处方审核、商品名↔通用名、注射器配药与每日宝箱。',
+      proLabActiveSub: '👑 PRO 会员生效中（剩余 {days} 天）— 全部 4 大临床实战模式已解锁！',
+      proTabRx: '🧪 处方审核',
+      proTabBrands: '🏷️ 商品名↔通用名',
+      proTabDose: '💉 剂量配药',
+      proTabQuests: '🎁 PRO 任务',
+      proPerkRx: '处方审核 — 12 张临床处方单，精准拦截致命相互作用',
+      proPerkBrands: '商品名 ↔ 通用名 — 20 款药房王牌商品名双向速记',
+      proPerkDose: '注射器配药器（8道 mg/kg → mL 算题）+ 🎁 每日 PRO 宝箱 (+150 XP)',
+      gateRxTitle: '「处方审核」为 PRO 专属模式',
+      gateRxDesc: '12 张真实风格处方单：核查危险联合用药与禁忌症，盖下「准予发药」或「立即拦截」印章！',
+      gateBrandsTitle: '「商品名 ↔ 通用名」为 PRO 专属模式',
+      gateBrandsDesc: '20 款药房高频商品名（康忻、拜瑞妥、哈乐、适利达、安泰乐等）支持双向互考。',
+      gateDoseTitle: '「注射器配药器」为 PRO 专属模式',
+      gateDoseDesc: '8 道儿科与临床精准配药计算（mg/kg → mL），拖动真实刻度注射器并核对公式。',
+      gateQuestsTitle: '每日 PRO 任务与值班宝箱 (+150 XP)',
+      gateQuestsDesc: '在处方审核、商品名和配药器中完成任务，每天开启值班宝箱领取 +150 XP！',
+      gateUnlockBtn: '👑 解锁全部 PRO 模式 — 49 ₽/月 (SBP)',
+      rxFormCode: '处方笺 #107-1',
+      rxCounter: '第 {cur} / {total} 张处方',
+      rxScore: '正确：{ok} • 连击：🔥 {streak}',
+      rxCodeLabel: '处方 {code}',
+      rxApproveBtn: '✅ 审核通过 · 发药',
+      rxRejectBtn: '🚫 危险处方 · 拦截！',
+      rxStampApprove: '准予发药',
+      rxStampReject: '已拦截！',
+      rxNextBtn: '下一张处方 →',
+      rxCorrectPrefix: '✅ 审核正确！(+{xp} XP) ',
+      rxWrongPrefix: '❌ 判断有误！',
+      brandCounter: '第 {cur} / {total} 个商品名',
+      brandDirToMnn: '商品名 → 通用名',
+      brandDirToBrand: '通用名 → 商品名',
+      brandAskToMnn: '患者询问商品名 — 请选择对应的通用名 (INN)：',
+      brandAskToBrand: '处方写的是通用名 — 对应的热门商品名是？',
+      brandQuoteToBrand: '“医生开了 {mnn}（{cls}），患者通常熟悉哪个商品名？”',
+      brandTradeTag: '常见商品名',
+      brandCorrect: '✅ 完全正确！(+{xp} XP) {brand} = {mnn}（{cls}）。',
+      brandWrong: '❌ 答错了。{brand} 对应的是 {mnn}（{cls}）。',
+      brandNextBtn: '下一个商品名 →',
+      doseCounter: '第 {cur} / {total} 题',
+      doseScore: '精准配药：{ok}',
+      doseMlUnit: 'mL',
+      doseCheckBtn: '💉 核对剂量',
+      doseNextBtn: '下一道配药题 →',
+      doseCorrect: '✅ 剂量精准！(+{xp} XP)',
+      doseWrong: '❌ 您抽取了 {val} mL，标准剂量应为 {ans} mL。',
+      doseFormulaLabel: '计算公式：',
+      proQuestRxTitle: '无误审核 2 张临床处方',
+      proQuestBrandTitle: '答对 3 道商品名 ↔ 通用名',
+      proQuestDoseTitle: '精准完成 1 道注射器配药计算',
+      proQuestProgress: '当前进度：{cur} / {target}',
+      proChestTitle: '🎁 PRO 值班宝箱（已完成 {done} / 2）',
+      proChestSub: '今日完成任意 2 项任务即可领取 +150 XP！',
+      proChestOpenedTitle: '✅ 今日宝箱已开启！(+150 XP)',
+      proChestOpenedSub: '干得漂亮！明天将刷新全新 PRO 任务。',
+      proOpenChestBtn: '🎁 开启宝箱 (+150 XP)',
       themes: {
         holiday: { name: '冬日节日值班', badge: '🎄 节日', desc: '温馨冬日药房，配有彩灯串、飘雪效果与松绿鎏金配色。' },
         night: { name: '夜间值班', badge: '默认', desc: '深邃暗夜配色搭配青碧高亮 — 深夜刷题护眼舒适。' },
@@ -11683,6 +12575,7 @@ window.I18N = (function () {
     if (viewId === 'blitz') renderBlitzLobby();
     if (viewId === 'flashcards') renderFlashcardsView();
     if (viewId === 'reference') renderReferenceView();
+    if (viewId === 'prolab') renderProLabView();
     if (viewId === 'stats') {
       renderStatsView();
       syncLeaderboard(true, false);
@@ -13033,6 +13926,314 @@ window.I18N = (function () {
   let profileSyncTimer = null;
   let proState = { isPro: false, activeUntil: 0, daysLeft: 0, frame: '', configured: false };
   let selectedPreviewFrame = 'gold';
+  let proLabTab = 'rx';
+  const proLabState = {
+    rxIdx: 0, rxCorrect: 0, rxStreak: 0, rxLocked: false,
+    brandIdx: 0, brandDir: 'toMnn', brandLocked: false,
+    doseIdx: 0, doseCorrect: 0, doseLocked: false
+  };
+
+  function getProLang() {
+    return I18N ? I18N.getLang() : 'ru';
+  }
+
+  function renderProLabLocks() {
+    const unlocked = Boolean(proState.isPro);
+    document.querySelectorAll('[data-pro-lock]').forEach(el => {
+      el.classList.toggle('hidden', unlocked);
+    });
+    const sub = $('proLabSubtitle');
+    if (sub) {
+      sub.textContent = unlocked
+        ? T('proLabActiveSub', { days: proState.daysLeft || 30 })
+        : T('proLabSub');
+    }
+    const btn = $('proLabOpenModalBtn');
+    if (btn) {
+      btn.textContent = unlocked ? T('proManageBtn') : T('proOpenBtn');
+    }
+    const pairs = [
+      ['rxLockedGate', 'rxPlayArea'],
+      ['brandsLockedGate', 'brandsPlayArea'],
+      ['doseLockedGate', 'dosePlayArea'],
+      ['questsLockedGate', 'questsPlayArea']
+    ];
+    pairs.forEach(([gateId, playId]) => {
+      if ($(gateId)) $(gateId).classList.toggle('hidden', unlocked);
+      if ($(playId)) $(playId).classList.toggle('hidden', !unlocked);
+    });
+  }
+
+  function switchProLabTab(tabId) {
+    proLabTab = tabId || 'rx';
+    document.querySelectorAll('[data-prolab-tab]').forEach(b => {
+      b.classList.toggle('active', b.getAttribute('data-prolab-tab') === proLabTab);
+    });
+    const panels = {
+      rx: 'proTabRxPanel',
+      brands: 'proTabBrandsPanel',
+      dose: 'proTabDosePanel',
+      quests: 'proTabQuestsPanel'
+    };
+    Object.keys(panels).forEach(k => {
+      const p = $(panels[k]);
+      if (p) p.classList.toggle('hidden', k !== proLabTab);
+    });
+    renderProLabView();
+  }
+
+  function renderRxCase() {
+    const data = window.PRO_MODES_DATA;
+    if (!data || !data.RX_CASES || !data.RX_CASES.length) return;
+    const lang = getProLang();
+    const item = data.RX_CASES[proLabState.rxIdx % data.RX_CASES.length];
+    const loc = item[lang] || item.ru;
+    proLabState.rxLocked = false;
+
+    $('rxCounterText').textContent = T('rxCounter', { cur: (proLabState.rxIdx % data.RX_CASES.length) + 1, total: data.RX_CASES.length });
+    $('rxScoreText').textContent = T('rxScore', { ok: proLabState.rxCorrect, streak: proLabState.rxStreak });
+    $('rxCodeText').textContent = T('rxCodeLabel', { code: item.code });
+    $('rxPatientText').textContent = loc.patient;
+    $('rxNoteText').textContent = loc.note;
+    $('rxDrugsRow').innerHTML = loc.drugs.map(d => `<span class="rx-drug-pill">${escapeHtml(d)}</span>`).join('');
+    $('rxStampMark').className = 'rx-stamp-mark';
+    $('rxFeedbackBox').classList.add('hidden');
+    $('rxNextBtn').classList.add('hidden');
+    $('rxApproveBtn').disabled = false;
+    $('rxRejectBtn').disabled = false;
+  }
+
+  function answerRxCase(userSaysSafe) {
+    if (proLabState.rxLocked || !proState.isPro) return;
+    const data = window.PRO_MODES_DATA;
+    if (!data || !data.RX_CASES) return;
+    proLabState.rxLocked = true;
+    const lang = getProLang();
+    const item = data.RX_CASES[proLabState.rxIdx % data.RX_CASES.length];
+    const loc = item[lang] || item.ru;
+    const ok = userSaysSafe === item.safe;
+
+    $('rxApproveBtn').disabled = true;
+    $('rxRejectBtn').disabled = true;
+    const stamp = $('rxStampMark');
+    stamp.textContent = userSaysSafe ? T('rxStampApprove') : T('rxStampReject');
+    stamp.className = 'rx-stamp-mark show ' + (userSaysSafe ? 'is-approve' : 'is-reject');
+
+    const gained = 38;
+    if (ok) {
+      SOUND.correct();
+      if (TG) TG.haptic('success');
+      proLabState.rxCorrect += 1;
+      proLabState.rxStreak += 1;
+      STORAGE.addXp(gained);
+      STORAGE.incrementProQuest('rx');
+      updateHeader();
+      syncLeaderboard(true, false);
+    } else {
+      SOUND.wrong();
+      if (TG) TG.haptic('error');
+      proLabState.rxStreak = 0;
+    }
+
+    const fb = $('rxFeedbackBox');
+    fb.className = 'prolab-feedback ' + (ok ? 'ok' : 'bad');
+    fb.textContent = (ok ? T('rxCorrectPrefix', { xp: gained }) : T('rxWrongPrefix')) + loc.explain;
+    fb.classList.remove('hidden');
+    $('rxNextBtn').classList.remove('hidden');
+    $('rxScoreText').textContent = T('rxScore', { ok: proLabState.rxCorrect, streak: proLabState.rxStreak });
+  }
+
+  function getBrandFields(item, lang) {
+    return {
+      brand: lang === 'ru' ? item.brand : (item.brandEn || item.brand),
+      mnn: lang === 'en' ? item.mnnEn : (lang === 'zh' ? item.mnnZh : item.mnnRu),
+      cls: lang === 'en' ? item.clsEn : (lang === 'zh' ? item.clsZh : item.clsRu),
+      quote: lang === 'en' ? item.quoteEn : (lang === 'zh' ? item.quoteZh : item.quoteRu)
+    };
+  }
+
+  function renderBrandCase() {
+    const data = window.PRO_MODES_DATA;
+    if (!data || !data.BRAND_LIST || !data.BRAND_LIST.length) return;
+    const lang = getProLang();
+    const list = data.BRAND_LIST;
+    const item = list[proLabState.brandIdx % list.length];
+    const cur = getBrandFields(item, lang);
+    proLabState.brandLocked = false;
+
+    const toMnn = proLabState.brandDir === 'toMnn';
+    $('brandCounterText').textContent = T('brandCounter', { cur: (proLabState.brandIdx % list.length) + 1, total: list.length });
+    $('brandDirToMnnBtn').classList.toggle('active', toMnn);
+    $('brandDirToBrandBtn').classList.toggle('active', !toMnn);
+    $('brandPackTitle').textContent = toMnn ? cur.brand.toUpperCase() : cur.mnn;
+    $('brandAskLabel').textContent = toMnn ? T('brandAskToMnn') : T('brandAskToBrand');
+    $('brandQuoteText').textContent = toMnn ? cur.quote : T('brandQuoteToBrand', { mnn: cur.mnn, cls: cur.cls });
+    $('brandFeedbackBox').classList.add('hidden');
+    $('brandNextBtn').classList.add('hidden');
+
+    const others = shuffle(list.filter(x => x.brand !== item.brand)).slice(0, 3);
+    const opts = shuffle([item, ...others]);
+    const box = $('brandOptionsGrid');
+    box.innerHTML = '';
+
+    opts.forEach(o => {
+      const f = getBrandFields(o, lang);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'brand-choice-btn';
+      btn.innerHTML = toMnn
+        ? `<strong>${escapeHtml(f.mnn)}</strong><span>${escapeHtml(f.cls)}</span>`
+        : `<strong>${escapeHtml(f.brand)}</strong><span>${escapeHtml(T('brandTradeTag'))}</span>`;
+      btn.addEventListener('click', () => {
+        if (proLabState.brandLocked || !proState.isPro) return;
+        proLabState.brandLocked = true;
+        const ok = o.brand === item.brand;
+        box.querySelectorAll('.brand-choice-btn').forEach(b => { b.disabled = true; });
+        btn.classList.add(ok ? 'ok' : 'bad');
+
+        const gained = 30;
+        if (ok) {
+          SOUND.correct();
+          if (TG) TG.haptic('success');
+          STORAGE.addXp(gained);
+          STORAGE.incrementProQuest('brands');
+          updateHeader();
+          syncLeaderboard(true, false);
+        } else {
+          SOUND.wrong();
+          if (TG) TG.haptic('error');
+        }
+
+        const fb = $('brandFeedbackBox');
+        fb.className = 'prolab-feedback ' + (ok ? 'ok' : 'bad');
+        fb.textContent = ok
+          ? T('brandCorrect', { xp: gained, brand: cur.brand, mnn: cur.mnn, cls: cur.cls })
+          : T('brandWrong', { brand: cur.brand, mnn: cur.mnn, cls: cur.cls });
+        fb.classList.remove('hidden');
+        $('brandNextBtn').classList.remove('hidden');
+      });
+      box.appendChild(btn);
+    });
+  }
+
+  function updateSyringeVisual() {
+    const slider = $('doseSliderInput');
+    if (!slider) return;
+    const val = Number(slider.value);
+    const max = Number(slider.max) || 15;
+    $('doseReadoutText').textContent = `${val.toFixed(1)} ${T('doseMlUnit')}`;
+    $('syringeFillBar').style.width = `${Math.min(100, (val / max) * 100)}%`;
+  }
+
+  function renderDoseCase() {
+    const data = window.PRO_MODES_DATA;
+    if (!data || !data.DOSE_CASES || !data.DOSE_CASES.length) return;
+    const lang = getProLang();
+    const item = data.DOSE_CASES[proLabState.doseIdx % data.DOSE_CASES.length];
+    const loc = item[lang] || item.ru;
+    proLabState.doseLocked = false;
+
+    $('doseCounterText').textContent = T('doseCounter', { cur: (proLabState.doseIdx % data.DOSE_CASES.length) + 1, total: data.DOSE_CASES.length });
+    $('doseScoreText').textContent = T('doseScore', { ok: proLabState.doseCorrect });
+    $('doseTagText').textContent = loc.tag;
+    $('doseTitleText').textContent = loc.title;
+    $('doseProblemText').textContent = loc.problem;
+
+    const slider = $('doseSliderInput');
+    slider.min = 0;
+    slider.max = item.max;
+    slider.step = item.step;
+    slider.value = Math.round(item.max / 3);
+    updateSyringeVisual();
+
+    const ticks = [];
+    for (let i = 0; i <= 5; i++) {
+      ticks.push(`<span>${((item.max / 5) * i).toFixed(0)}${i === 5 ? ' ' + T('doseMlUnit') : ''}</span>`);
+    }
+    $('syringeScaleRow').innerHTML = ticks.join('');
+    $('doseFeedbackBox').classList.add('hidden');
+    $('doseNextBtn').classList.add('hidden');
+    $('doseCheckBtn').disabled = false;
+  }
+
+  function checkDoseCase() {
+    if (proLabState.doseLocked || !proState.isPro) return;
+    const data = window.PRO_MODES_DATA;
+    if (!data || !data.DOSE_CASES) return;
+    proLabState.doseLocked = true;
+    const lang = getProLang();
+    const item = data.DOSE_CASES[proLabState.doseIdx % data.DOSE_CASES.length];
+    const loc = item[lang] || item.ru;
+    const val = Number($('doseSliderInput').value);
+    const ok = Math.abs(val - item.answer) <= 0.25;
+    $('doseCheckBtn').disabled = true;
+
+    const gained = 45;
+    if (ok) {
+      SOUND.correct();
+      if (TG) TG.haptic('success');
+      proLabState.doseCorrect += 1;
+      STORAGE.addXp(gained);
+      STORAGE.incrementProQuest('dose');
+      updateHeader();
+      syncLeaderboard(true, false);
+    } else {
+      SOUND.wrong();
+      if (TG) TG.haptic('error');
+    }
+
+    const fb = $('doseFeedbackBox');
+    fb.className = 'prolab-feedback ' + (ok ? 'ok' : 'bad');
+    fb.innerHTML = `${ok ? T('doseCorrect', { xp: gained }) : T('doseWrong', { val: val.toFixed(1), ans: item.answer.toFixed(1) })}<br><strong>${T('doseFormulaLabel')}</strong> ${escapeHtml(loc.formula)}`;
+    fb.classList.remove('hidden');
+    $('doseNextBtn').classList.remove('hidden');
+    $('doseScoreText').textContent = T('doseScore', { ok: proLabState.doseCorrect });
+  }
+
+  function renderProQuests() {
+    const q = STORAGE.getProQuests();
+    const list = [
+      { icon: '🧪', title: T('proQuestRxTitle'), cur: Math.min(2, q.rx || 0), target: 2 },
+      { icon: '🏷️', title: T('proQuestBrandTitle'), cur: Math.min(3, q.brands || 0), target: 3 },
+      { icon: '💉', title: T('proQuestDoseTitle'), cur: Math.min(1, q.dose || 0), target: 1 }
+    ];
+    const doneCount = list.filter(x => x.cur >= x.target).length;
+    const box = $('proQuestsList');
+    if (box) {
+      box.innerHTML = list.map(item => {
+        const done = item.cur >= item.target;
+        const pct = Math.round((item.cur / item.target) * 100);
+        return `
+          <div class="pro-quest-row ${done ? 'done' : ''}">
+            <div style="flex:1; min-width:180px;">
+              <strong>${item.icon} ${item.title}</strong>
+              <div style="font-size:0.78rem; color:var(--text-secondary); margin-top:2px;">${T('proQuestProgress', { cur: item.cur, target: item.target })}</div>
+              <div class="pro-quest-bar"><div class="pro-quest-fill" style="width:${pct}%"></div></div>
+            </div>
+            <span style="font-size:1.2rem;">${done ? '✅' : '⏳'}</span>
+          </div>
+        `;
+      }).join('');
+    }
+    const chestBtn = $('proOpenChestBtn');
+    const canClaim = proState.isPro && doneCount >= 2 && !q.chestOpened;
+    if (chestBtn) chestBtn.disabled = !canClaim;
+    if ($('proChestTitle')) {
+      $('proChestTitle').textContent = q.chestOpened ? T('proChestOpenedTitle') : T('proChestTitle', { done: doneCount });
+    }
+    if ($('proChestSub')) {
+      $('proChestSub').textContent = q.chestOpened ? T('proChestOpenedSub') : T('proChestSub');
+    }
+  }
+
+  function renderProLabView() {
+    renderProLabLocks();
+    if (!proState.isPro) return;
+    if (proLabTab === 'rx') renderRxCase();
+    else if (proLabTab === 'brands') renderBrandCase();
+    else if (proLabTab === 'dose') renderDoseCase();
+    else if (proLabTab === 'quests') renderProQuests();
+  }
 
   function getProFrameClass(frame) {
     if (frame === 'gold' || frame === 'neon' || frame === 'emerald' || frame === 'ice') {
@@ -13103,6 +14304,7 @@ window.I18N = (function () {
         if (cls) profileAv.classList.add(cls);
       }
     }
+    renderProLabLocks();
   }
 
   async function fetchProStatus() {
@@ -14190,6 +15392,55 @@ window.I18N = (function () {
     };
     if ($('proQuickBtn')) $('proQuickBtn').addEventListener('click', openProModal);
     if ($('openProFromProfileBtn')) $('openProFromProfileBtn').addEventListener('click', openProModal);
+    if ($('proLabOpenModalBtn')) $('proLabOpenModalBtn').addEventListener('click', openProModal);
+    document.querySelectorAll('[data-open-pro-buy]').forEach(btn => {
+      btn.addEventListener('click', openProModal);
+    });
+    document.querySelectorAll('[data-prolab-tab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        SOUND.click();
+        switchProLabTab(btn.getAttribute('data-prolab-tab'));
+      });
+    });
+    if ($('rxApproveBtn')) $('rxApproveBtn').addEventListener('click', () => answerRxCase(true));
+    if ($('rxRejectBtn')) $('rxRejectBtn').addEventListener('click', () => answerRxCase(false));
+    if ($('rxNextBtn')) $('rxNextBtn').addEventListener('click', () => {
+      SOUND.click();
+      proLabState.rxIdx += 1;
+      renderRxCase();
+    });
+    if ($('brandDirToMnnBtn')) $('brandDirToMnnBtn').addEventListener('click', () => {
+      SOUND.click();
+      proLabState.brandDir = 'toMnn';
+      renderBrandCase();
+    });
+    if ($('brandDirToBrandBtn')) $('brandDirToBrandBtn').addEventListener('click', () => {
+      SOUND.click();
+      proLabState.brandDir = 'toBrand';
+      renderBrandCase();
+    });
+    if ($('brandNextBtn')) $('brandNextBtn').addEventListener('click', () => {
+      SOUND.click();
+      proLabState.brandIdx += 1;
+      renderBrandCase();
+    });
+    if ($('doseSliderInput')) $('doseSliderInput').addEventListener('input', updateSyringeVisual);
+    if ($('doseCheckBtn')) $('doseCheckBtn').addEventListener('click', checkDoseCase);
+    if ($('doseNextBtn')) $('doseNextBtn').addEventListener('click', () => {
+      SOUND.click();
+      proLabState.doseIdx += 1;
+      renderDoseCase();
+    });
+    if ($('proOpenChestBtn')) $('proOpenChestBtn').addEventListener('click', () => {
+      if (!proState.isPro) return;
+      if (STORAGE.claimProChest()) {
+        SOUND.victory();
+        if (TG) TG.haptic('success');
+        updateHeader();
+        renderProQuests();
+        syncLeaderboard(true, false);
+      }
+    });
     if ($('closeProModalBtn') && proModal) {
       $('closeProModalBtn').addEventListener('click', () => {
         SOUND.click();
@@ -14388,6 +15639,8 @@ window.I18N = (function () {
       renderFlashcardsView();
     } else if (activeView === 'reference') {
       renderReferenceView();
+    } else if (activeView === 'prolab') {
+      renderProLabView();
     } else if (activeView === 'stats') {
       renderStatsView();
     } else if (activeView === 'play-shift' && shiftSession) {
