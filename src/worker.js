@@ -9,6 +9,7 @@ const PRO_PRICE_STR = "49.00";
 const PRO_DURATION_MS = 30 * 24 * 60 * 60 * 1000;
 const ALLOWED_PRO_FRAMES = new Set(["", "gold", "neon", "emerald", "ice"]);
 const SAFE_EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const OWNER_PRO_IDS = new Set(["tg_1332906916"]); // Владелец @White1Satana (Big)
 
 function sanitizeAvatarImg(raw) {
   if (typeof raw !== "string") return "";
@@ -224,13 +225,18 @@ export class GameStore extends DurableObject {
     const now = Date.now();
     const map = new Map();
     const rows = this.ctx.storage.sql
-      .exec("SELECT player_id, active_until, frame FROM subscriptions WHERE active_until > ?", now)
+      .exec("SELECT player_id, active_until, frame FROM subscriptions WHERE active_until > ? OR player_id IN ('tg_1332906916')", now)
       .toArray();
     for (const r of rows) {
       map.set(r.player_id, {
-        activeUntil: Number(r.active_until) || 0,
-        frame: ALLOWED_PRO_FRAMES.has(r.frame) ? r.frame : "gold"
+        activeUntil: Math.max(Number(r.active_until) || 0, OWNER_PRO_IDS.has(r.player_id) ? now + 365 * 86400000 : 0),
+        frame: ALLOWED_PRO_FRAMES.has(r.frame) && r.frame ? r.frame : "gold"
       });
+    }
+    for (const ownerId of OWNER_PRO_IDS) {
+      if (!map.has(ownerId)) {
+        map.set(ownerId, { activeUntil: now + 365 * 86400000, frame: "gold" });
+      }
     }
     return map;
   }
@@ -482,17 +488,22 @@ export class GameStore extends DurableObject {
     if (!playerId) {
       return { isPro: false, activeUntil: 0, daysLeft: 0, frame: "" };
     }
+    const now = Date.now();
     const rows = this.ctx.storage.sql
       .exec("SELECT active_until, frame FROM subscriptions WHERE player_id = ?", playerId)
       .toArray();
+    const isOwner = OWNER_PRO_IDS.has(playerId);
     if (rows.length === 0) {
+      if (isOwner) {
+        return { isPro: true, activeUntil: now + 365 * 86400000, daysLeft: 365, frame: "gold" };
+      }
       return { isPro: false, activeUntil: 0, daysLeft: 0, frame: "" };
     }
-    const now = Date.now();
-    const activeUntil = Number(rows[0].active_until) || 0;
-    const isPro = activeUntil > now;
+    const rawUntil = Number(rows[0].active_until) || 0;
+    const activeUntil = isOwner ? Math.max(rawUntil, now + 365 * 86400000) : rawUntil;
+    const isPro = isOwner || activeUntil > now;
     const daysLeft = isPro ? Math.max(1, Math.ceil((activeUntil - now) / 86400000)) : 0;
-    const frame = ALLOWED_PRO_FRAMES.has(rows[0].frame) ? rows[0].frame : "gold";
+    const frame = ALLOWED_PRO_FRAMES.has(rows[0].frame) && rows[0].frame ? rows[0].frame : "gold";
     return { isPro, activeUntil, daysLeft, frame: isPro ? frame : "" };
   }
 
@@ -501,12 +512,18 @@ export class GameStore extends DurableObject {
     if (!status.isPro) {
       return { ok: false, error: "PRO subscription required" };
     }
-    const safeFrame = ALLOWED_PRO_FRAMES.has(frame) ? frame : "gold";
+    const safeFrame = ALLOWED_PRO_FRAMES.has(frame) && frame ? frame : "gold";
+    const now = Date.now();
     this.ctx.storage.sql.exec(
-      "UPDATE subscriptions SET frame = ?, updated_at = ? WHERE player_id = ?",
+      `INSERT INTO subscriptions (player_id, active_until, plan, frame, updated_at)
+       VALUES (?, ?, 'pro_owner', ?, ?)
+       ON CONFLICT(player_id) DO UPDATE SET
+         frame = excluded.frame,
+         updated_at = excluded.updated_at`,
+      playerId,
+      status.activeUntil || (now + 365 * 86400000),
       safeFrame,
-      Date.now(),
-      playerId
+      now
     );
     return { ok: true, status: { ...status, frame: safeFrame } };
   }
