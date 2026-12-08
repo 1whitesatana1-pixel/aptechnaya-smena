@@ -3732,7 +3732,7 @@ body[data-theme="holiday"] .shift-icon {
 .brand-choice-btn.ok { border-color: #10b981; background: rgba(16, 185, 129, 0.16); }
 .brand-choice-btn.bad { border-color: #ef4444; background: rgba(239, 68, 68, 0.16); }
 
-/* Шприц-дозатор */
+/* Реалистичный интерактивный шприц-дозатор */
 .dose-card {
   padding: 20px;
   border-radius: 16px;
@@ -3740,14 +3740,53 @@ body[data-theme="holiday"] .shift-icon {
   border: 1px solid var(--border-subtle);
 }
 
-.syringe-shell {
+.syringe-rig {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  margin: 22px 0 18px;
+  padding: 12px 4px;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.syringe-needle {
+  width: 24px;
+  height: 2.5px;
+  background: linear-gradient(90deg, #94a3b8, #e2e8f0);
+  border-radius: 2px 0 0 2px;
+  flex-shrink: 0;
+}
+
+.syringe-hub {
+  width: 10px;
+  height: 11px;
+  background: linear-gradient(180deg, #38bdf8, #0284c7);
+  border-radius: 3px 1px 1px 3px;
+  flex-shrink: 0;
+}
+
+.syringe-tip {
+  width: 9px;
+  height: 18px;
+  background: linear-gradient(180deg, rgba(226, 232, 240, 0.35), rgba(148, 163, 184, 0.25));
+  border: 1.5px solid var(--border-strong);
+  border-right: none;
+  border-radius: 4px 0 0 4px;
+  flex-shrink: 0;
+}
+
+.syringe-barrel {
   position: relative;
-  height: 44px;
-  border-radius: 12px;
-  background: var(--bg-elevated);
+  flex: 1 1 auto;
+  min-width: 170px;
+  height: 54px;
+  border-radius: 6px 2px 2px 6px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12) 0%, rgba(148, 163, 184, 0.06) 55%, rgba(15, 23, 42, 0.16) 100%);
   border: 2px solid var(--border-strong);
   overflow: hidden;
-  margin: 16px 0 12px;
+  cursor: pointer;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.24);
 }
 
 .syringe-fill {
@@ -3755,22 +3794,157 @@ body[data-theme="holiday"] .shift-icon {
   top: 0;
   left: 0;
   bottom: 0;
-  background: linear-gradient(90deg, rgba(45, 212, 191, 0.55), rgba(52, 211, 153, 0.85));
-  transition: width 0.12s ease;
+  background: linear-gradient(180deg, rgba(94, 234, 212, 0.72) 0%, rgba(45, 212, 191, 0.85) 50%, rgba(13, 148, 136, 0.92) 100%);
+  box-shadow: inset 0 4px 8px rgba(255, 255, 255, 0.32);
+  transition: width 0.08s linear;
+  z-index: 1;
 }
 
-.syringe-scale {
-  position: relative;
+.syringe-stopper {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  width: 14px;
+  transform: translateX(-2px);
+  background: repeating-linear-gradient(
+    90deg,
+    #1e293b 0px,
+    #1e293b 4px,
+    #475569 4px,
+    #475569 6px,
+    #0f172a 6px,
+    #0f172a 10px
+  );
+  border-radius: 2px 3px 3px 2px;
+  box-shadow: -2px 0 5px rgba(0, 0, 0, 0.35), inset 0 2px 3px rgba(255, 255, 255, 0.18);
+  transition: left 0.08s linear;
+  z-index: 3;
+}
+
+.syringe-rod-inner {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  height: 12px;
+  transform: translateY(-50%);
+  margin-left: 11px;
+  background: linear-gradient(180deg, rgba(226, 232, 240, 0.55) 0%, rgba(148, 163, 184, 0.38) 50%, rgba(100, 116, 139, 0.55) 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.35);
+  transition: left 0.08s linear;
   z-index: 2;
-  height: 100%;
+}
+
+.syringe-glass-gloss {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  right: 4px;
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.38), rgba(255, 255, 255, 0));
+  pointer-events: none;
+  z-index: 4;
+}
+
+.syringe-ticks {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.syringe-tick {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.syringe-tick-line {
+  width: 1.5px;
+  height: 9px;
+  background: rgba(15, 23, 42, 0.65);
+}
+
+body:not([data-theme="clinical"]) .syringe-tick-line {
+  background: rgba(248, 250, 252, 0.72);
+}
+
+.syringe-tick.is-major .syringe-tick-line {
+  width: 2px;
+  height: 16px;
+}
+
+.syringe-tick-lbl {
+  margin-top: 16px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55);
+  white-space: nowrap;
+}
+
+body[data-theme="clinical"] .syringe-tick-lbl {
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.85);
+}
+
+.syringe-flange {
+  width: 8px;
+  height: 74px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, rgba(226, 232, 240, 0.42), rgba(148, 163, 184, 0.25));
+  border: 1.5px solid var(--border-strong);
+  flex-shrink: 0;
+  z-index: 3;
+}
+
+.syringe-plunger-track {
+  width: 82px;
+  height: 54px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 0 12px;
-  font-size: 0.75rem;
+  flex-shrink: 0;
+}
+
+@media (max-width: 520px) {
+  .syringe-needle { width: 14px; }
+  .syringe-plunger-track { width: 56px; }
+}
+
+.syringe-plunger-ext {
+  display: flex;
+  align-items: center;
+  height: 44px;
+  min-width: 14px;
+  transition: width 0.08s linear;
+}
+
+.syringe-rod-outer {
+  flex: 1;
+  height: 12px;
+  background: linear-gradient(180deg, rgba(226, 232, 240, 0.6), rgba(148, 163, 184, 0.35), rgba(100, 116, 139, 0.6));
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.35);
+}
+
+.syringe-thumb {
+  width: 9px;
+  height: 42px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #cbd5e1, #64748b);
+  border: 1.5px solid var(--border-strong);
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.dose-step-btn {
+  padding: 6px 10px;
+  min-width: 48px;
   font-weight: 800;
-  color: var(--text-primary);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
   font-variant-numeric: tabular-nums;
 }
 
@@ -4470,12 +4644,29 @@ body[data-theme="holiday"] .shift-icon {
               <h3 id="doseTitleText" style="margin: 8px 0 6px;"></h3>
               <p id="doseProblemText" style="color: var(--text-secondary); font-size: 0.92rem;"></p>
 
-              <div class="syringe-shell">
-                <div class="syringe-fill" id="syringeFillBar" style="width: 33%"></div>
-                <div class="syringe-scale" id="syringeScaleRow"></div>
+              <div class="syringe-rig" aria-label="Syringe">
+                <div class="syringe-needle" aria-hidden="true"></div>
+                <div class="syringe-hub" aria-hidden="true"></div>
+                <div class="syringe-tip" aria-hidden="true"></div>
+                <div class="syringe-barrel" id="syringeBarrel">
+                  <div class="syringe-fill" id="syringeFillBar" style="width: 33%"></div>
+                  <div class="syringe-stopper" id="syringeStopper" style="left: 33%"></div>
+                  <div class="syringe-rod-inner" id="syringeRodInner" style="left: 33%"></div>
+                  <div class="syringe-glass-gloss" aria-hidden="true"></div>
+                  <div class="syringe-ticks" id="syringeScaleRow"></div>
+                </div>
+                <div class="syringe-flange" aria-hidden="true"></div>
+                <div class="syringe-plunger-track" aria-hidden="true">
+                  <div class="syringe-plunger-ext" id="syringePlungerExt" style="width: 40%">
+                    <div class="syringe-rod-outer"></div>
+                    <div class="syringe-thumb"></div>
+                  </div>
+                </div>
               </div>
               <div class="dose-slider-row">
+                <button class="btn btn-outline btn-sm dose-step-btn" id="doseMinusBtn" type="button" aria-label="-0.5">−0.5</button>
                 <input type="range" id="doseSliderInput" min="0" max="15" step="0.5" value="5" />
+                <button class="btn btn-outline btn-sm dose-step-btn" id="dosePlusBtn" type="button" aria-label="+0.5">+0.5</button>
                 <span class="dose-readout-pill" id="doseReadoutText">5.0 мл</span>
               </div>
               <div style="display:flex; gap:10px; flex-wrap:wrap;">
@@ -14121,8 +14312,23 @@ window.I18N = (function () {
     if (!slider) return;
     const val = Number(slider.value);
     const max = Number(slider.max) || 15;
+    const pct = Math.max(0, Math.min(100, (val / max) * 100));
     $('doseReadoutText').textContent = `${val.toFixed(1)} ${T('doseMlUnit')}`;
-    $('syringeFillBar').style.width = `${Math.min(100, (val / max) * 100)}%`;
+    if ($('syringeFillBar')) $('syringeFillBar').style.width = `${pct}%`;
+    if ($('syringeStopper')) $('syringeStopper').style.left = `${pct}%`;
+    if ($('syringeRodInner')) $('syringeRodInner').style.left = `${pct}%`;
+    if ($('syringePlungerExt')) $('syringePlungerExt').style.width = `${16 + pct * 0.84}%`;
+  }
+
+  function stepDoseSlider(delta) {
+    const slider = $('doseSliderInput');
+    if (!slider || proLabState.doseLocked) return;
+    const min = Number(slider.min) || 0;
+    const max = Number(slider.max) || 15;
+    const next = Math.max(min, Math.min(max, Math.round((Number(slider.value) + delta) * 2) / 2));
+    slider.value = String(next);
+    SOUND.click();
+    updateSyringeVisual();
   }
 
   function renderDoseCase() {
@@ -14146,9 +14352,17 @@ window.I18N = (function () {
     slider.value = Math.round(item.max / 3);
     updateSyringeVisual();
 
+    // Риски медицинской шкалы прямо на цилиндре шприца
     const ticks = [];
-    for (let i = 0; i <= 5; i++) {
-      ticks.push(`<span>${((item.max / 5) * i).toFixed(0)}${i === 5 ? ' ' + T('doseMlUnit') : ''}</span>`);
+    const majorCount = 5;
+    const totalMinor = majorCount * 2;
+    for (let i = 0; i <= totalMinor; i++) {
+      const pct = (i / totalMinor) * 100;
+      const isMajor = i % 2 === 0;
+      const numVal = ((item.max / totalMinor) * i);
+      const edgeCls = i === 0 ? ' style="left:2%;transform:translateX(0);"' : (i === totalMinor ? ' style="left:98%;transform:translateX(-100%);"' : ` style="left:${pct}%;"`);
+      const lbl = isMajor ? `<span class="syringe-tick-lbl">${numVal.toFixed(0)}${i === totalMinor ? ' ' + T('doseMlUnit') : ''}</span>` : '';
+      ticks.push(`<div class="syringe-tick ${isMajor ? 'is-major' : ''}"${edgeCls}><span class="syringe-tick-line"></span>${lbl}</div>`);
     }
     $('syringeScaleRow').innerHTML = ticks.join('');
     $('doseFeedbackBox').classList.add('hidden');
@@ -15425,6 +15639,32 @@ window.I18N = (function () {
       renderBrandCase();
     });
     if ($('doseSliderInput')) $('doseSliderInput').addEventListener('input', updateSyringeVisual);
+    if ($('doseMinusBtn')) $('doseMinusBtn').addEventListener('click', () => stepDoseSlider(-0.5));
+    if ($('dosePlusBtn')) $('dosePlusBtn').addEventListener('click', () => stepDoseSlider(0.5));
+    if ($('syringeBarrel')) {
+      const setDoseFromPointer = e => {
+        if (proLabState.doseLocked) return;
+        const barrel = $('syringeBarrel');
+        const slider = $('doseSliderInput');
+        if (!barrel || !slider) return;
+        const rect = barrel.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / Math.max(1, rect.width)));
+        const max = Number(slider.max) || 15;
+        const snapped = Math.round((ratio * max) * 2) / 2;
+        slider.value = String(snapped);
+        updateSyringeVisual();
+      };
+      $('syringeBarrel').addEventListener('pointerdown', e => {
+        setDoseFromPointer(e);
+        const onMove = ev => setDoseFromPointer(ev);
+        const onUp = () => {
+          window.removeEventListener('pointermove', onMove);
+          window.removeEventListener('pointerup', onUp);
+        };
+        window.addEventListener('pointermove', onMove);
+        window.addEventListener('pointerup', onUp);
+      });
+    }
     if ($('doseCheckBtn')) $('doseCheckBtn').addEventListener('click', checkDoseCase);
     if ($('doseNextBtn')) $('doseNextBtn').addEventListener('click', () => {
       SOUND.click();
