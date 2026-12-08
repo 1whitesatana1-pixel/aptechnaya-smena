@@ -71,10 +71,22 @@ button, input {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 12px;
   padding-bottom: 18px;
   border-bottom: 1px solid var(--border-subtle);
   flex-wrap: wrap;
+}
+
+.topbar-brand-row {
+  display: contents;
+}
+
+.topbar-utility-btns {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  order: 3;
+  flex-shrink: 0;
 }
 
 .brand {
@@ -83,6 +95,7 @@ button, input {
   gap: 16px;
   cursor: pointer;
   user-select: none;
+  order: 1;
 }
 
 .brand-icon {
@@ -126,7 +139,9 @@ button, input {
 .topbar-meta {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  order: 2;
+  margin-left: auto;
 }
 
 .rank-pill {
@@ -1829,6 +1844,7 @@ button, input {
 html, body {
   min-height: var(--tg-viewport-h, 100vh);
   overscroll-behavior-y: none;
+  overflow-x: clip;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
 }
@@ -1847,42 +1863,95 @@ html, body {
     gap: 10px;
   }
 
+  .topbar-brand-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .topbar-utility-btns {
+    order: 0;
+    gap: 6px;
+    padding-top: 2px;
+  }
+
   .brand {
-    gap: 11px;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+    order: 0;
+  }
+
+  .brand-text {
+    min-width: 0;
   }
 
   .brand-icon {
-    width: 48px;
-    height: 48px;
+    width: 46px;
+    height: 46px;
     border-radius: 13px;
   }
 
   .pill-svg {
-    width: 34px;
-    height: 34px;
+    width: 32px;
+    height: 32px;
   }
 
   .brand-text h1 {
-    font-size: 1.18rem;
+    font-size: 1.12rem;
   }
 
   .brand-text p {
-    font-size: 0.76rem;
-    line-height: 1.3;
+    font-size: 0.74rem;
+    line-height: 1.28;
+  }
+
+  .topbar-meta {
+    width: 100%;
+    margin-left: 0;
+    order: 0;
+    gap: 6px;
+    flex-wrap: nowrap;
   }
 
   .rank-pill {
-    padding: 5px 10px;
-    gap: 7px;
+    flex: 1;
+    min-width: 0;
+    padding: 5px 9px;
+    gap: 6px;
+  }
+
+  .rank-info {
+    min-width: 0;
   }
 
   .rank-title {
-    font-size: 0.75rem;
+    font-size: 0.72rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .icon-btn {
-    width: 38px;
-    height: 38px;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    font-size: 1.05rem;
+  }
+
+  .topbar .pro-topbar-btn {
+    width: auto;
+    padding: 0 9px;
+    font-size: 0.74rem;
+  }
+
+  .topbar .lang-toggle-btn {
+    width: auto;
+    min-width: 0;
+    padding: 0 8px;
+    font-size: 0.74rem;
   }
 
   /* Верхняя закреплённая панель навигации для мобильных и Telegram Mini App */
@@ -4128,41 +4197,51 @@ body[data-theme="clinical"] .syringe-tick-lbl {
   <div class="app-shell">
     <!-- Верхняя панель -->
     <header class="topbar">
-      <div class="brand" id="brandHomeBtn" role="button" tabindex="0" title="На главную">
-        <div class="brand-icon" aria-hidden="true">
-          <span class="santa-hat-badge hidden" id="santaHatBadge">🎅</span>
-          <svg viewBox="0 0 64 64" class="pill-svg">
-            <defs>
-              <linearGradient id="pillRed" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#ff5a4f" />
-                <stop offset="55%" stop-color="#ef2b24" />
-                <stop offset="100%" stop-color="#b91c1c" />
-              </linearGradient>
-              <linearGradient id="pillYellow" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#ffe659" />
-                <stop offset="55%" stop-color="#facc15" />
-                <stop offset="100%" stop-color="#ca8a04" />
-              </linearGradient>
-              <linearGradient id="pillGloss" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.65" />
-                <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
-              </linearGradient>
-            </defs>
-            <g transform="rotate(-38 32 32)">
-              <!-- Правая жёлтая половина -->
-              <rect x="24" y="21" width="28" height="22" rx="11" fill="url(#pillYellow)" />
-              <!-- Левая красная половина -->
-              <path d="M23,21 H32 V43 H23 A11,11 0 0,1 23,21 Z" fill="url(#pillRed)" />
-              <!-- Блик -->
-              <rect x="16" y="24" width="32" height="5" rx="2.5" fill="url(#pillGloss)" />
-              <!-- Тонкая линия стыка -->
-              <line x1="32" y1="21" x2="32" y2="43" stroke="rgba(0,0,0,0.16)" stroke-width="1.2" />
-            </g>
-          </svg>
+      <div class="topbar-brand-row">
+        <div class="brand" id="brandHomeBtn" role="button" tabindex="0" title="На главную">
+          <div class="brand-icon" aria-hidden="true">
+            <span class="santa-hat-badge hidden" id="santaHatBadge">🎅</span>
+            <svg viewBox="0 0 64 64" class="pill-svg">
+              <defs>
+                <linearGradient id="pillRed" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#ff5a4f" />
+                  <stop offset="55%" stop-color="#ef2b24" />
+                  <stop offset="100%" stop-color="#b91c1c" />
+                </linearGradient>
+                <linearGradient id="pillYellow" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#ffe659" />
+                  <stop offset="55%" stop-color="#facc15" />
+                  <stop offset="100%" stop-color="#ca8a04" />
+                </linearGradient>
+                <linearGradient id="pillGloss" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.65" />
+                  <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <g transform="rotate(-38 32 32)">
+                <!-- Правая жёлтая половина -->
+                <rect x="24" y="21" width="28" height="22" rx="11" fill="url(#pillYellow)" />
+                <!-- Левая красная половина -->
+                <path d="M23,21 H32 V43 H23 A11,11 0 0,1 23,21 Z" fill="url(#pillRed)" />
+                <!-- Блик -->
+                <rect x="16" y="24" width="32" height="5" rx="2.5" fill="url(#pillGloss)" />
+                <!-- Тонкая линия стыка -->
+                <line x1="32" y1="21" x2="32" y2="43" stroke="rgba(0,0,0,0.16)" stroke-width="1.2" />
+              </g>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1 data-i18n="brandTitle">Аптечная Смена</h1>
+            <p data-i18n="brandSub">Игра по фармакологии: запоминай препараты, их назначения и классы</p>
+          </div>
         </div>
-        <div class="brand-text">
-          <h1 data-i18n="brandTitle">Аптечная Смена</h1>
-          <p data-i18n="brandSub">Игра по фармакологии: запоминай препараты, их назначения и классы</p>
+        <div class="topbar-utility-btns">
+          <button class="icon-btn" id="themeQuickBtn" data-i18n-title="themeTooltip" title="Выбрать дизайн и тему" aria-label="Темы и дизайны">
+            <span>🎨</span>
+          </button>
+          <button class="icon-btn" id="soundToggleBtn" data-i18n-title="soundTooltip" title="Включить / выключить звук" aria-label="Звук">
+            <span id="soundIcon">🔊</span>
+          </button>
         </div>
       </div>
 
@@ -4184,12 +4263,6 @@ body[data-theme="clinical"] .syringe-tick-lbl {
         </button>
         <button class="icon-btn holiday-toggle-btn" id="holidayToggleBtn" data-i18n-title="holidayTooltip" title="Включить / выключить Новогоднюю версию" aria-label="Новогодняя версия">
           <span>🎄</span>
-        </button>
-        <button class="icon-btn" id="themeQuickBtn" data-i18n-title="themeTooltip" title="Выбрать дизайн и тему" aria-label="Темы и дизайны">
-          <span>🎨</span>
-        </button>
-        <button class="icon-btn" id="soundToggleBtn" data-i18n-title="soundTooltip" title="Включить / выключить звук" aria-label="Звук">
-          <span id="soundIcon">🔊</span>
         </button>
       </div>
     </header>
