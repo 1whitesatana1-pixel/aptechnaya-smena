@@ -3236,6 +3236,250 @@ body[data-theme="holiday"] .shift-icon {
   box-shadow: inset 0 0 0 1px rgba(45, 212, 191, 0.35);
 }
 
+
+/* ==================== PRO-ПОДПИСКА (49 ₽/МЕС • СБП ЮKASSA) ==================== */
+.pro-topbar-btn {
+  width: auto;
+  padding: 0 11px;
+  gap: 4px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #fbbf24;
+  border-color: rgba(251, 191, 36, 0.38);
+  background: rgba(251, 191, 36, 0.1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pro-topbar-btn:hover {
+  border-color: rgba(251, 191, 36, 0.7);
+  background: rgba(251, 191, 36, 0.18);
+}
+
+.pro-topbar-btn.is-active {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #111827;
+  border-color: #fbbf24;
+}
+
+.pro-badge-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  color: #111827;
+  vertical-align: middle;
+}
+
+.pro-profile-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  border-radius: 16px;
+  border: 1px solid rgba(251, 191, 36, 0.34);
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.1), rgba(45, 212, 191, 0.06));
+  margin-bottom: 16px;
+}
+
+.pro-profile-banner strong {
+  display: block;
+  font-size: 0.96rem;
+  color: var(--text-primary);
+}
+
+.pro-profile-banner p {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.pro-plan-card {
+  border-radius: 16px;
+  border: 1px solid rgba(251, 191, 36, 0.36);
+  background: var(--bg-surface);
+  padding: 16px 18px;
+  margin-top: 12px;
+}
+
+.pro-plan-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.pro-plan-price {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.pro-plan-period {
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.pro-sbp-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  background: rgba(16, 185, 129, 0.14);
+  color: #34d399;
+  border: 1px solid rgba(52, 211, 153, 0.3);
+}
+
+.pro-perks-list {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  margin: 14px 0 4px;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+.pro-perks-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.pro-frames-section {
+  margin-top: 14px;
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+.pro-frames-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.pro-preview-avatar {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.55rem;
+  background: var(--bg-surface);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.pro-frames-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (max-width: 480px) {
+  .pro-frames-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.pro-frame-btn {
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.pro-frame-btn.active {
+  border-color: #fbbf24;
+  background: rgba(251, 191, 36, 0.14);
+  color: #fbbf24;
+}
+
+.pro-checkout-box {
+  margin-top: 14px;
+  display: grid;
+  gap: 10px;
+}
+
+.pro-email-input {
+  width: 100%;
+  padding: 11px 13px;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+.pro-email-input:focus {
+  outline: none;
+  border-color: var(--accent-teal);
+}
+
+.pro-status-msg {
+  font-size: 0.84rem;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(45, 212, 191, 0.12);
+  color: var(--text-primary);
+  border: 1px solid rgba(45, 212, 191, 0.28);
+}
+
+.pro-status-msg.is-error {
+  background: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.34);
+  color: #fca5a5;
+}
+
+.pro-offer-note {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.pro-offer-note a {
+  color: var(--accent-teal);
+}
+
+/* Рамки аватара PRO (в профиле, превью и рейтинге) */
+.pro-frame-gold {
+  box-shadow: 0 0 0 2.5px #fbbf24, 0 0 12px rgba(251, 191, 36, 0.45);
+}
+
+.pro-frame-neon {
+  box-shadow: 0 0 0 2.5px #22d3ee, 0 0 12px rgba(34, 211, 238, 0.45);
+}
+
+.pro-frame-emerald {
+  box-shadow: 0 0 0 2.5px #34d399, 0 0 12px rgba(52, 211, 153, 0.45);
+}
+
+.pro-frame-ice {
+  box-shadow: 0 0 0 2.5px #93c5fd, 0 0 12px rgba(147, 197, 253, 0.45);
+}
+
 </style>
 </head>
 <body>
@@ -3292,6 +3536,10 @@ body[data-theme="holiday"] .shift-icon {
             <span class="rank-xp" id="rankXp">0 XP</span>
           </div>
         </div>
+        <button class="icon-btn pro-topbar-btn" id="proQuickBtn" data-i18n-title="proTooltip" title="PRO-подписка — 49 ₽/мес (СБП)" aria-label="PRO">
+          <span>👑</span>
+          <span>PRO</span>
+        </button>
         <button class="icon-btn lang-toggle-btn" id="langToggleBtn" data-i18n-title="langTooltip" title="Сменить язык (RU / EN / 中文)" aria-label="Language">
           <span class="lang-globe">🌐</span>
           <span id="langBadgeText">RU</span>
@@ -3763,6 +4011,15 @@ body[data-theme="holiday"] .shift-icon {
           </div>
         </div>
 
+        <!-- Карточка PRO-подписки (1 месяц — 49 ₽ по СБП) -->
+        <div class="pro-profile-banner" id="proProfileBanner">
+          <div>
+            <strong id="proBannerTitle" data-i18n="proBannerTitle">👑 Подписка PRO — 49 ₽ / месяц</strong>
+            <p id="proBannerSub" data-i18n="proBannerSub">Золотой бейдж в рейтинге, 4 рамки аватара и +50% XP • Оплата по СБП</p>
+          </div>
+          <button class="btn btn-primary btn-sm" id="openProFromProfileBtn" type="button" data-i18n="proOpenBtn">👑 Подключить 49 ₽</button>
+        </div>
+
         <!-- Вкладки внутри профиля -->
         <div class="profile-subtabs">
           <button class="subtab active" data-profile-tab="rating" data-i18n="profileTabRating">🏆 Рейтинг</button>
@@ -3878,6 +4135,60 @@ body[data-theme="holiday"] .shift-icon {
       <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
         <button class="btn btn-primary btn-lg" id="duelModalAcceptBtn" data-i18n="duelModalAcceptBtn">⚔️ Принять вызов (7 вопросов)</button>
         <button class="btn btn-outline" id="duelModalCloseBtn" data-i18n="duelModalCloseBtn">Позже</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно PRO-подписки (1 месяц — 49 ₽ через ЮKassa СБП) -->
+  <div class="theme-modal-backdrop hidden" id="proModalBackdrop" role="dialog" aria-modal="true" aria-label="PRO Subscription">
+    <div class="theme-modal-card" style="max-width: 500px;">
+      <div class="theme-modal-head">
+        <div>
+          <h3 data-i18n="proModalTitle">👑 PRO-подписка «Аптечная Смена»</h3>
+          <p style="font-size: 0.84rem; color: var(--text-secondary);" id="proModalSubtitle" data-i18n="proModalDesc">1 месяц доступа без автосписаний • Быстрая оплата через СБП</p>
+        </div>
+        <button class="icon-btn" id="closeProModalBtn" aria-label="Close">✕</button>
+      </div>
+
+      <div class="pro-plan-card">
+        <div class="pro-plan-top">
+          <div>
+            <span class="pro-plan-price">49 ₽</span>
+            <span class="pro-plan-period" data-i18n="proPlanPeriod">/ 1 месяц (30 дней)</span>
+          </div>
+          <span class="pro-sbp-pill" data-i18n="proSbpBadge">⚡ СБП • ЮKassa</span>
+        </div>
+        <ul class="pro-perks-list">
+          <li><span>👑</span><span data-i18n="proPerk1">Значок PRO рядом с именем в профиле и глобальном рейтинге Telegram</span></li>
+          <li><span>✨</span><span data-i18n="proPerk2">4 эксклюзивные светящиеся рамки аватара (Золото, Неон, Изумруд, Лёд)</span></li>
+          <li><span>⚡</span><span data-i18n="proPerk3">+50% к опыту (XP) за правильные ответы в сменах и Блице</span></li>
+        </ul>
+      </div>
+
+      <div class="pro-frames-section">
+        <div class="pro-frames-head">
+          <div class="pro-preview-avatar pro-frame-gold" id="proFramePreview">🧑‍⚕️</div>
+          <div>
+            <strong style="font-size: 0.88rem;" data-i18n="proFramesTitle">Примерьте рамку аватара</strong>
+            <p style="font-size: 0.78rem; color: var(--text-secondary);" id="proFramesHint" data-i18n="proFramesHint">Доступна сразу после активации PRO — видна всем в рейтинге</p>
+          </div>
+        </div>
+        <div class="pro-frames-grid" id="proFramesGrid">
+          <button type="button" class="pro-frame-btn active" data-pro-frame="gold" data-i18n="proFrameGold">✨ Золото</button>
+          <button type="button" class="pro-frame-btn" data-pro-frame="neon" data-i18n="proFrameNeon">⚡ Неон</button>
+          <button type="button" class="pro-frame-btn" data-pro-frame="emerald" data-i18n="proFrameEmerald">🌿 Изумруд</button>
+          <button type="button" class="pro-frame-btn" data-pro-frame="ice" data-i18n="proFrameIce">❄️ Лёд</button>
+        </div>
+      </div>
+
+      <div class="pro-checkout-box">
+        <input type="email" id="proEmailInput" class="pro-email-input" autocomplete="email" data-i18n-placeholder="proEmailPlaceholder" placeholder="Email для электронного чека (54-ФЗ / Мой налог)" />
+        <button type="button" class="btn btn-primary btn-lg" id="proPaySbpBtn" data-i18n="proPayBtn">⚡ Оплатить 49 ₽ через СБП</button>
+        <div class="pro-status-msg hidden" id="proStatusMsg"></div>
+        <p class="pro-offer-note">
+          <span data-i18n="proOfferPrefix">Разовый платёж на 30 дней без автопродления.</span>
+          <a href="/offer.html" target="_blank" rel="noopener" data-i18n="proOfferLink">Публичная оферта</a>
+        </p>
       </div>
     </div>
   </div>
@@ -10357,6 +10668,39 @@ window.I18N = (function () {
       shareProfileText: '💊 Мой профиль в «Аптечной Смене»:\n{avatar} {name} ({league})\n⭐ Опыт: {xp} XP • Изучено: {mastered}/{total} • Блиц: {blitz}\n\nДобавь меня в рейтинг по коду:\n{code}',
       shareCodeInvite: '💊 Добавь меня в рейтинг «Аптечной Смены»!\nМой код: {code}',
       shareDuelText: '⚔️ Бросаю тебе вызов в «Аптечной Смене»!\nМой результат: {score}.\nПройди точно такие же 7 вопросов!\n\nКод дуэли в @Phharmacy_bot: {code}\nСсылка: {url}',
+      proTooltip: 'PRO-подписка — 49 ₽/мес (СБП)',
+      proBannerTitle: '👑 Подписка PRO — 49 ₽ / месяц',
+      proBannerSub: 'Золотой бейдж в рейтинге, 4 рамки аватара и +50% XP • Оплата по СБП',
+      proBannerActiveTitle: '👑 PRO активна • осталось {days} дн.',
+      proBannerActiveSub: 'Бонус +50% XP и эксклюзивные рамки аватара включены!',
+      proOpenBtn: '👑 Подключить 49 ₽',
+      proManageBtn: '✨ Рамки / Продлить',
+      proModalTitle: '👑 PRO-подписка «Аптечная Смена»',
+      proModalDesc: '1 месяц доступа без автосписаний • Быстрая оплата через СБП',
+      proPlanPeriod: '/ 1 месяц (30 дней)',
+      proSbpBadge: '⚡ СБП • ЮKassa',
+      proPerk1: 'Значок PRO рядом с именем в профиле и глобальном рейтинге Telegram',
+      proPerk2: '4 эксклюзивные светящиеся рамки аватара (Золото, Неон, Изумруд, Лёд)',
+      proPerk3: '+50% к опыту (XP) за правильные ответы в сменах и Блице',
+      proFramesTitle: 'Примерьте рамку аватара',
+      proFramesHint: 'Доступна сразу после активации PRO — видна всем в рейтинге',
+      proFramesActiveHint: 'PRO активна — нажмите на рамку, чтобы сразу применить в рейтинге',
+      proFrameGold: '✨ Золото',
+      proFrameNeon: '⚡ Неон',
+      proFrameEmerald: '🌿 Изумруд',
+      proFrameIce: '❄️ Лёд',
+      proEmailPlaceholder: 'Email для электронного чека (54-ФЗ / Мой налог)',
+      proPayBtn: '⚡ Оплатить 49 ₽ через СБП',
+      proRenewBtn: '⚡ Продлить ещё на 30 дней — 49 ₽ (СБП)',
+      proOfferPrefix: 'Разовый платёж на 30 дней без автопродления.',
+      proOfferLink: 'Публичная оферта',
+      proCreating: '⏳ Создаём счёт СБП в ЮKassa...',
+      proCheckingOrder: '⏳ Проверяем статус вашей оплаты СБП...',
+      proActivated: '🎉 Оплата подтверждена! PRO-подписка активна ({days} дн.)!',
+      proPending: '⏳ Платёж ещё обрабатывается банком — обновите через несколько секунд.',
+      proNeedEmail: 'Введите корректный email для электронного чека (например, name@mail.ru).',
+      proNeedTelegram: 'Откройте игру в Telegram (@Phharmacy_bot), чтобы привязать PRO к вашему аккаунту.',
+      proFrameSaved: '✅ Рамка аватара сохранена и обновлена в рейтинге!',
       themes: {
         holiday: { name: 'Новогодняя Дежурка', badge: '🎄 Праздник', desc: 'Уютная зимняя аптека с гирляндой, падающим снегом и хвойно-золотыми акцентами.' },
         night: { name: 'Ночная Дежурка', badge: 'По умолчанию', desc: 'Глубокий тёмный неон и бирюзовый акцент — бережёт глаза на ночных сменах.' },
@@ -10650,6 +10994,39 @@ window.I18N = (function () {
       shareProfileText: '💊 My Pharmacy Shift Profile:\n{avatar} {name} ({league})\n⭐ XP: {xp} • Mastered: {mastered}/{total} • Blitz: {blitz}\n\nAdd me using code:\n{code}',
       shareCodeInvite: '💊 Add me to your Pharmacy Shift leaderboard!\nMy code: {code}',
       shareDuelText: '⚔️ I challenge you in Pharmacy Shift!\nMy score: {score}.\nPlay the exact same 7 questions!\n\nDuel code in @Phharmacy_bot: {code}\nDirect link: {url}',
+      proTooltip: 'PRO Plan — 49 ₽/month (SBP)',
+      proBannerTitle: '👑 PRO Plan — 49 ₽ / month',
+      proBannerSub: 'Golden leaderboard badge, 4 avatar frames & +50% XP • SBP checkout',
+      proBannerActiveTitle: '👑 PRO Active • {days} days left',
+      proBannerActiveSub: '+50% XP boost and exclusive avatar frames enabled!',
+      proOpenBtn: '👑 Get PRO 49 ₽',
+      proManageBtn: '✨ Frames / Renew',
+      proModalTitle: '👑 Pharmacy Shift PRO',
+      proModalDesc: '1-month pass, no auto-renewal • Instant YooKassa SBP payment',
+      proPlanPeriod: '/ 1 month (30 days)',
+      proSbpBadge: '⚡ SBP • YooKassa',
+      proPerk1: 'Golden PRO badge next to your name in Profile & Telegram Leaderboard',
+      proPerk2: '4 glowing avatar frames (Gold, Neon, Emerald, Ice)',
+      proPerk3: '+50% XP bonus on correct answers in Shifts and Blitz',
+      proFramesTitle: 'Preview Avatar Frame',
+      proFramesHint: 'Unlocks immediately with PRO — visible to everyone on the leaderboard',
+      proFramesActiveHint: 'PRO active — tap any frame to apply it live on the leaderboard',
+      proFrameGold: '✨ Gold',
+      proFrameNeon: '⚡ Neon',
+      proFrameEmerald: '🌿 Emerald',
+      proFrameIce: '❄️ Ice',
+      proEmailPlaceholder: 'Email for electronic receipt (54-FZ)',
+      proPayBtn: '⚡ Pay 49 ₽ via SBP',
+      proRenewBtn: '⚡ Extend +30 days — 49 ₽ (SBP)',
+      proOfferPrefix: 'One-time 30-day payment, no recurring charges.',
+      proOfferLink: 'Public Offer',
+      proCreating: '⏳ Creating YooKassa SBP payment...',
+      proCheckingOrder: '⏳ Verifying your SBP payment...',
+      proActivated: '🎉 Payment confirmed! PRO is now active ({days} days)!',
+      proPending: '⏳ Payment is still processing — please check again in a few seconds.',
+      proNeedEmail: 'Enter a valid email address for your receipt.',
+      proNeedTelegram: 'Open @Phharmacy_bot in Telegram to link PRO to your account.',
+      proFrameSaved: '✅ Avatar frame saved and synced to leaderboard!',
       themes: {
         holiday: { name: 'Winter Holiday Shift', badge: '🎄 Festive', desc: 'Cozy winter pharmacy with twinkling garland, falling snow, and pine-gold accents.' },
         night: { name: 'Night Duty', badge: 'Default', desc: 'Deep dark slate with crisp teal highlights — easy on the eyes for late-night study.' },
@@ -10943,6 +11320,39 @@ window.I18N = (function () {
       shareProfileText: '💊 我的药房值班档案：\n{avatar} {name}（{league}）\n⭐ 经验：{xp} XP • 已掌握：{mastered}/{total} • 闪击：{blitz}\n\n输入排行码加我好友：\n{code}',
       shareCodeInvite: '💊 加我进入药房值班排行榜！\n我的排行码：{code}',
       shareDuelText: '⚔️ 在「药房值班」向你发起药学对决！\n我的成绩：{score}。\n来挑战完全相同的 7 道题！\n\n@Phharmacy_bot 对决码：{code}\n直达链接：{url}',
+      proTooltip: 'PRO 会员 — 49 ₽/月 (SBP)',
+      proBannerTitle: '👑 PRO 月度会员 — 49 ₽ / 月',
+      proBannerSub: '排行榜金色 PRO 徽章、4 款专属头像框与 +50% 经验加成 • SBP 快捷支付',
+      proBannerActiveTitle: '👑 PRO 会员生效中 • 剩余 {days} 天',
+      proBannerActiveSub: '+50% 经验加成与专属头像框已开启！',
+      proOpenBtn: '👑 开通 49 ₽',
+      proManageBtn: '✨ 头像框 / 续费',
+      proModalTitle: '👑 药房值班 PRO 会员',
+      proModalDesc: '1 个月单次畅享，无自动续费 • YooKassa SBP 即时支付',
+      proPlanPeriod: '/ 1 个月（30天）',
+      proSbpBadge: '⚡ SBP • YooKassa',
+      proPerk1: '个人资料与 Telegram 全球排行榜专属金色 PRO 徽章',
+      proPerk2: '4 款发光专属头像框（鎏金、霓虹、翡翠、寒冰）',
+      proPerk3: '值班与闪击模式答对题目额外获得 +50% 经验值 (XP)',
+      proFramesTitle: '预览专属头像框',
+      proFramesHint: '开通 PRO 后立即生效，排行榜全员可见',
+      proFramesActiveHint: 'PRO 已激活 — 点击任意头像框即可同步到排行榜',
+      proFrameGold: '✨ 鎏金',
+      proFrameNeon: '⚡ 霓虹',
+      proFrameEmerald: '🌿 翡翠',
+      proFrameIce: '❄️ 寒冰',
+      proEmailPlaceholder: '接收电子收据的邮箱（必填）',
+      proPayBtn: '⚡ 通过 SBP 支付 49 ₽',
+      proRenewBtn: '⚡ 续费 30 天 — 49 ₽ (SBP)',
+      proOfferPrefix: '30 天单次付费，不会自动扣款。',
+      proOfferLink: '服务条款与报价',
+      proCreating: '⏳ 正在创建 YooKassa SBP 订单…',
+      proCheckingOrder: '⏳ 正在确认 SBP 支付状态…',
+      proActivated: '🎉 支付成功！PRO 会员已生效（剩余 {days} 天）！',
+      proPending: '⏳ 银行仍在处理支付，请几秒后再试。',
+      proNeedEmail: '请输入有效的电子邮箱以接收电子收据。',
+      proNeedTelegram: '请在 Telegram 中打开 @Phharmacy_bot 以绑定您的 PRO 会员。',
+      proFrameSaved: '✅ 头像框已保存并同步到排行榜！',
       themes: {
         holiday: { name: '冬日节日值班', badge: '🎄 节日', desc: '温馨冬日药房，配有彩灯串、飘雪效果与松绿鎏金配色。' },
         night: { name: '夜间值班', badge: '默认', desc: '深邃暗夜配色搭配青碧高亮 — 深夜刷题护眼舒适。' },
@@ -11699,6 +12109,7 @@ window.I18N = (function () {
       const mult = Math.min(4, 1 + Math.floor((s.streak - 1) / 2));
       const base = q.isSafety ? 30 : 20;
       gainedXp = s.usedHint ? Math.round(base * 0.7) : base * mult;
+      if (proState.isPro) gainedXp = Math.round(gainedXp * 1.5);
       s.xpEarned += gainedXp;
       STORAGE.addXp(gainedXp);
       STORAGE.updateBestStreak(s.streak);
@@ -12084,7 +12495,7 @@ window.I18N = (function () {
       const mult = Math.min(4, 1 + Math.floor((blitzSession.streak - 1) / 3));
       const pts = 10 * mult;
       blitzSession.score += pts;
-      STORAGE.addXp(pts);
+      STORAGE.addXp(proState.isPro ? Math.round(pts * 1.5) : pts);
       toast.className = 'blitz-toast ok';
       toast.textContent = `${T('blitzToastCorrect', { pts })} • ${q.explain}`;
     } else {
@@ -12620,6 +13031,136 @@ window.I18N = (function () {
   let globalSyncState = 'idle'; // 'idle' | 'loading' | 'online' | 'offline'
   let telegramOnlyNotice = false;
   let profileSyncTimer = null;
+  let proState = { isPro: false, activeUntil: 0, daysLeft: 0, frame: '', configured: false };
+  let selectedPreviewFrame = 'gold';
+
+  function getProFrameClass(frame) {
+    if (frame === 'gold' || frame === 'neon' || frame === 'emerald' || frame === 'ice') {
+      return `pro-frame-${frame}`;
+    }
+    return '';
+  }
+
+  function showProMsg(text, isError = false) {
+    const el = $('proStatusMsg');
+    if (!el) return;
+    if (!text) {
+      el.classList.add('hidden');
+      return;
+    }
+    el.textContent = text;
+    el.classList.toggle('is-error', Boolean(isError));
+    el.classList.remove('hidden');
+  }
+
+  function renderProUI() {
+    const topBtn = $('proQuickBtn');
+    if (topBtn) topBtn.classList.toggle('is-active', Boolean(proState.isPro));
+
+    const bannerTitle = $('proBannerTitle');
+    const bannerSub = $('proBannerSub');
+    const openBtn = $('openProFromProfileBtn');
+    if (bannerTitle && bannerSub && openBtn) {
+      if (proState.isPro) {
+        bannerTitle.textContent = T('proBannerActiveTitle', { days: proState.daysLeft || 30 });
+        bannerSub.textContent = T('proBannerActiveSub');
+        openBtn.textContent = T('proManageBtn');
+      } else {
+        bannerTitle.textContent = T('proBannerTitle');
+        bannerSub.textContent = T('proBannerSub');
+        openBtn.textContent = T('proOpenBtn');
+      }
+    }
+
+    const payBtn = $('proPaySbpBtn');
+    if (payBtn && !payBtn.disabled) {
+      payBtn.textContent = proState.isPro ? T('proRenewBtn') : T('proPayBtn');
+    }
+
+    const framesHint = $('proFramesHint');
+    if (framesHint) {
+      framesHint.textContent = proState.isPro ? T('proFramesActiveHint') : T('proFramesHint');
+    }
+
+    const activeFrame = proState.isPro ? (proState.frame || 'gold') : selectedPreviewFrame;
+    const previewEl = $('proFramePreview');
+    if (previewEl) {
+      const st = STORAGE.get();
+      const avImg = isSafeAvatarImg(st.profileAvatarImg) ? st.profileAvatarImg : '';
+      previewEl.innerHTML = renderAvatarInner(st.profileAvatar || '🧑‍⚕️', avImg);
+      previewEl.className = 'pro-preview-avatar ' + getProFrameClass(activeFrame);
+    }
+
+    document.querySelectorAll('[data-pro-frame]').forEach(btn => {
+      btn.classList.toggle('active', btn.getAttribute('data-pro-frame') === activeFrame);
+    });
+
+    const profileAv = $('profileAvatarDisplay');
+    if (profileAv) {
+      profileAv.classList.remove('pro-frame-gold', 'pro-frame-neon', 'pro-frame-emerald', 'pro-frame-ice');
+      if (proState.isPro) {
+        const cls = getProFrameClass(proState.frame || 'gold');
+        if (cls) profileAv.classList.add(cls);
+      }
+    }
+  }
+
+  async function fetchProStatus() {
+    if (window.location.protocol === 'file:') return;
+    try {
+      const pid = isRealTelegramUser() ? getMyPlayerId() : '';
+      const res = await fetch(`/api/pro/status?playerId=${encodeURIComponent(pid)}`);
+      const data = await res.json();
+      if (res.ok && data && data.ok) {
+        proState = {
+          isPro: Boolean(data.isPro),
+          activeUntil: Number(data.activeUntil) || 0,
+          daysLeft: Number(data.daysLeft) || 0,
+          frame: data.frame || '',
+          configured: Boolean(data.configured)
+        };
+        if (proState.isPro && proState.frame) {
+          selectedPreviewFrame = proState.frame;
+        }
+        renderProUI();
+      }
+    } catch (e) {}
+  }
+
+  async function checkProOrderReturn() {
+    if (window.location.protocol === 'file:') return;
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const orderId = params.get('pro_order');
+      if (!orderId) return;
+
+      // Clean ?pro_order from address bar
+      params.delete('pro_order');
+      const cleanUrl = window.location.pathname + (params.toString() ? `?${params.toString()}` : '');
+      window.history.replaceState({}, '', cleanUrl);
+
+      const modal = $('proModalBackdrop');
+      if (modal) modal.classList.remove('hidden');
+      showProMsg(T('proCheckingOrder'), false);
+
+      const res = await fetch(`/api/yookassa/check?orderId=${encodeURIComponent(orderId)}`);
+      const data = await res.json().catch(() => null);
+      if (res.ok && data && data.ok && data.paid) {
+        proState.isPro = true;
+        proState.daysLeft = data.daysLeft || 30;
+        proState.activeUntil = data.activeUntil || 0;
+        proState.frame = data.frame || 'gold';
+        selectedPreviewFrame = proState.frame;
+        SOUND.victory();
+        if (TG) TG.haptic('success');
+        renderProUI();
+        syncLeaderboard(false, false);
+        showProMsg(T('proActivated', { days: proState.daysLeft }), false);
+      } else {
+        showProMsg(T('proPending'), false);
+      }
+    } catch (e) {}
+  }
 
   function getMyPlayerId() {
     const tgUser = TG && TG.getUser();
@@ -13108,12 +13649,14 @@ window.I18N = (function () {
           : T('lbMasteredShort', { n: e.mastered || 0, total: DRUGS.length });
       const streakMeta = e.streak > 0 ? ` • 🔥 ${e.streak}` : '';
       const leagueLabel = league.key ? T(league.key) : `${league.icon} ${league.name}`;
+      const proBadgeHtml = e.isPro ? ' <span class="pro-badge-inline">👑 PRO</span>' : '';
+      const proFrameCls = e.isPro ? getProFrameClass(e.proFrame || 'gold') : '';
       return `
         <div class="lb-row ${topCls} ${e.isMe ? 'is-me' : ''}">
           <div class="lb-rank">${medal}</div>
-          <div class="lb-avatar">${renderAvatarInner(e.avatar, e.avatarImg)}</div>
+          <div class="lb-avatar ${proFrameCls}">${renderAvatarInner(e.avatar, e.avatarImg)}</div>
           <div class="lb-info">
-            <div class="lb-name">${escapeHtml(e.name)}${userTag} ${e.isMe ? `<span class="lb-me-tag">${T('lbYouBadge')}</span>` : ''}</div>
+            <div class="lb-name">${escapeHtml(e.name)}${proBadgeHtml}${userTag} ${e.isMe ? `<span class="lb-me-tag">${T('lbYouBadge')}</span>` : ''}</div>
             <div class="lb-meta">${leagueLabel} • ${T('lbAccShort', { acc: e.acc || 0 })}${streakMeta}</div>
           </div>
           <div class="lb-score">
@@ -13186,6 +13729,7 @@ window.I18N = (function () {
     });
 
     // Рейтинг и темы
+    renderProUI();
     renderLeaderboard();
     renderThemesGrid('profileThemesGrid');
 
@@ -13634,6 +14178,105 @@ window.I18N = (function () {
       renderReferenceGrid();
     });
 
+    // Модалка PRO-подписки (49 ₽/мес • СБП ЮKassa)
+    const proModal = $('proModalBackdrop');
+    const openProModal = () => {
+      SOUND.click();
+      if (TG) TG.haptic('light');
+      showProMsg('');
+      renderProUI();
+      if (proModal) proModal.classList.remove('hidden');
+      fetchProStatus();
+    };
+    if ($('proQuickBtn')) $('proQuickBtn').addEventListener('click', openProModal);
+    if ($('openProFromProfileBtn')) $('openProFromProfileBtn').addEventListener('click', openProModal);
+    if ($('closeProModalBtn') && proModal) {
+      $('closeProModalBtn').addEventListener('click', () => {
+        SOUND.click();
+        proModal.classList.add('hidden');
+      });
+      proModal.addEventListener('click', e => {
+        if (e.target === proModal) proModal.classList.add('hidden');
+      });
+    }
+    document.querySelectorAll('[data-pro-frame]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const frame = btn.getAttribute('data-pro-frame') || 'gold';
+        selectedPreviewFrame = frame;
+        SOUND.click();
+        if (TG) TG.haptic('selection');
+        if (proState.isPro && isRealTelegramUser()) {
+          proState.frame = frame;
+          renderProUI();
+          try {
+            const res = await fetch('/api/pro/frame', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                playerId: getMyPlayerId(),
+                initData: TG && typeof TG.getInitData === 'function' ? TG.getInitData() : '',
+                frame
+              })
+            });
+            const data = await res.json().catch(() => null);
+            if (res.ok && data && data.ok) {
+              showProMsg(T('proFrameSaved'), false);
+              syncLeaderboard(false, false);
+            }
+          } catch (e) {}
+        } else {
+          renderProUI();
+        }
+      });
+    });
+    if ($('proPaySbpBtn')) {
+      $('proPaySbpBtn').addEventListener('click', async () => {
+        SOUND.click();
+        if (!isRealTelegramUser()) {
+          showProMsg(T('proNeedTelegram'), true);
+          return;
+        }
+        const email = ($('proEmailInput') ? $('proEmailInput').value : '').trim();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+          SOUND.wrong();
+          showProMsg(T('proNeedEmail'), true);
+          if ($('proEmailInput')) $('proEmailInput').focus();
+          return;
+        }
+        const btn = $('proPaySbpBtn');
+        btn.disabled = true;
+        showProMsg(T('proCreating'), false);
+        try {
+          const res = await fetch('/api/yookassa/create', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              playerId: getMyPlayerId(),
+              initData: TG && typeof TG.getInitData === 'function' ? TG.getInitData() : '',
+              email
+            })
+          });
+          const data = await res.json().catch(() => null);
+          if (res.ok && data && data.ok && data.confirmationUrl) {
+            if (window.Telegram && window.Telegram.WebApp && typeof window.Telegram.WebApp.openLink === 'function') {
+              window.Telegram.WebApp.openLink(data.confirmationUrl);
+            } else {
+              window.location.href = data.confirmationUrl;
+            }
+          } else {
+            SOUND.wrong();
+            showProMsg((data && data.error) || 'Payment error', true);
+          }
+        } catch (err) {
+          SOUND.wrong();
+          showProMsg('Network error', true);
+        } finally {
+          btn.disabled = false;
+          renderProUI();
+        }
+      });
+    }
+
     // Переключатель языка (шапка + модалка + профиль)
     const langModal = $('langModalBackdrop');
     if ($('langToggleBtn') && langModal) {
@@ -13699,7 +14342,7 @@ window.I18N = (function () {
     // Горячие клавиши
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
-        ['langModalBackdrop', 'themeModalBackdrop', 'duelInviteModal'].forEach(id => {
+        ['proModalBackdrop', 'langModalBackdrop', 'themeModalBackdrop', 'duelInviteModal'].forEach(id => {
           const m = $(id);
           if (m) m.classList.add('hidden');
         });
@@ -13730,6 +14373,7 @@ window.I18N = (function () {
   function refreshAllLanguageViews() {
     updateHeader();
     updateSyncStatusUI();
+    renderProUI();
     renderShiftsHome();
     renderThemesGrid('profileThemesGrid');
     renderThemesGrid('modalThemesGrid');
@@ -13777,8 +14421,10 @@ window.I18N = (function () {
     bindEvents();
     renderShiftsHome();
 
-    // Инициализация онлайн-рейтинга и проверка входящей дуэли (?duel= / startapp=duel_)
+    // Инициализация онлайн-рейтинга, PRO-статуса и проверка входящей дуэли / возврата с оплаты СБП
     syncLeaderboard(true, false);
+    fetchProStatus();
+    checkProOrderReturn();
     checkIncomingDuelParam();
 
     // Подтягиваем облачное сохранение Telegram (если открыто в Mini App)
