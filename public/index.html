@@ -5077,6 +5077,7 @@ body[data-theme="clinical"] .syringe-tick-lbl {
       <div class="pro-checkout-box">
         <input type="email" id="proEmailInput" class="pro-email-input" autocomplete="email" data-i18n-placeholder="proEmailPlaceholder" placeholder="Email для электронного чека (54-ФЗ / Мой налог)" />
         <button type="button" class="btn btn-primary btn-lg" id="proPaySbpBtn" data-i18n="proPayBtn">⚡ Оплатить 49 ₽ через СБП</button>
+        <button type="button" class="btn btn-outline btn-sm" id="proCheckOrderBtn" data-i18n="proCheckBtn">🔄 Я уже оплатил — проверить доступ</button>
         <div class="pro-status-msg hidden" id="proStatusMsg"></div>
         <p class="pro-offer-note">
           <span data-i18n="proOfferPrefix">Разовый платёж на 30 дней без автопродления.</span>
@@ -11768,6 +11769,8 @@ window.I18N = (function () {
       proEmailPlaceholder: 'Email для электронного чека (54-ФЗ / Мой налог)',
       proPayBtn: '⚡ Оплатить 49 ₽ через СБП',
       proRenewBtn: '⚡ Продлить ещё на 30 дней — 49 ₽ (СБП)',
+      proCheckBtn: '🔄 Я уже оплатил — проверить доступ',
+      proWaitingSbp: '⏳ Страница СБП открыта. После оплаты вернитесь сюда — доступ откроется автоматически (или нажмите «Проверить доступ»).',
       proOfferPrefix: 'Разовый платёж на 30 дней без автопродления.',
       proOfferLink: 'Публичная оферта',
       proCreating: '⏳ Создаём счёт СБП в ЮKassa...',
@@ -12156,6 +12159,8 @@ window.I18N = (function () {
       proEmailPlaceholder: 'Email for electronic receipt (54-FZ)',
       proPayBtn: '⚡ Pay 49 ₽ via SBP',
       proRenewBtn: '⚡ Extend +30 days — 49 ₽ (SBP)',
+      proCheckBtn: '🔄 I already paid — check access',
+      proWaitingSbp: '⏳ SBP payment opened. Return here after paying — PRO unlocks automatically (or tap "Check access").',
       proOfferPrefix: 'One-time 30-day payment, no recurring charges.',
       proOfferLink: 'Public Offer',
       proCreating: '⏳ Creating YooKassa SBP payment...',
@@ -12544,6 +12549,8 @@ window.I18N = (function () {
       proEmailPlaceholder: '接收电子收据的邮箱（必填）',
       proPayBtn: '⚡ 通过 SBP 支付 49 ₽',
       proRenewBtn: '⚡ 续费 30 天 — 49 ₽ (SBP)',
+      proCheckBtn: '🔄 我已支付 — 刷新权限',
+      proWaitingSbp: '⏳ 已打开 SBP 支付页面，完成支付后返回此处即可自动解锁 PRO（或点击“刷新权限”）。',
       proOfferPrefix: '30 天单次付费，不会自动扣款。',
       proOfferLink: '服务条款与报价',
       proCreating: '⏳ 正在创建 YooKassa SBP 订单…',
@@ -14302,6 +14309,9 @@ window.I18N = (function () {
   let proState = { isPro: false, activeUntil: 0, daysLeft: 0, frame: '', configured: false };
   let selectedPreviewFrame = 'gold';
   let proLabTab = 'rx';
+  let lastProFetchAt = 0;
+  let pendingProPollTimer = null;
+  const PENDING_ORDER_KEY = 'pharma_pending_pro_order';
   const proLabState = {
     rxIdx: 0, rxCorrect: 0, rxStreak: 0, rxLocked: false,
     brandIdx: 0, brandDir: 'toMnn', brandLocked: false,
@@ -14634,7 +14644,10 @@ window.I18N = (function () {
   function renderProLabView() {
     syncProLabTabUI();
     renderProLabLocks();
-    if (!proState.isPro) return;
+    if (!proState.isPro) {
+      fetchProStatus(false);
+      return;
+    }
     if (proLabTab === 'rx') renderRxCase();
     else if (proLabTab === 'brands') renderBrandCase();
     else if (proLabTab === 'dose') renderDoseCase();
@@ -14683,6 +14696,9 @@ window.I18N = (function () {
     if (payBtn && !payBtn.disabled) {
       payBtn.textContent = proState.isPro ? T('proRenewBtn') : T('proPayBtn');
     }
+    if ($('proCheckOrderBtn')) {
+      $('proCheckOrderBtn').classList.toggle('hidden', Boolean(proState.isPro));
+    }
 
     const framesHint = $('proFramesHint');
     if (framesHint) {
@@ -14713,13 +14729,100 @@ window.I18N = (function () {
     renderProLabLocks();
   }
 
-  async function fetchProStatus() {
-    if (window.location.protocol === 'file:') return;
+  function savePendingOrder(orderId) {
+    if (!orderId) return;
+    try {
+      localStorage.setItem(PENDING_ORDER_KEY, JSON.stringify({ orderId, ts: Date.now() }));
+    } catch (e) {}
+  }
+
+  function getPendingOrder() {
+    try {
+      const raw = localStorage.getItem(PENDING_ORDER_KEY);
+      if (!raw) return '';
+      const parsed = JSON.parse(raw);
+      if (parsed && parsed.orderId && (Date.now() - (Number(parsed.ts) || 0)) < 30 * 60 * 1000) {
+        return String(parsed.orderId);
+      }
+      localStorage.removeItem(PENDING_ORDER_KEY);
+    } catch (e) {}
+    return '';
+  }
+
+  function clearPendingOrder() {
+    if (pendingProPollTimer) {
+      clearInterval(pendingProPollTimer);
+      pendingProPollTimer = null;
+    }
+    try {
+      localStorage.removeItem(PENDING_ORDER_KEY);
+    } catch (e) {}
+  }
+
+  function applyUnlockedProState(data, celebrate = false) {
+    const wasPro = Boolean(proState.isPro);
+    proState.isPro = true;
+    proState.daysLeft = Number(data && data.daysLeft) || 30;
+    proState.activeUntil = Number(data && data.activeUntil) || 0;
+    proState.frame = (data && data.frame) || proState.frame || 'gold';
+    selectedPreviewFrame = proState.frame;
+    clearPendingOrder();
+    renderProUI();
+    if (!wasPro && activeView === 'prolab') {
+      renderProLabView();
+    }
+    if (celebrate && !wasPro) {
+      SOUND.victory();
+      if (TG) TG.haptic('success');
+      syncLeaderboard(false, false);
+    }
+  }
+
+  async function verifyPendingOrder(showFeedback = false) {
+    if (window.location.protocol === 'file:') return false;
+    const orderId = getPendingOrder();
+    if (!orderId) return false;
+    try {
+      const res = await fetch(`/api/yookassa/check?orderId=${encodeURIComponent(orderId)}&_t=${Date.now()}`, { cache: 'no-store' });
+      const data = await res.json().catch(() => null);
+      if (res.ok && data && data.ok && data.paid) {
+        applyUnlockedProState(data, true);
+        if (showFeedback) {
+          showProMsg(T('proActivated', { days: proState.daysLeft }), false);
+        }
+        return true;
+      }
+    } catch (e) {}
+    return false;
+  }
+
+  function startPendingOrderPolling(orderId) {
+    savePendingOrder(orderId);
+    if (pendingProPollTimer) clearInterval(pendingProPollTimer);
+    let ticks = 0;
+    pendingProPollTimer = setInterval(async () => {
+      ticks += 1;
+      if (proState.isPro || ticks > 60) {
+        clearPendingOrder();
+        return;
+      }
+      const paid = await verifyPendingOrder(true);
+      if (paid) return;
+      await fetchProStatus(true);
+    }, 3000);
+  }
+
+  async function fetchProStatus(force = false) {
+    if (window.location.protocol === 'file:') return false;
+    const now = Date.now();
+    if (!force && (now - lastProFetchAt) < 2500) return Boolean(proState.isPro);
+    lastProFetchAt = now;
     try {
       const pid = isRealTelegramUser() ? getMyPlayerId() : '';
-      const res = await fetch(`/api/pro/status?playerId=${encodeURIComponent(pid)}`);
+      const res = await fetch(`/api/pro/status?playerId=${encodeURIComponent(pid)}&_t=${now}`, { cache: 'no-store' });
       const data = await res.json();
       if (res.ok && data && data.ok) {
+        const wasPro = Boolean(proState.isPro);
         proState = {
           isPro: Boolean(data.isPro),
           activeUntil: Number(data.activeUntil) || 0,
@@ -14730,9 +14833,26 @@ window.I18N = (function () {
         if (proState.isPro && proState.frame) {
           selectedPreviewFrame = proState.frame;
         }
+        if (proState.isPro) {
+          clearPendingOrder();
+        }
         renderProUI();
+        if (!wasPro && proState.isPro) {
+          if (activeView === 'prolab') renderProLabView();
+          syncLeaderboard(false, false);
+        }
+        return proState.isPro;
       }
     } catch (e) {}
+    return Boolean(proState.isPro);
+  }
+
+  async function onAppResumeProCheck() {
+    if (proState.isPro) return;
+    const paid = await verifyPendingOrder(true);
+    if (!paid) {
+      await fetchProStatus(true);
+    }
   }
 
   async function checkProOrderReturn() {
@@ -14751,20 +14871,14 @@ window.I18N = (function () {
       if (modal) modal.classList.remove('hidden');
       showProMsg(T('proCheckingOrder'), false);
 
-      const res = await fetch(`/api/yookassa/check?orderId=${encodeURIComponent(orderId)}`);
+      const res = await fetch(`/api/yookassa/check?orderId=${encodeURIComponent(orderId)}&_t=${Date.now()}`, { cache: 'no-store' });
       const data = await res.json().catch(() => null);
       if (res.ok && data && data.ok && data.paid) {
-        proState.isPro = true;
-        proState.daysLeft = data.daysLeft || 30;
-        proState.activeUntil = data.activeUntil || 0;
-        proState.frame = data.frame || 'gold';
-        selectedPreviewFrame = proState.frame;
-        SOUND.victory();
-        if (TG) TG.haptic('success');
-        renderProUI();
-        syncLeaderboard(false, false);
+        applyUnlockedProState(data, true);
         showProMsg(T('proActivated', { days: proState.daysLeft }), false);
       } else {
+        savePendingOrder(orderId);
+        startPendingOrderPolling(orderId);
         showProMsg(T('proPending'), false);
       }
     } catch (e) {}
@@ -15800,7 +15914,7 @@ window.I18N = (function () {
       showProMsg('');
       renderProUI();
       if (proModal) proModal.classList.remove('hidden');
-      fetchProStatus();
+      fetchProStatus(true);
     };
     if ($('proQuickBtn')) $('proQuickBtn').addEventListener('click', openProModal);
     if ($('openProFromProfileBtn')) $('openProFromProfileBtn').addEventListener('click', openProModal);
@@ -15947,6 +16061,10 @@ window.I18N = (function () {
           });
           const data = await res.json().catch(() => null);
           if (res.ok && data && data.ok && data.confirmationUrl) {
+            if (data.orderId) {
+              startPendingOrderPolling(data.orderId);
+            }
+            showProMsg(T('proWaitingSbp'), false);
             if (window.Telegram && window.Telegram.WebApp && typeof window.Telegram.WebApp.openLink === 'function') {
               window.Telegram.WebApp.openLink(data.confirmationUrl);
             } else {
@@ -15965,6 +16083,26 @@ window.I18N = (function () {
         }
       });
     }
+    if ($('proCheckOrderBtn')) {
+      $('proCheckOrderBtn').addEventListener('click', async () => {
+        SOUND.click();
+        showProMsg(T('proCheckingOrder'), false);
+        const paid = await verifyPendingOrder(true);
+        if (paid) return;
+        const unlocked = await fetchProStatus(true);
+        if (unlocked) {
+          SOUND.victory();
+          if (TG) TG.haptic('success');
+          showProMsg(T('proActivated', { days: proState.daysLeft || 30 }), false);
+        } else {
+          showProMsg(T('proPending'), false);
+        }
+      });
+    }
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') onAppResumeProCheck();
+    });
+    window.addEventListener('focus', onAppResumeProCheck);
 
     // Переключатель языка (шапка + модалка + профиль)
     const langModal = $('langModalBackdrop');
@@ -16114,7 +16252,8 @@ window.I18N = (function () {
 
     // Инициализация онлайн-рейтинга, PRO-статуса и проверка входящей дуэли / возврата с оплаты СБП
     syncLeaderboard(true, false);
-    fetchProStatus();
+    fetchProStatus(true);
+    verifyPendingOrder(false);
     checkProOrderReturn();
     checkIncomingDuelParam();
 
