@@ -1034,6 +1034,172 @@ async function handleYooKassaCheck(request, env, url) {
   }
 }
 
+async function tgApiCall(botToken, method, payload) {
+  const res = await fetch(`https://api.telegram.org/bot${botToken}/${method}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  });
+  return res.json().catch(() => null);
+}
+
+function escapeTgHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+async function handleTelegramWebhook(request, env, url) {
+  try {
+    if (request.method !== "POST") {
+      return jsonResponse({ ok: false, error: "Method not allowed" }, 405);
+    }
+    const botToken = env.TELEGRAM_BOT_TOKEN && String(env.TELEGRAM_BOT_TOKEN).trim();
+    if (!botToken) {
+      return jsonResponse({ ok: true, skipped: "TELEGRAM_BOT_TOKEN not set" });
+    }
+    const expectedSecret = env.TELEGRAM_WEBHOOK_SECRET && String(env.TELEGRAM_WEBHOOK_SECRET).trim();
+    if (expectedSecret) {
+      const gotSecret = request.headers.get("X-Telegram-Bot-Api-Secret-Token") || "";
+      if (gotSecret !== expectedSecret) {
+        return jsonResponse({ ok: false, error: "Unauthorized webhook" }, 401);
+      }
+    }
+
+    const update = await request.json().catch(() => null);
+    if (!update || typeof update !== "object") {
+      return jsonResponse({ ok: true });
+    }
+
+    const origin = url.origin;
+    const bannerUrl = `${origin}/bot-banner.png?v=1`;
+
+    // Handle inline button callbacks
+    if (update.callback_query) {
+      const cq = update.callback_query;
+      const chatId = cq.message && cq.message.chat && cq.message.chat.id;
+      await tgApiCall(botToken, "answerCallbackQuery", { callback_query_id: cq.id });
+      if (chatId && cq.data === "show_pro") {
+        await tgApiCall(botToken, "sendMessage", {
+          chat_id: chatId,
+          parse_mode: "HTML",
+          text:
+            "<b>👑 PRO-подписка «Аптечная Смена» — 49 ₽/мес</b>\n\n" +
+            "Что открывается сразу после оплаты по СБП:\n" +
+            "🧪 <b>Проверка рецептов</b> — 12 бланков на опасные взаимодействия\n" +
+            "🏷️ <b>Бренды ↔ МНН</b> — 20 топовых аптечных брендов в обе стороны\n" +
+            "💉 <b>Шприц-дозатор</b> — 8 клинических задач (мг/кг → мл)\n" +
+            "🎁 <b>Квесты PRO + Сундук дня</b> (+150 XP), рамки аватара и значок 👑 в рейтинге\n\n" +
+            "<i>Разовый платёж на 30 дней без автосписаний.</i>",
+          reply_markup: {
+            inline_keyboard: [
+              [{ text: "👑 Открыть PRO в приложении", web_app: { url: `${origin}/` } }],
+              [{ text: "📄 Публичная оферта", url: `${origin}/offer.html` }]
+            ]
+          }
+        });
+      }
+      return jsonResponse({ ok: true });
+    }
+
+    const msg = update.message;
+    if (!msg || !msg.chat || typeof msg.text !== "string") {
+      return jsonResponse({ ok: true });
+    }
+
+    const chatId = msg.chat.id;
+    const firstName = escapeTgHtml((msg.from && msg.from.first_name) || "Коллега");
+    const rawText = msg.text.trim();
+    const cmd = rawText.split(/\s+/)[0].toLowerCase().replace(/@[a-z0-9_]+$/i, "");
+    const arg = rawText.split(/\s+/).slice(1).join(" ").trim();
+
+    if (cmd === "/pro") {
+      await tgApiCall(botToken, "sendMessage", {
+        chat_id: chatId,
+        parse_mode: "HTML",
+        text:
+          "<b>👑 PRO-подписка «Аптечная Смена» — 49 ₽/мес</b>\n\n" +
+          "🧪 <b>Проверка рецептов</b> — 12 клинических бланков\n" +
+          "🏷️ <b>Бренды ↔ МНН</b> — 20 хитов аптечной полки\n" +
+          "💉 <b>Шприц-дозатор</b> — расчёт дозировок мг/кг → мл\n" +
+          "🎁 <b>Квесты PRO</b>, значок 👑 и 4 рамки аватара в рейтинге\n\n" +
+          "<i>Оплата через СБП ЮKassa, без автопродления.</i>",
+        reply_markup: {
+          inline_keyboard: [
+            [{ text: "👑 Подключить PRO — 49 ₽/мес", web_app: { url: `${origin}/` } }],
+            [{ text: "📄 Публичная оферта", url: `${origin}/offer.html` }]
+          ]
+        }
+      });
+      return jsonResponse({ ok: true });
+    }
+
+    if (cmd === "/help") {
+      await tgApiCall(botToken, "sendMessage", {
+        chat_id: chatId,
+        parse_mode: "HTML",
+        text:
+          "<b>📖 Как играть в «Аптечную Смену»</b>\n\n" +
+          "1. Откройте мини-приложение кнопкой ниже.\n" +
+          "2. Выберите тематическую смену, <b>Смену дня</b>, <b>Блиц</b> или вызовите друга на <b>PvP-дуэль</b>.\n" +
+          "3. Повторяйте препараты в <b>3D-карточках</b> и шпаргалке окончаний МНН.\n" +
+          "4. Язык (RU / EN / 中文) и тема оформления переключаются прямо в шапке игры.",
+        reply_markup: {
+          inline_keyboard: [
+            [{ text: "💊 Открыть «Аптечную Смену»", web_app: { url: `${origin}/` } }]
+          ]
+        }
+      });
+      return jsonResponse({ ok: true });
+    }
+
+    // Default: /start, /play, or any greeting
+    const duelMatch = /^duel[_-]?([A-Za-z0-9]{4,12})$/i.exec(arg);
+    const launchUrl = duelMatch ? `${origin}/?duel=${encodeURIComponent(duelMatch[1].toUpperCase())}` : `${origin}/`;
+    const launchBtnText = duelMatch ? `⚔️ Принять дуэль ${duelMatch[1].toUpperCase()}` : "💊 Открыть «Аптечную Смену»";
+
+    const caption =
+      `<b>Добро пожаловать за первый стол, ${firstName}!</b>\n\n` +
+      "🏥 <b>250 препаратов</b>, 15 смен и 22 клинические ловушки\n" +
+      "🔥 <b>Смена дня</b>, Блиц, 3D-карточки и <b>PvP-дуэли</b> с друзьями\n" +
+      "👑 <b>PRO-лаборатория</b>: Рецепты, Бренды ↔ МНН, Шприц-дозатор и Квесты\n" +
+      "🌐 Поддержка RU / EN / 简体中文 и 6 тем оформления\n\n" +
+      "Нажмите кнопку ниже, чтобы начать смену 👇";
+
+    const replyMarkup = {
+      inline_keyboard: [
+        [{ text: launchBtnText, web_app: { url: launchUrl } }],
+        [
+          { text: "👑 PRO-режимы (49 ₽)", callback_data: "show_pro" },
+          { text: "📄 Оферта", url: `${origin}/offer.html` }
+        ]
+      ]
+    };
+
+    const photoRes = await tgApiCall(botToken, "sendPhoto", {
+      chat_id: chatId,
+      photo: bannerUrl,
+      caption,
+      parse_mode: "HTML",
+      reply_markup: replyMarkup
+    });
+
+    if (!photoRes || !photoRes.ok) {
+      await tgApiCall(botToken, "sendMessage", {
+        chat_id: chatId,
+        text: caption,
+        parse_mode: "HTML",
+        reply_markup: replyMarkup
+      });
+    }
+    return jsonResponse({ ok: true });
+  } catch (err) {
+    console.error(JSON.stringify({ event: "tg_webhook_error", message: String(err && err.message ? err.message : err) }));
+    return jsonResponse({ ok: true });
+  }
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -1057,6 +1223,9 @@ export default {
     }
     if (url.pathname === "/api/yookassa/check") {
       return handleYooKassaCheck(request, env, url);
+    }
+    if (url.pathname === "/api/telegram/webhook") {
+      return handleTelegramWebhook(request, env, url);
     }
     const assetRes = await env.ASSETS.fetch(request);
     if (url.pathname === "/" || url.pathname === "/index.html") {
