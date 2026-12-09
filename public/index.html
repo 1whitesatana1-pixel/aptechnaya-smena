@@ -4187,6 +4187,161 @@ body[data-theme="clinical"] .syringe-tick-lbl {
   border: 1px solid rgba(251, 191, 36, 0.36);
 }
 
+/* ==================== VISUAL CRAFT & TACTILE POLISH ==================== */
+::selection {
+  background: rgba(45, 212, 191, 0.28);
+  color: var(--text-primary);
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.24);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.42);
+}
+
+button:focus-visible,
+input:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid var(--accent-teal);
+  outline-offset: 2px;
+}
+
+.rank-xp,
+.hud-chip,
+.metric-val,
+.count-pill,
+.lb-score,
+.pro-plan-price,
+.streak-pill,
+#homeMasteredCount {
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-left h2,
+.special-card h3,
+.pro-gate-card h3,
+.summary-card h2 {
+  text-wrap: balance;
+}
+
+.btn:active:not(:disabled),
+.icon-btn:active:not(:disabled),
+.nav-tab:active,
+.drug-box-btn:active:not(:disabled) {
+  transform: scale(0.975);
+}
+
+.hero-strip {
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), var(--shadow-card);
+}
+
+.hero-strip::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 92% 16%, rgba(45, 212, 191, 0.14), transparent 44%);
+}
+
+body[data-theme="holiday"] .hero-strip::after {
+  background: radial-gradient(circle at 92% 16%, rgba(251, 191, 36, 0.14), transparent 46%);
+}
+
+body[data-theme="clinical"] .hero-strip::after {
+  background: radial-gradient(circle at 92% 16%, rgba(13, 148, 136, 0.08), transparent 48%);
+}
+
+.hero-left,
+.hero-actions {
+  position: relative;
+  z-index: 1;
+}
+
+.special-card,
+.shift-card,
+.patient-card,
+.pro-plan-card,
+.pro-gate-card,
+.rx-paper-card {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 8px 24px rgba(0, 0, 0, 0.22);
+}
+
+body[data-theme="clinical"] .special-card,
+body[data-theme="clinical"] .shift-card,
+body[data-theme="clinical"] .patient-card,
+body[data-theme="clinical"] .pro-plan-card,
+body[data-theme="clinical"] .pro-gate-card {
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+}
+
+.brand-icon {
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.main-nav {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 26px rgba(0, 0, 0, 0.22);
+}
+
+body[data-theme="clinical"] .main-nav {
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+}
+
+.nav-tab-pro {
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.09), rgba(245, 158, 11, 0.04));
+}
+
+.nav-tab-pro .nav-lock {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 4px;
+  border-radius: 6px;
+  background: rgba(15, 23, 42, 0.45);
+  border: 1px solid rgba(251, 191, 36, 0.25);
+}
+
+body[data-theme="clinical"] .nav-tab-pro .nav-lock {
+  background: rgba(254, 243, 199, 0.92);
+  border-color: rgba(217, 119, 6, 0.34);
+}
+
+.shift-icon {
+  background: linear-gradient(145deg, rgba(45, 212, 191, 0.16), rgba(16, 185, 129, 0.06));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.btn-primary {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 8px 20px rgba(20, 184, 166, 0.28);
+}
+
+.mini-progress-fill,
+.hud-progress-fill {
+  box-shadow: 0 0 10px rgba(45, 212, 191, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -4203,30 +4358,34 @@ body[data-theme="clinical"] .syringe-tick-lbl {
             <span class="santa-hat-badge hidden" id="santaHatBadge">🎅</span>
             <svg viewBox="0 0 64 64" class="pill-svg">
               <defs>
-                <linearGradient id="pillRed" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#ff5a4f" />
-                  <stop offset="55%" stop-color="#ef2b24" />
-                  <stop offset="100%" stop-color="#b91c1c" />
+                <linearGradient id="pillRed" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#ff6b61" />
+                  <stop offset="50%" stop-color="#ef2d25" />
+                  <stop offset="100%" stop-color="#991b1b" />
                 </linearGradient>
-                <linearGradient id="pillYellow" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#ffe659" />
-                  <stop offset="55%" stop-color="#facc15" />
-                  <stop offset="100%" stop-color="#ca8a04" />
+                <linearGradient id="pillYellow" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#fff08a" />
+                  <stop offset="50%" stop-color="#facc15" />
+                  <stop offset="100%" stop-color="#b45309" />
                 </linearGradient>
                 <linearGradient id="pillGloss" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.65" />
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72" />
                   <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
                 </linearGradient>
+                <clipPath id="headerPillClip">
+                  <rect x="12" y="21" width="40" height="22" rx="11" />
+                </clipPath>
               </defs>
-              <g transform="rotate(-38 32 32)">
-                <!-- Правая жёлтая половина -->
-                <rect x="24" y="21" width="28" height="22" rx="11" fill="url(#pillYellow)" />
-                <!-- Левая красная половина -->
-                <path d="M23,21 H32 V43 H23 A11,11 0 0,1 23,21 Z" fill="url(#pillRed)" />
-                <!-- Блик -->
-                <rect x="16" y="24" width="32" height="5" rx="2.5" fill="url(#pillGloss)" />
-                <!-- Тонкая линия стыка -->
-                <line x1="32" y1="21" x2="32" y2="43" stroke="rgba(0,0,0,0.16)" stroke-width="1.2" />
+              <path d="M27 10 H37 A3 3 0 0 1 40 13 V24 H51 A3 3 0 0 1 54 27 V37 A3 3 0 0 1 51 40 H40 V51 A3 3 0 0 1 37 54 H27 A3 3 0 0 1 24 51 V40 H13 A3 3 0 0 1 10 37 V27 A3 3 0 0 1 13 24 H24 V13 A3 3 0 0 1 27 10 Z"
+                    fill="rgba(45, 212, 191, 0.16)" stroke="rgba(153, 246, 228, 0.35)" stroke-width="1" />
+              <g transform="rotate(-36 32 32)">
+                <g clip-path="url(#headerPillClip)">
+                  <rect x="12" y="21" width="20" height="22" fill="url(#pillRed)" />
+                  <rect x="32" y="21" width="20" height="22" fill="url(#pillYellow)" />
+                  <rect x="31.3" y="21" width="1.1" height="22" fill="rgba(0,0,0,0.22)" />
+                  <rect x="16" y="23.5" width="32" height="5" rx="2.5" fill="url(#pillGloss)" />
+                </g>
+                <rect x="12" y="21" width="40" height="22" rx="11" fill="none" stroke="rgba(255,255,255,0.26)" stroke-width="0.9" />
               </g>
             </svg>
           </div>
