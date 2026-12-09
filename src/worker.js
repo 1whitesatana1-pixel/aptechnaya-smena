@@ -552,6 +552,19 @@ export class GameStore extends DurableObject {
     return rows.length > 0 ? rows[0] : null;
   }
 
+  async getLatestPendingPayment(playerId) {
+    if (!playerId) return null;
+    const cutoff = Date.now() - 24 * 60 * 60 * 1000;
+    const rows = this.ctx.storage.sql
+      .exec(
+        "SELECT order_id, yookassa_id, player_id, status, created_at FROM payments WHERE player_id = ? AND status = 'pending' AND yookassa_id != '' AND created_at > ? ORDER BY created_at DESC LIMIT 1",
+        playerId,
+        cutoff
+      )
+      .toArray();
+    return rows.length > 0 ? rows[0] : null;
+  }
+
   async activatePayment(orderId, yookassaId) {
     const rows = this.ctx.storage.sql
       .exec(
@@ -778,8 +791,24 @@ async function handleProStatus(request, env, url) {
     const rawId = url.searchParams.get("playerId") || "";
     const playerId = /^tg_[0-9]{4,20}$/.test(rawId) ? rawId : "";
     const stub = env.GAME_STORE.getByName("leaderboard-main");
-    const status = await stub.getProStatus(playerId);
-    const configured = Boolean(getYooKassaAuthHeader(env));
+    let status = await stub.getProStatus(playerId);
+    const authHeader = getYooKassaAuthHeader(env);
+    const configured = Boolean(authHeader);
+
+    // Self-heal: if user has a pending SBP payment that already succeeded in YooKassa (e.g. delayed webhook), activate immediately
+    if (!status.isPro && playerId && authHeader) {
+      const pending = await stub.getLatestPendingPayment(playerId);
+      if (pending && pending.yookassa_id) {
+        const verified = await fetchYooKassaPayment(pending.yookassa_id, authHeader);
+        if (verified && verified.status === "succeeded" && verified.paid) {
+          const activated = await stub.activatePayment(pending.order_id, verified.id);
+          if (activated && activated.ok && activated.status) {
+            status = activated.status;
+          }
+        }
+      }
+    }
+
     return jsonResponse({
       ok: true,
       ...status,
@@ -1029,6 +1058,16 @@ export default {
     if (url.pathname === "/api/yookassa/check") {
       return handleYooKassaCheck(request, env, url);
     }
-    return env.ASSETS.fetch(request);
+    const assetRes = await env.ASSETS.fetch(request);
+    if (url.pathname === "/" || url.pathname === "/index.html") {
+      const headers = new Headers(assetRes.headers);
+      headers.set("Cache-Control", "no-cache, must-revalidate");
+      return new Response(assetRes.body, {
+        status: assetRes.status,
+        statusText: assetRes.statusText,
+        headers
+      });
+    }
+    return assetRes;
   }
 };
