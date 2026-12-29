@@ -4333,6 +4333,103 @@ body[data-theme="clinical"] .nav-tab-pro .nav-lock {
   box-shadow: 0 0 10px rgba(45, 212, 191, 0.35);
 }
 
+.app-legal-footer {
+  margin-top: 28px;
+  padding: 16px 12px 4px;
+  border-top: 1px solid var(--border-subtle);
+  text-align: center;
+  font-size: 0.74rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.app-legal-footer p {
+  max-width: 680px;
+}
+
+.app-legal-footer a {
+  color: var(--accent-teal);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.app-legal-footer a:hover {
+  text-decoration: underline;
+}
+
+.disclaimer-modal-card {
+  max-width: 480px;
+}
+
+.disclaimer-points {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 14px 0 16px;
+}
+
+.disclaimer-points li {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.disclaimer-check-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 12px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  background: rgba(45, 212, 191, 0.08);
+  border: 1px solid rgba(45, 212, 191, 0.24);
+  cursor: pointer;
+  user-select: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.disclaimer-check-row input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--accent-teal);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.disclaimer-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.disclaimer-actions .btn {
+  width: 100%;
+}
+
+.disclaimer-offer-link {
+  font-size: 0.82rem;
+  color: var(--accent-teal);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.disclaimer-offer-link:hover {
+  text-decoration: underline;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -4892,7 +4989,7 @@ body[data-theme="clinical"] .nav-tab-pro .nav-lock {
           <div id="rxLockedGate" class="pro-gate-card">
             <div class="pro-gate-icon">🧪🔒</div>
             <h3 data-i18n="gateRxTitle">Режим «Проверка рецептов» открывается в PRO</h3>
-            <p data-i18n="gateRxDesc">12 клинических бланков в стиле «Papers, Please»: проверяйте рецепты на опасные лекарственные взаимодействия и ставьте штамп «ВЫДАНО» или «СТОП!».</p>
+            <p data-i18n="gateRxDesc">12 клинических бланков со штамп-проверкой: проверяйте рецепты на опасные лекарственные взаимодействия и ставьте штамп «ВЫДАНО» или «СТОП!».</p>
             <button class="btn btn-primary btn-lg" type="button" data-open-pro-buy data-i18n="gateUnlockBtn">👑 Открыть все PRO-режимы — 49 ₽/мес (СБП)</button>
           </div>
           <div id="rxPlayArea" class="prolab-stage hidden">
@@ -5175,6 +5272,11 @@ body[data-theme="clinical"] .nav-tab-pro .nav-lock {
       </section>
 
     </main>
+
+    <footer class="app-legal-footer">
+      <p data-i18n="legalDisclaimer">Образовательная игра — не является медицинской рекомендацией. Все упомянутые торговые наименования лекарств принадлежат их правообладателям и используются исключительно в справочно-учебных целях.</p>
+      <a href="/offer.html" target="_blank" rel="noopener" data-i18n="proOfferLink">Публичная оферта</a>
+    </footer>
   </div>
 
   <!-- Модальное окно входящего вызова на Дуэль -->
@@ -5210,7 +5312,7 @@ body[data-theme="clinical"] .nav-tab-pro .nav-lock {
           <span class="pro-sbp-pill" data-i18n="proSbpBadge">⚡ СБП • ЮKassa</span>
         </div>
         <ul class="pro-perks-list">
-          <li><span>🧪</span><span data-i18n="proPerkRx">Проверка рецептов — 12 бланков на опасные взаимодействия (Papers, Please)</span></li>
+          <li><span>🧪</span><span data-i18n="proPerkRx">Проверка рецептов — 12 бланков со штамп-проверкой на опасные взаимодействия</span></li>
           <li><span>🏷️</span><span data-i18n="proPerkBrands">Тренажёр «Бренд ↔ МНН» — 20 топовых брендов аптеки в обоих направлениях</span></li>
           <li><span>💉</span><span data-i18n="proPerkDose">Шприц-дозатор (8 задач мг/кг → мл) + 🎁 Ежедневные квесты PRO (+150 XP)</span></li>
           <li><span>👑</span><span data-i18n="proPerk1">Значок PRO в рейтинге Telegram, 4 рамки аватара и +50% XP</span></li>
@@ -5281,6 +5383,30 @@ body[data-theme="clinical"] .nav-tab-pro .nav-lock {
           <span class="lang-card-name">简体中文</span>
           <span class="lang-card-sub">全部 250 种药物、15 个班次与 22 道临床陷阱</span>
         </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Стартовое окно-дисклеймер (учебный характер и товарные знаки) -->
+  <div class="theme-modal-backdrop hidden" id="disclaimerModalBackdrop" role="dialog" aria-modal="true" aria-label="Disclaimer">
+    <div class="theme-modal-card disclaimer-modal-card">
+      <div class="theme-modal-head">
+        <div>
+          <h3 data-i18n="disclaimerModalTitle">⚠️ Важная информация перед началом</h3>
+          <p style="font-size: 0.84rem; color: var(--text-secondary);" data-i18n="disclaimerModalSub">Пожалуйста, ознакомьтесь перед стартом игры</p>
+        </div>
+      </div>
+      <ul class="disclaimer-points">
+        <li data-i18n="disclaimerPointMed">🎓 Приложение «Аптечная Смена» носит исключительно образовательный и игровой характер и не является медицинской консультацией или руководством к самолечению.</li>
+        <li data-i18n="disclaimerPointTm">®️ Международные непатентованные наименования (МНН) используются по открытой номенклатуре ВОЗ. Все упомянутые торговые наименования лекарств принадлежат их законным правообладателям и приводятся только в справочно-учебных целях.</li>
+      </ul>
+      <label class="disclaimer-check-row" for="disclaimerDontShowChk">
+        <input type="checkbox" id="disclaimerDontShowChk" />
+        <span data-i18n="disclaimerDontShow">Больше не напоминать</span>
+      </label>
+      <div class="disclaimer-actions">
+        <button type="button" class="btn btn-primary btn-lg" id="disclaimerAcceptBtn" data-i18n="disclaimerAcceptBtn">Понятно, начать игру</button>
+        <a class="disclaimer-offer-link" href="/offer.html" target="_blank" rel="noopener" data-i18n="proOfferLink">Публичная оферта</a>
       </div>
     </div>
   </div>
@@ -11302,6 +11428,7 @@ window.STORAGE = (function () {
     masteredDrugs: [],
     mistakes: [],
     safetySolved: 0,
+    disclaimerDismissed: false,
     proQuests: { date: '', rx: 0, brands: 0, dose: 0, chestOpened: false }
   };
 
@@ -11413,6 +11540,7 @@ window.STORAGE = (function () {
           bestStreak: Math.max(state.bestStreak, cloud.bestStreak),
           blitzBest: Math.max(state.blitzBest, cloud.blitzBest),
           safetySolved: Math.max(state.safetySolved, cloud.safetySolved),
+          disclaimerDismissed: Boolean(state.disclaimerDismissed || cloud.disclaimerDismissed),
           shiftStars: mergedStars,
           masteredDrugs: mergedMastered,
           mistakes: mergedMistakes,
@@ -11581,6 +11709,10 @@ window.STORAGE = (function () {
         save();
       }
       return q;
+    },
+    setDisclaimerDismissed(val) {
+      state.disclaimerDismissed = Boolean(val);
+      save();
     },
     claimProChest() {
       const q = this.getProQuests();
@@ -11951,11 +12083,18 @@ window.I18N = (function () {
       proTabBrands: '🏷️ Бренды ↔ МНН',
       proTabDose: '💉 Дозатор',
       proTabQuests: '🎁 Квесты PRO',
-      proPerkRx: 'Проверка рецептов — 12 бланков на опасные взаимодействия (Papers, Please)',
+      proPerkRx: 'Проверка рецептов — 12 бланков со штамп-проверкой на опасные взаимодействия',
       proPerkBrands: 'Тренажёр «Бренд ↔ МНН» — 20 топовых брендов аптеки в обоих направлениях',
       proPerkDose: 'Шприц-дозатор (8 задач мг/кг → мл) + 🎁 Ежедневные квесты PRO (+150 XP)',
       gateRxTitle: 'Режим «Проверка рецептов» открывается в PRO',
-      gateRxDesc: '12 клинических бланков в стиле «Papers, Please»: проверяйте рецепты на опасные лекарственные взаимодействия и ставьте штамп «ВЫДАНО» или «СТОП!».',
+      gateRxDesc: '12 клинических бланков со штамп-проверкой: проверяйте рецепты на опасные лекарственные взаимодействия и ставьте штамп «ВЫДАНО» или «СТОП!».',
+      legalDisclaimer: 'Образовательная игра — не является медицинской рекомендацией. Все упомянутые торговые наименования лекарств принадлежат их правообладателям и используются исключительно в справочно-учебных целях.',
+      disclaimerModalTitle: '⚠️ Важная информация перед началом',
+      disclaimerModalSub: 'Пожалуйста, ознакомьтесь перед стартом игры',
+      disclaimerPointMed: '🎓 Приложение «Аптечная Смена» носит исключительно образовательный и игровой характер и не является медицинской консультацией или руководством к самолечению.',
+      disclaimerPointTm: '®️ Международные непатентованные наименования (МНН) используются по открытой номенклатуре ВОЗ. Все упомянутые торговые наименования лекарств принадлежат их законным правообладателям и приводятся только в справочно-учебных целях.',
+      disclaimerDontShow: 'Больше не напоминать',
+      disclaimerAcceptBtn: 'Понятно, начать игру',
       gateBrandsTitle: 'Тренажёр «Бренд ↔ МНН» открывается в PRO',
       gateBrandsDesc: '20 хитовых аптечных брендов (Конкор, Ксарелто, Омник, Ксалатан, Монурал, Атаракс…) в двух направлениях: Бренд → МНН и МНН → Бренд.',
       gateDoseTitle: 'Тренажёр «Шприц-дозатор» открывается в PRO',
@@ -12345,7 +12484,14 @@ window.I18N = (function () {
       proPerkBrands: 'Brand ↔ INN Trainer — 20 top pharmacy brands in both directions',
       proPerkDose: 'Syringe Doser (8 mg/kg → mL tasks) + 🎁 Daily PRO Quests (+150 XP)',
       gateRxTitle: '«Prescription Check» Unlocks in PRO',
-      gateRxDesc: '12 Papers-Please style clinical prescriptions: inspect drug combinations for fatal interactions and stamp DISPENSE or STOP!',
+      gateRxDesc: '12 clinical prescription blanks: inspect drug combinations for dangerous interactions and stamp DISPENSE or STOP!',
+      legalDisclaimer: 'Educational game only — not medical advice. All mentioned drug trade names belong to their respective trademark owners and are used strictly for educational reference.',
+      disclaimerModalTitle: '⚠️ Important Notice Before Starting',
+      disclaimerModalSub: 'Please review before playing',
+      disclaimerPointMed: '🎓 Pharmacy Shift is strictly an educational pharmacology game and is not medical advice, diagnosis, or a guide for self-treatment.',
+      disclaimerPointTm: '®️ International Nonproprietary Names (INN) follow WHO open nomenclature. All mentioned drug trade names belong to their respective trademark owners and are used solely for educational reference.',
+      disclaimerDontShow: 'Don’t show this again',
+      disclaimerAcceptBtn: 'Got it, start playing',
       gateBrandsTitle: '«Brand ↔ INN» Trainer Unlocks in PRO',
       gateBrandsDesc: '20 top pharmacy brands (Concor, Xarelto, Flomax, Xalatan, Monurol, Atarax…) in both directions: Brand → INN and INN → Brand.',
       gateDoseTitle: '«Syringe Doser» Unlocks in PRO',
@@ -12736,6 +12882,13 @@ window.I18N = (function () {
       proPerkDose: '注射器配药器（8道 mg/kg → mL 算题）+ 🎁 每日 PRO 宝箱 (+150 XP)',
       gateRxTitle: '「处方审核」为 PRO 专属模式',
       gateRxDesc: '12 张真实风格处方单：核查危险联合用药与禁忌症，盖下「准予发药」或「立即拦截」印章！',
+      legalDisclaimer: '本应用仅用于药学教育与练习，不构成医疗建议。文中提及的药品商品名均归各自商标权人所有，仅作教学参考。',
+      disclaimerModalTitle: '⚠️ 开始前的重要提示',
+      disclaimerModalSub: '开始游戏前请先阅读以下说明',
+      disclaimerPointMed: '🎓 本应用仅为药学教育与模拟练习工具，不构成医疗建议、诊断或自行用药指导。',
+      disclaimerPointTm: '®️ 药品通用名 (INN) 采用世界卫生组织公开命名。文中提及的药品商品名均归各自商标权人所有，仅用于学习参考。',
+      disclaimerDontShow: '不再提示',
+      disclaimerAcceptBtn: '我知道了，开始游戏',
       gateBrandsTitle: '「商品名 ↔ 通用名」为 PRO 专属模式',
       gateBrandsDesc: '20 款药房高频商品名（康忻、拜瑞妥、哈乐、适利达、安泰乐等）支持双向互考。',
       gateDoseTitle: '「注射器配药器」为 PRO 专属模式',
@@ -16325,10 +16478,25 @@ window.I18N = (function () {
       }
     });
 
+    // Стартовый дисклеймер с галочкой «Больше не напоминать»
+    const disclaimerModal = $('disclaimerModalBackdrop');
+    if ($('disclaimerAcceptBtn') && disclaimerModal) {
+      $('disclaimerAcceptBtn').addEventListener('click', () => {
+        SOUND.click();
+        if (TG) TG.haptic('light');
+        const dontShow = Boolean($('disclaimerDontShowChk') && $('disclaimerDontShowChk').checked);
+        if (dontShow) {
+          STORAGE.setDisclaimerDismissed(true);
+          try { localStorage.setItem('pharma_disclaimer_hide', '1'); } catch (e) {}
+        }
+        disclaimerModal.classList.add('hidden');
+      });
+    }
+
     // Горячие клавиши
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
-        ['proModalBackdrop', 'langModalBackdrop', 'themeModalBackdrop', 'duelInviteModal'].forEach(id => {
+        ['proModalBackdrop', 'langModalBackdrop', 'themeModalBackdrop', 'duelInviteModal', 'disclaimerModalBackdrop'].forEach(id => {
           const m = $(id);
           if (m) m.classList.add('hidden');
         });
@@ -16409,6 +16577,14 @@ window.I18N = (function () {
     bindEvents();
     renderShiftsHome();
 
+    // Показываем стартовый дисклеймер, если игрок ещё не поставил галочку «Больше не напоминать»
+    const hasOrderReturn = new URLSearchParams(window.location.search).has('pro_order');
+    let localDismissed = false;
+    try { localDismissed = localStorage.getItem('pharma_disclaimer_hide') === '1'; } catch (e) {}
+    if (!hasOrderReturn && !STORAGE.get().disclaimerDismissed && !localDismissed && $('disclaimerModalBackdrop')) {
+      $('disclaimerModalBackdrop').classList.remove('hidden');
+    }
+
     // Инициализация онлайн-рейтинга, PRO-статуса и проверка входящей дуэли / возврата с оплаты СБП
     syncLeaderboard(true, false);
     fetchProStatus(true);
@@ -16423,6 +16599,9 @@ window.I18N = (function () {
       }
       applyVisualAppearance();
       updateHeader();
+      if (STORAGE.get().disclaimerDismissed && $('disclaimerModalBackdrop')) {
+        $('disclaimerModalBackdrop').classList.add('hidden');
+      }
       if (activeView === 'shifts') renderShiftsHome();
       if (activeView === 'stats') renderStatsView();
       syncLeaderboard(true, false);
