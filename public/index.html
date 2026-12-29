@@ -4430,6 +4430,425 @@ body[data-theme="clinical"] .nav-tab-pro .nav-lock {
   text-decoration: underline;
 }
 
+/* ==================== ИТОГИ ГОДА 2026 (STORIES CAROUSEL) ==================== */
+.year-review-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 15px 18px;
+  margin-bottom: 18px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.16), rgba(45, 212, 191, 0.12));
+  border: 1px solid rgba(251, 191, 36, 0.42);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 8px 22px rgba(0, 0, 0, 0.22);
+}
+
+body[data-theme="clinical"] .year-review-banner {
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.16), rgba(20, 184, 166, 0.10));
+  border-color: rgba(217, 119, 6, 0.40);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+}
+
+.yr-banner-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 220px;
+}
+
+.yr-banner-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: rgba(251, 191, 36, 0.18);
+  border: 1px solid rgba(251, 191, 36, 0.42);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+.yr-banner-left strong {
+  display: block;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.yr-banner-left p {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-top: 2px;
+  line-height: 1.38;
+}
+
+.yr-banner-btn {
+  flex-shrink: 0;
+}
+
+.yr-modal-card {
+  width: 100%;
+  max-width: 410px;
+  border-radius: 22px;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+  color: #f8fafc;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s ease;
+}
+
+.yr-stage-0 {
+  background:
+    radial-gradient(circle at 86% 12%, rgba(251, 191, 36, 0.24), transparent 44%),
+    radial-gradient(circle at 14% 88%, rgba(45, 212, 191, 0.20), transparent 48%),
+    linear-gradient(155deg, #0b161c 0%, #12242a 52%, #181726 100%);
+}
+
+.yr-stage-1 {
+  background:
+    radial-gradient(circle at 16% 14%, rgba(45, 212, 191, 0.26), transparent 48%),
+    radial-gradient(circle at 88% 82%, rgba(16, 185, 129, 0.18), transparent 46%),
+    linear-gradient(155deg, #0a181e 0%, #0f292c 54%, #101b27 100%);
+}
+
+.yr-stage-2 {
+  background:
+    radial-gradient(circle at 82% 18%, rgba(56, 189, 248, 0.22), transparent 46%),
+    radial-gradient(circle at 18% 82%, rgba(251, 191, 36, 0.18), transparent 44%),
+    linear-gradient(155deg, #0d1624 0%, #132236 52%, #141c2c 100%);
+}
+
+.yr-stage-3 {
+  background:
+    radial-gradient(circle at 50% 24%, rgba(251, 191, 36, 0.28), transparent 52%),
+    radial-gradient(circle at 85% 88%, rgba(225, 29, 72, 0.22), transparent 48%),
+    linear-gradient(155deg, #1b1218 0%, #241a18 50%, #121c22 100%);
+}
+
+.yr-progress-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.yr-prog-btn {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  padding: 0;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.yr-prog-fill {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #5eead4, #fde68a);
+  transition: width 0.28s ease;
+}
+
+.yr-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.yr-brand-mini {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.yr-brand-pill {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: rgba(45, 212, 191, 0.2);
+  border: 1px solid rgba(94, 234, 212, 0.4);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.82rem;
+}
+
+.yr-head-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.yr-counter {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.72);
+  font-variant-numeric: tabular-nums;
+}
+
+.yr-close-btn {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.yr-close-btn:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.yr-slide-body {
+  min-height: 296px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  animation: fadeSlide 0.22s ease;
+}
+
+.yr-pill-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  background: rgba(45, 212, 191, 0.18);
+  border: 1px solid rgba(94, 234, 212, 0.36);
+  color: #99f6e4;
+}
+
+.yr-pill-tag.is-gold {
+  background: rgba(251, 191, 36, 0.2);
+  border-color: rgba(251, 191, 36, 0.45);
+  color: #fde68a;
+}
+
+.yr-slide-title {
+  font-size: 1.32rem;
+  font-weight: 900;
+  line-height: 1.2;
+  color: #ffffff;
+  margin-top: 6px;
+  text-wrap: balance;
+}
+
+.yr-slide-sub {
+  font-size: 0.82rem;
+  color: #cbd5e1;
+  margin-top: 4px;
+}
+
+.yr-tile {
+  padding: 11px 13px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.yr-tile.is-gold {
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.18), rgba(245, 158, 11, 0.08));
+  border-color: rgba(251, 191, 36, 0.44);
+}
+
+.yr-rank-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.yr-rank-emoji {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: rgba(251, 191, 36, 0.2);
+  border: 1px solid rgba(251, 191, 36, 0.42);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.55rem;
+  flex-shrink: 0;
+}
+
+.yr-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.yr-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  text-align: center;
+}
+
+.yr-metric-lbl {
+  font-size: 0.74rem;
+  color: #cbd5e1;
+}
+
+.yr-metric-val {
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: #5eead4;
+  font-variant-numeric: tabular-nums;
+  margin-top: 2px;
+}
+
+.yr-metric-val.is-gold {
+  color: #fde68a;
+}
+
+.yr-metric-val.is-white {
+  color: #ffffff;
+}
+
+.yr-highlight-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: #e2e8f0;
+}
+
+.yr-hof-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.82rem;
+  padding: 3px 0;
+}
+
+.yr-badge-hero {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 6px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.24), rgba(245, 158, 11, 0.1));
+  border: 1px solid rgba(251, 191, 36, 0.5);
+  box-shadow: 0 10px 26px rgba(251, 191, 36, 0.2);
+}
+
+.yr-share-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.yr-btn-gold {
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
+  color: #0f172a;
+  font-weight: 800;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.yr-btn-ghost {
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.yr-footer-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.yr-nav-btn {
+  padding: 8px 14px;
+  border-radius: 11px;
+  border: none;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.yr-nav-prev {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.yr-nav-prev:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.yr-nav-next {
+  background: linear-gradient(135deg, #2dd4bf, #14b8a6);
+  color: #042f2e;
+  font-weight: 800;
+}
+
+.yr-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.yr-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transition: all 0.2s ease;
+}
+
+.yr-dot.active {
+  width: 8px;
+  height: 8px;
+  background: #fde68a;
+}
+
+.yr-toast {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #99f6e4;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -4591,6 +5010,18 @@ body[data-theme="clinical"] .nav-tab-pro .nav-lock {
               <span class="count-pill" id="mistakesCountBadge">0</span>
             </button>
           </div>
+        </div>
+
+        <!-- Праздничный баннер «Итоги года 2026» -->
+        <div class="year-review-banner" id="yearReviewBanner">
+          <div class="yr-banner-left">
+            <span class="yr-banner-icon" aria-hidden="true">🎄</span>
+            <div>
+              <strong data-i18n="yrBannerTitle">Итоги года 2026 уже готовы!</strong>
+              <p data-i18n="yrBannerSub">4 слайда: ваш личный прогресс, клиническая точность, успехи сообщества и памятная открытка.</p>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm yr-banner-btn" id="openYearReviewBtn" data-i18n="yrBannerBtn">✨ Смотреть итоги</button>
         </div>
 
         <div class="special-modes-grid">
@@ -5148,6 +5579,7 @@ body[data-theme="clinical"] .nav-tab-pro .nav-lock {
               </div>
             </div>
             <button class="btn btn-tg btn-sm" id="shareProfileBtn" data-i18n="shareProfileBtn">📤 Поделиться</button>
+            <button class="btn btn-outline btn-sm" id="openYearReviewProfileBtn" type="button" data-i18n="yrProfileBtn">🎄 Итоги 2026</button>
           </div>
           <div class="avatar-picker-row" id="avatarPickerRow">
             <span class="avatar-picker-label" data-i18n="avatarLabel">Аватар:</span>
@@ -5384,6 +5816,41 @@ body[data-theme="clinical"] .nav-tab-pro .nav-lock {
           <span class="lang-card-sub">全部 250 种药物、15 个班次与 22 道临床陷阱</span>
         </button>
       </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно «Итоги года 2026» (4 слайда, персональные данные каждого игрока) -->
+  <div class="theme-modal-backdrop hidden" id="yearReviewModalBackdrop" role="dialog" aria-modal="true" aria-label="Year in Review 2026">
+    <div class="yr-modal-card yr-stage-0" id="yrModalCard">
+      <div class="yr-progress-row">
+        <button type="button" class="yr-prog-btn" data-yr-go="0" aria-label="Slide 1"><span class="yr-prog-fill" id="yrProg0"></span></button>
+        <button type="button" class="yr-prog-btn" data-yr-go="1" aria-label="Slide 2"><span class="yr-prog-fill" id="yrProg1"></span></button>
+        <button type="button" class="yr-prog-btn" data-yr-go="2" aria-label="Slide 3"><span class="yr-prog-fill" id="yrProg2"></span></button>
+        <button type="button" class="yr-prog-btn" data-yr-go="3" aria-label="Slide 4"><span class="yr-prog-fill" id="yrProg3"></span></button>
+      </div>
+      <div class="yr-head">
+        <div class="yr-brand-mini">
+          <span class="yr-brand-pill">💊</span>
+          <span data-i18n="yrHeaderTitle">Аптечная Смена • 2026</span>
+        </div>
+        <div class="yr-head-right">
+          <span class="yr-counter" id="yrSlideCounter">1 / 4</span>
+          <button type="button" class="yr-close-btn" id="closeYearReviewBtn" aria-label="Close">✕</button>
+        </div>
+      </div>
+      <div class="yr-slide-body" id="yrSlideBody"></div>
+      <div class="yr-footer-nav">
+        <button type="button" class="yr-nav-btn yr-nav-prev" id="yrPrevBtn" data-i18n="yrPrevBtn">← Назад</button>
+        <div class="yr-dots">
+          <span class="yr-dot active" id="yrDot0"></span>
+          <span class="yr-dot" id="yrDot1"></span>
+          <span class="yr-dot" id="yrDot2"></span>
+          <span class="yr-dot" id="yrDot3"></span>
+        </div>
+        <button type="button" class="yr-nav-btn yr-nav-next" id="yrNextBtn" data-i18n="yrNextBtn">Дальше →</button>
+      </div>
+      <div class="yr-toast hidden" id="yrToastMsg"></div>
+      <canvas id="yrShareCanvas" width="720" height="900" class="hidden"></canvas>
     </div>
   </div>
 
@@ -12095,6 +12562,60 @@ window.I18N = (function () {
       disclaimerPointTm: '®️ Международные непатентованные наименования (МНН) используются по открытой номенклатуре ВОЗ. Все упомянутые торговые наименования лекарств принадлежат их законным правообладателям и приводятся только в справочно-учебных целях.',
       disclaimerDontShow: 'Больше не напоминать',
       disclaimerAcceptBtn: 'Понятно, начать игру',
+      yrBannerTitle: 'Итоги года 2026 уже готовы!',
+      yrBannerSub: '4 слайда: ваш личный прогресс, клиническая точность, успехи сообщества и памятная открытка.',
+      yrBannerBtn: '✨ Смотреть итоги',
+      yrProfileBtn: '🎄 Итоги 2026',
+      yrHeaderTitle: 'Аптечная Смена • 2026',
+      yrPrevBtn: '← Назад',
+      yrNextBtn: 'Дальше →',
+      yrRestartBtn: 'В начало ↺',
+      yrBadgePro: '👑 PRO-провизор',
+      yrBadgeFree: '💊 Первый стол',
+      yrSlide1Title: '{name}, ваш 2026 за первым столом',
+      yrStyleLabel: 'Титул года:',
+      yrStyleClinician: 'Точный клиницист',
+      yrStyleBlitz: 'Молниеносный блиц-мастер',
+      yrStyleGuardian: 'Страж безопасности',
+      yrStyleScholar: 'Знаток аптечной полки',
+      yrStyleRising: 'Восходящий провизор',
+      yrCurRank: 'Текущий ранг',
+      yrXpUnit: '{xp} XP',
+      yrMaxStreak: 'Макс. стрик',
+      yrStreakDays: '🔥 {n} дн.',
+      yrMasteredMnn: 'Изучено МНН',
+      yrSlide2Tag: '🛡️ Клиническая точность',
+      yrSlide2Title: 'Ваши рекорды безопасности',
+      yrAccLbl: 'Точность ответов',
+      yrTrapsLbl: 'Ловушек поймано',
+      yrServedLbl: 'Обслужено пациентов',
+      yrBlitzLbl: 'Рекорд Блица',
+      yrThreeStarLbl: '⭐ Смен пройдено на 3 звезды:',
+      yrProActiveLbl: '👑 PRO активен ({days} дн.) • Смен на 3★:',
+      yrSlide3Tag: '🌍 Итоги сообщества 2026',
+      yrSlide3Title: 'Вместе мы прокачали аптечную полку',
+      yrCommPlayers: 'игроков',
+      yrCommXp: 'всего XP',
+      yrCommPro: 'в PRO',
+      yrHallOfFame: 'Зал славы 2026 (живые лидеры)',
+      yrYourPlace: 'Ваше место в общем рейтинге: #{rank} из {total}',
+      yrCommLoading: 'Загружаем общую статистику сообщества…',
+      yrSlide4Title: 'Значок «Дежурный 2026»',
+      yrSlide4Sub: 'Памятная награда за участие в первом сезоне «Аптечной Смены»',
+      yrCardPreviewLbl: 'Открытка с вашими личными итогами',
+      yrCardPreviewMeta: '{badge} {rank} • {xp} XP • {acc}% точность • 🔥 {streak} дн.',
+      yrDownloadPngBtn: '🖼️ Скачать PNG',
+      yrShareTgBtn: '📤 Поделиться в TG',
+      yrPngDone: '✅ Открытка aptechnaya-smena-2026.png сохранена!',
+      yrShareCopied: '✅ Текст итогов скопирован!',
+      yrShareMsg: '🎄 Мои итоги 2026 в «Аптечной Смене»:\n{badge} {rank} ({xp} XP)\n🎯 Точность: {acc}% • 🛡️ Ловушек: {traps}\n💊 Изучено препаратов: {mastered}/{total} • 🔥 Стрик: {streak} дн.\nИграть в Telegram: https://t.me/Phharmacy_bot',
+      yrPngHeader: 'АПТЕЧНАЯ СМЕНА • ИТОГИ 2026',
+      yrPngXp: 'Опыт за год',
+      yrPngAcc: 'Точность ответов',
+      yrPngMastered: 'Изучено препаратов',
+      yrPngTraps: 'Опасных ловушек поймано',
+      yrPngStreak: 'Максимальный стрик',
+      yrPngFooter: 'Значок «Дежурный 2026» • @Phharmacy_bot',
       gateBrandsTitle: 'Тренажёр «Бренд ↔ МНН» открывается в PRO',
       gateBrandsDesc: '20 хитовых аптечных брендов (Конкор, Ксарелто, Омник, Ксалатан, Монурал, Атаракс…) в двух направлениях: Бренд → МНН и МНН → Бренд.',
       gateDoseTitle: 'Тренажёр «Шприц-дозатор» открывается в PRO',
@@ -12492,6 +13013,60 @@ window.I18N = (function () {
       disclaimerPointTm: '®️ International Nonproprietary Names (INN) follow WHO open nomenclature. All mentioned drug trade names belong to their respective trademark owners and are used solely for educational reference.',
       disclaimerDontShow: 'Don’t show this again',
       disclaimerAcceptBtn: 'Got it, start playing',
+      yrBannerTitle: 'Your 2026 Year in Review is ready!',
+      yrBannerSub: '4 slides: your personal progress, clinical safety accuracy, community totals, and shareable card.',
+      yrBannerBtn: '✨ View 2026 Recap',
+      yrProfileBtn: '🎄 2026 Recap',
+      yrHeaderTitle: 'Pharmacy Shift • 2026',
+      yrPrevBtn: '← Back',
+      yrNextBtn: 'Next →',
+      yrRestartBtn: 'Replay ↺',
+      yrBadgePro: '👑 PRO Pharmacist',
+      yrBadgeFree: '💊 Pharmacy Counter',
+      yrSlide1Title: '{name}, your 2026 behind the counter',
+      yrStyleLabel: 'Title of the year:',
+      yrStyleClinician: 'Precision Clinician',
+      yrStyleBlitz: 'Lightning Blitz Master',
+      yrStyleGuardian: 'Safety Guardian',
+      yrStyleScholar: 'Shelf Encyclopedia',
+      yrStyleRising: 'Rising Pharmacist',
+      yrCurRank: 'Current rank',
+      yrXpUnit: '{xp} XP',
+      yrMaxStreak: 'Best streak',
+      yrStreakDays: '🔥 {n} d.',
+      yrMasteredMnn: 'INNs mastered',
+      yrSlide2Tag: '🛡️ Clinical Precision',
+      yrSlide2Title: 'Your patient safety records',
+      yrAccLbl: 'Answer accuracy',
+      yrTrapsLbl: 'Traps caught',
+      yrServedLbl: 'Patients served',
+      yrBlitzLbl: 'Blitz record',
+      yrThreeStarLbl: '⭐ 3-star shifts completed:',
+      yrProActiveLbl: '👑 PRO active ({days}d) • 3★ shifts:',
+      yrSlide3Tag: '🌍 Community Recap 2026',
+      yrSlide3Title: 'Together we leveled up pharmacology',
+      yrCommPlayers: 'players',
+      yrCommXp: 'total XP',
+      yrCommPro: 'in PRO',
+      yrHallOfFame: '2026 Hall of Fame (live leaders)',
+      yrYourPlace: 'Your global rank: #{rank} of {total}',
+      yrCommLoading: 'Loading live community stats…',
+      yrSlide4Title: 'Badge «2026 On-Duty»',
+      yrSlide4Sub: 'Commemorative reward for joining Season 1 of Pharmacy Shift',
+      yrCardPreviewLbl: 'Your personal 2026 share card',
+      yrCardPreviewMeta: '{badge} {rank} • {xp} XP • {acc}% accuracy • 🔥 {streak}d',
+      yrDownloadPngBtn: '🖼️ Download PNG',
+      yrShareTgBtn: '📤 Share in TG',
+      yrPngDone: '✅ Saved aptechnaya-smena-2026.png!',
+      yrShareCopied: '✅ Recap text copied!',
+      yrShareMsg: '🎄 My 2026 Pharmacy Shift Recap:\n{badge} {rank} ({xp} XP)\n🎯 Accuracy: {acc}% • 🛡️ Traps caught: {traps}\n💊 Mastered: {mastered}/{total} • 🔥 Streak: {streak}d\nPlay in Telegram: https://t.me/Phharmacy_bot',
+      yrPngHeader: 'PHARMACY SHIFT • 2026 RECAP',
+      yrPngXp: 'Total XP',
+      yrPngAcc: 'Accuracy',
+      yrPngMastered: 'Drugs mastered',
+      yrPngTraps: 'Safety traps caught',
+      yrPngStreak: 'Best streak',
+      yrPngFooter: '2026 On-Duty Badge • @Phharmacy_bot',
       gateBrandsTitle: '«Brand ↔ INN» Trainer Unlocks in PRO',
       gateBrandsDesc: '20 top pharmacy brands (Concor, Xarelto, Flomax, Xalatan, Monurol, Atarax…) in both directions: Brand → INN and INN → Brand.',
       gateDoseTitle: '«Syringe Doser» Unlocks in PRO',
@@ -12889,6 +13464,60 @@ window.I18N = (function () {
       disclaimerPointTm: '®️ 药品通用名 (INN) 采用世界卫生组织公开命名。文中提及的药品商品名均归各自商标权人所有，仅用于学习参考。',
       disclaimerDontShow: '不再提示',
       disclaimerAcceptBtn: '我知道了，开始游戏',
+      yrBannerTitle: '您的 2026 年度药房总结已生成！',
+      yrBannerSub: '4 页互动回顾：个人等级、临床安全准确率、社区成就与纪念贺卡。',
+      yrBannerBtn: '✨ 查看年度总结',
+      yrProfileBtn: '🎄 2026 总结',
+      yrHeaderTitle: '药房值班 • 2026',
+      yrPrevBtn: '← 上一页',
+      yrNextBtn: '下一页 →',
+      yrRestartBtn: '重看 ↺',
+      yrBadgePro: '👑 PRO 药师',
+      yrBadgeFree: '💊 一线药师',
+      yrSlide1Title: '{name} 的 2026 药房历程',
+      yrStyleLabel: '年度称号：',
+      yrStyleClinician: '精准临床药师',
+      yrStyleBlitz: '闪电速答达人',
+      yrStyleGuardian: '用药安全卫士',
+      yrStyleScholar: '药典百科全书',
+      yrStyleRising: '新锐值班药师',
+      yrCurRank: '当前职级',
+      yrXpUnit: '{xp} XP',
+      yrMaxStreak: '最长连胜',
+      yrStreakDays: '🔥 {n} 天',
+      yrMasteredMnn: '已掌握通用名',
+      yrSlide2Tag: '🛡️ 临床精准度',
+      yrSlide2Title: '您的用药安全记录',
+      yrAccLbl: '答题准确率',
+      yrTrapsLbl: '拦截临床陷阱',
+      yrServedLbl: '累计接待患者',
+      yrBlitzLbl: '闪电战最高分',
+      yrThreeStarLbl: '⭐ 满星通关班次：',
+      yrProActiveLbl: '👑 PRO 生效中（{days}天）• 满星班次：',
+      yrSlide3Tag: '🌍 2026 社区总览',
+      yrSlide3Title: '一起成长的药师社区',
+      yrCommPlayers: '位玩家',
+      yrCommXp: '累计 XP',
+      yrCommPro: '位 PRO',
+      yrHallOfFame: '2026 荣誉榜（实时榜单）',
+      yrYourPlace: '您的全球排名：第 #{rank} / {total} 名',
+      yrCommLoading: '正在加载实时社区数据…',
+      yrSlide4Title: '「2026 值班勋章」',
+      yrSlide4Sub: '感谢参与《药房值班》第一赛季的专属纪念徽章',
+      yrCardPreviewLbl: '您的专属 2026 总结卡片',
+      yrCardPreviewMeta: '{badge} {rank} • {xp} XP • 准确率 {acc}% • 🔥 {streak} 天',
+      yrDownloadPngBtn: '🖼️ 下载 PNG',
+      yrShareTgBtn: '📤 分享到 TG',
+      yrPngDone: '✅ 已保存 aptechnaya-smena-2026.png！',
+      yrShareCopied: '✅ 总结文案已复制！',
+      yrShareMsg: '🎄 我的《药房值班》2026 年度总结：\n{badge} {rank}（{xp} XP）\n🎯 准确率：{acc}% • 🛡️ 拦截陷阱：{traps}\n💊 已掌握药物：{mastered}/{total} • 🔥 连胜：{streak} 天\n前往 Telegram 体验：https://t.me/Phharmacy_bot',
+      yrPngHeader: 'PHARMACY SHIFT • 2026 RECAP',
+      yrPngXp: '年度经验 XP',
+      yrPngAcc: '答题准确率',
+      yrPngMastered: '掌握药物数',
+      yrPngTraps: '拦截临床陷阱',
+      yrPngStreak: '最长连胜记录',
+      yrPngFooter: '2026 值班勋章 • @Phharmacy_bot',
       gateBrandsTitle: '「商品名 ↔ 通用名」为 PRO 专属模式',
       gateBrandsDesc: '20 款药房高频商品名（康忻、拜瑞妥、哈乐、适利达、安泰乐等）支持双向互考。',
       gateDoseTitle: '「注射器配药器」为 PRO 专属模式',
@@ -15357,6 +15986,10 @@ window.I18N = (function () {
     if (activeView === 'stats') {
       renderLeaderboard();
     }
+    const yrModal = $('yearReviewModalBackdrop');
+    if (yrModal && !yrModal.classList.contains('hidden')) {
+      renderYearReviewSlide();
+    }
   }
 
   function scheduleProfileSync() {
@@ -16493,10 +17126,47 @@ window.I18N = (function () {
       });
     }
 
+    // Итоги года 2026 (персональные 4 слайда каждого игрока)
+    const yrModal = $('yearReviewModalBackdrop');
+    if ($('openYearReviewBtn')) $('openYearReviewBtn').addEventListener('click', openYearReviewModal);
+    if ($('openYearReviewProfileBtn')) $('openYearReviewProfileBtn').addEventListener('click', openYearReviewModal);
+    if ($('closeYearReviewBtn') && yrModal) {
+      $('closeYearReviewBtn').addEventListener('click', () => {
+        SOUND.click();
+        yrModal.classList.add('hidden');
+      });
+      yrModal.addEventListener('click', e => {
+        if (e.target === yrModal) yrModal.classList.add('hidden');
+      });
+    }
+    if ($('yrPrevBtn')) {
+      $('yrPrevBtn').addEventListener('click', () => {
+        if (yearReviewIdx > 0) {
+          SOUND.click();
+          yearReviewIdx -= 1;
+          renderYearReviewSlide();
+        }
+      });
+    }
+    if ($('yrNextBtn')) {
+      $('yrNextBtn').addEventListener('click', () => {
+        SOUND.click();
+        yearReviewIdx = yearReviewIdx < 3 ? yearReviewIdx + 1 : 0;
+        renderYearReviewSlide();
+      });
+    }
+    document.querySelectorAll('[data-yr-go]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        SOUND.click();
+        yearReviewIdx = Math.max(0, Math.min(3, Number(btn.getAttribute('data-yr-go')) || 0));
+        renderYearReviewSlide();
+      });
+    });
+
     // Горячие клавиши
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
-        ['proModalBackdrop', 'langModalBackdrop', 'themeModalBackdrop', 'duelInviteModal', 'disclaimerModalBackdrop'].forEach(id => {
+        ['proModalBackdrop', 'langModalBackdrop', 'themeModalBackdrop', 'duelInviteModal', 'disclaimerModalBackdrop', 'yearReviewModalBackdrop'].forEach(id => {
           const m = $(id);
           if (m) m.classList.add('hidden');
         });
@@ -16524,6 +17194,318 @@ window.I18N = (function () {
     });
   }
 
+  // ---------------- ИТОГИ ГОДА 2026 (СТРОГО ПЕРСОНАЛЬНЫЕ ДАННЫЕ ИГРОКА) ----------------
+  let yearReviewIdx = 0;
+
+  function getPersonalYearStats() {
+    const st = STORAGE.get();
+    const xp = Number(st.xp) || 0;
+    const totalAnswered = Number(st.totalAnswered) || 0;
+    const totalCorrect = Number(st.totalCorrect) || 0;
+    const accuracy = totalAnswered > 0 ? Math.round((totalCorrect / totalAnswered) * 100) : 0;
+    const mastered = Array.isArray(st.masteredDrugs) ? st.masteredDrugs.length : 0;
+    const safetySolved = Number(st.safetySolved) || 0;
+    const blitzBest = Number(st.blitzBest) || 0;
+    const bestStreak = Math.max(Number(st.bestStreak) || 0, Number(st.streak) || 0);
+    const threeStarShifts = Object.values(st.shiftStars || {}).filter(s => Number(s) >= 3).length;
+
+    let currentRank = RANKS[0];
+    for (const r of RANKS) {
+      if (xp >= r.minXp) currentRank = r;
+    }
+
+    let styleKey = 'yrStyleRising';
+    if (accuracy >= 85 && totalAnswered >= 10) styleKey = 'yrStyleClinician';
+    else if (blitzBest >= 100) styleKey = 'yrStyleBlitz';
+    else if (safetySolved >= 5) styleKey = 'yrStyleGuardian';
+    else if (mastered >= 30) styleKey = 'yrStyleScholar';
+
+    return {
+      name: getPlayerDisplayName(),
+      rankTitle: currentRank.title,
+      rankEmoji: currentRank.badge,
+      styleTitle: T(styleKey),
+      xp,
+      accuracy,
+      totalAnswered,
+      mastered,
+      totalDrugs: DRUGS.length,
+      safetySolved,
+      blitzBest,
+      bestStreak,
+      threeStarShifts,
+      totalShifts: SHIFTS.length,
+      isPro: Boolean(proState.isPro),
+      proDaysLeft: Number(proState.daysLeft) || 30
+    };
+  }
+
+  function getCommunityYearStats() {
+    const list = Array.isArray(globalPlayers)
+      ? globalPlayers.filter(p => p && p.id && String(p.id).startsWith('tg_') && p.name)
+      : [];
+    const sorted = list.slice().sort((a, b) => (Number(b.xp) || 0) - (Number(a.xp) || 0));
+    const totalXp = sorted.reduce((acc, p) => acc + (Number(p.xp) || 0), 0);
+    const proCount = sorted.filter(p => Boolean(p.isPro)).length;
+    const myId = getMyPlayerId();
+    const myIdx = sorted.findIndex(p => p.id === myId);
+    return {
+      loaded: sorted.length > 0,
+      players: sorted.length,
+      totalXp,
+      proCount,
+      top3: sorted.slice(0, 3),
+      myRank: myIdx >= 0 ? myIdx + 1 : null
+    };
+  }
+
+  function showYearReviewToast(msg) {
+    const el = $('yrToastMsg');
+    if (!el) return;
+    if (!msg) {
+      el.classList.add('hidden');
+      return;
+    }
+    el.textContent = msg;
+    el.classList.remove('hidden');
+    setTimeout(() => {
+      if (el.textContent === msg) el.classList.add('hidden');
+    }, 3000);
+  }
+
+  function exportYearReviewPng() {
+    const p = getPersonalYearStats();
+    const canvas = $('yrShareCanvas');
+    if (!canvas || !canvas.getContext) return;
+    const ctx = canvas.getContext('2d');
+    const g = ctx.createLinearGradient(0, 0, 720, 900);
+    g.addColorStop(0, '#0b161c');
+    g.addColorStop(0.55, '#122a2e');
+    g.addColorStop(1, '#1c1522');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, 720, 900);
+
+    ctx.fillStyle = '#5eead4';
+    ctx.font = 'bold 26px system-ui, -apple-system, sans-serif';
+    ctx.fillText('💊 ' + T('yrPngHeader'), 56, 86);
+
+    ctx.fillStyle = '#ffffff';
+    ctx.font = '900 50px system-ui, -apple-system, sans-serif';
+    ctx.fillText(String(p.name).slice(0, 22), 56, 174);
+
+    ctx.fillStyle = '#fde68a';
+    ctx.font = 'bold 32px system-ui, -apple-system, sans-serif';
+    ctx.fillText(`${p.rankEmoji} ${p.rankTitle}`, 56, 232);
+
+    const rows = [
+      [T('yrPngXp'), `${p.xp.toLocaleString()} XP`],
+      [T('yrPngAcc'), `${p.accuracy}%`],
+      [T('yrPngMastered'), `${p.mastered} / ${p.totalDrugs}`],
+      [T('yrPngTraps'), String(p.safetySolved)],
+      [T('yrPngStreak'), T('yrStreakDays', { n: p.bestStreak })]
+    ];
+    rows.forEach((r, i) => {
+      const y = 300 + i * 94;
+      ctx.fillStyle = 'rgba(255,255,255,0.07)';
+      ctx.fillRect(56, y, 608, 76);
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = '600 24px system-ui, -apple-system, sans-serif';
+      ctx.fillText(r[0], 82, y + 47);
+      ctx.fillStyle = '#5eead4';
+      ctx.font = '800 28px system-ui, -apple-system, sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText(r[1], 638, y + 49);
+      ctx.textAlign = 'left';
+    });
+
+    ctx.fillStyle = '#fde68a';
+    ctx.font = 'bold 25px system-ui, -apple-system, sans-serif';
+    ctx.fillText('🎄 ' + T('yrPngFooter'), 56, 835);
+
+    try {
+      const link = document.createElement('a');
+      link.download = 'aptechnaya-smena-2026.png';
+      link.href = canvas.toDataURL('image/png');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showYearReviewToast(T('yrPngDone'));
+    } catch (e) {}
+  }
+
+  function shareYearReviewText() {
+    const p = getPersonalYearStats();
+    const msg = T('yrShareMsg', {
+      badge: p.rankEmoji,
+      rank: p.rankTitle,
+      xp: p.xp,
+      acc: p.accuracy,
+      traps: p.safetySolved,
+      mastered: p.mastered,
+      total: p.totalDrugs,
+      streak: p.bestStreak
+    });
+    if (TG) TG.haptic('light');
+    const shared = TG && TG.shareText(msg);
+    if (!shared) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(msg).catch(() => {});
+      }
+      showYearReviewToast(T('yrShareCopied'));
+    }
+  }
+
+  function renderYearReviewSlide() {
+    const card = $('yrModalCard');
+    const body = $('yrSlideBody');
+    if (!card || !body) return;
+    const p = getPersonalYearStats();
+    const c = getCommunityYearStats();
+
+    card.className = `yr-modal-card yr-stage-${yearReviewIdx}`;
+    for (let i = 0; i < 4; i++) {
+      const prog = $('yrProg' + i);
+      if (prog) prog.style.width = i <= yearReviewIdx ? '100%' : '0%';
+      const dot = $('yrDot' + i);
+      if (dot) dot.classList.toggle('active', i === yearReviewIdx);
+    }
+    if ($('yrSlideCounter')) $('yrSlideCounter').textContent = `${yearReviewIdx + 1} / 4`;
+    if ($('yrPrevBtn')) $('yrPrevBtn').disabled = yearReviewIdx === 0;
+    if ($('yrNextBtn')) $('yrNextBtn').textContent = yearReviewIdx === 3 ? T('yrRestartBtn') : T('yrNextBtn');
+
+    const safeName = escapeHtml(p.name);
+    let html = '';
+
+    if (yearReviewIdx === 0) {
+      html = `
+        <div>
+          <span class="yr-pill-tag ${p.isPro ? 'is-gold' : ''}">${p.isPro ? T('yrBadgePro') : T('yrBadgeFree')}</span>
+          <h3 class="yr-slide-title">${T('yrSlide1Title', { name: safeName })}</h3>
+          <p class="yr-slide-sub">${T('yrStyleLabel')} <strong style="color:#fde68a;">${escapeHtml(p.styleTitle)}</strong></p>
+        </div>
+        <div class="yr-tile is-gold">
+          <div class="yr-rank-row">
+            <div class="yr-rank-emoji">${p.rankEmoji}</div>
+            <div>
+              <div class="yr-metric-lbl">${T('yrCurRank')}</div>
+              <div style="font-size:1.05rem; font-weight:800; color:#fff;">${escapeHtml(p.rankTitle)}</div>
+              <div style="font-size:0.8rem; font-weight:700; color:#5eead4; font-variant-numeric:tabular-nums;">${T('yrXpUnit', { xp: p.xp.toLocaleString() })}</div>
+            </div>
+          </div>
+        </div>
+        <div class="yr-grid-2">
+          <div class="yr-tile">
+            <div class="yr-metric-lbl">${T('yrMaxStreak')}</div>
+            <div class="yr-metric-val is-gold">${T('yrStreakDays', { n: p.bestStreak })}</div>
+          </div>
+          <div class="yr-tile">
+            <div class="yr-metric-lbl">${T('yrMasteredMnn')}</div>
+            <div class="yr-metric-val">${p.mastered} / ${p.totalDrugs}</div>
+          </div>
+        </div>
+      `;
+    } else if (yearReviewIdx === 1) {
+      const bottomLabel = p.isPro ? T('yrProActiveLbl', { days: p.proDaysLeft }) : T('yrThreeStarLbl');
+      html = `
+        <div>
+          <span class="yr-pill-tag">${T('yrSlide2Tag')}</span>
+          <h3 class="yr-slide-title">${T('yrSlide2Title')}</h3>
+        </div>
+        <div class="yr-grid-2">
+          <div class="yr-tile">
+            <div class="yr-metric-lbl">${T('yrAccLbl')}</div>
+            <div class="yr-metric-val">${p.accuracy}%</div>
+          </div>
+          <div class="yr-tile">
+            <div class="yr-metric-lbl">${T('yrTrapsLbl')}</div>
+            <div class="yr-metric-val">${p.safetySolved}</div>
+          </div>
+          <div class="yr-tile">
+            <div class="yr-metric-lbl">${T('yrServedLbl')}</div>
+            <div class="yr-metric-val is-white">🏥 ${p.totalAnswered}</div>
+          </div>
+          <div class="yr-tile">
+            <div class="yr-metric-lbl">${T('yrBlitzLbl')}</div>
+            <div class="yr-metric-val is-gold">⚡ ${p.blitzBest}</div>
+          </div>
+        </div>
+        <div class="yr-tile yr-highlight-row">
+          <span>${bottomLabel}</span>
+          <strong style="color:#fde68a; font-variant-numeric:tabular-nums;">${p.threeStarShifts} / ${p.totalShifts}</strong>
+        </div>
+      `;
+    } else if (yearReviewIdx === 2) {
+      const medals = ['🥇', '🥈', '🥉'];
+      const topHtml = c.loaded
+        ? c.top3.map((u, i) => `
+            <div class="yr-hof-row">
+              <span style="font-weight:700; color:#fff;">${medals[i] || '#' + (i + 1)} ${escapeHtml(u.name)}${u.isPro ? ' 👑' : ''}</span>
+              <span style="font-weight:800; color:#5eead4; font-variant-numeric:tabular-nums;">${(Number(u.xp) || 0).toLocaleString()} XP</span>
+            </div>
+          `).join('')
+        : `<div class="yr-metric-lbl">${T('yrCommLoading')}</div>`;
+
+      html = `
+        <div>
+          <span class="yr-pill-tag">${T('yrSlide3Tag')}</span>
+          <h3 class="yr-slide-title">${T('yrSlide3Title')}</h3>
+        </div>
+        <div class="yr-grid-3">
+          <div class="yr-tile">
+            <div class="yr-metric-val is-white">${c.loaded ? c.players : '…'}</div>
+            <div class="yr-metric-lbl">${T('yrCommPlayers')}</div>
+          </div>
+          <div class="yr-tile">
+            <div class="yr-metric-val">${c.loaded ? c.totalXp.toLocaleString() : '…'}</div>
+            <div class="yr-metric-lbl">${T('yrCommXp')}</div>
+          </div>
+          <div class="yr-tile">
+            <div class="yr-metric-val is-gold">${c.loaded ? c.proCount : '…'}</div>
+            <div class="yr-metric-lbl">${T('yrCommPro')}</div>
+          </div>
+        </div>
+        <div class="yr-tile">
+          <div class="yr-metric-lbl" style="font-weight:700; margin-bottom:6px;">${T('yrHallOfFame')}</div>
+          ${topHtml}
+          ${c.myRank ? `<div style="margin-top:6px; padding-top:6px; border-top:1px solid rgba(255,255,255,0.12); font-size:0.78rem; color:#fde68a; font-weight:700;">${T('yrYourPlace', { rank: c.myRank, total: c.players })}</div>` : ''}
+        </div>
+      `;
+    } else {
+      html = `
+        <div style="text-align:center;">
+          <div class="yr-badge-hero">🎄</div>
+          <h3 class="yr-slide-title">${T('yrSlide4Title')}</h3>
+          <p class="yr-slide-sub">${T('yrSlide4Sub')}</p>
+        </div>
+        <div class="yr-tile is-gold" style="text-align:center;">
+          <div style="font-size:0.78rem; font-weight:700; color:#fde68a;">${T('yrCardPreviewLbl')}</div>
+          <div style="font-size:0.8rem; color:#e2e8f0; margin-top:4px; font-variant-numeric:tabular-nums;">${T('yrCardPreviewMeta', { badge: p.rankEmoji, rank: escapeHtml(p.rankTitle), xp: p.xp, acc: p.accuracy, streak: p.bestStreak })}</div>
+        </div>
+        <div class="yr-share-actions">
+          <button type="button" class="yr-btn-gold" id="yrDownloadPngBtn">${T('yrDownloadPngBtn')}</button>
+          <button type="button" class="yr-btn-ghost" id="yrShareTgBtn">${T('yrShareTgBtn')}</button>
+        </div>
+      `;
+    }
+
+    body.innerHTML = html;
+    if ($('yrDownloadPngBtn')) $('yrDownloadPngBtn').addEventListener('click', exportYearReviewPng);
+    if ($('yrShareTgBtn')) $('yrShareTgBtn').addEventListener('click', shareYearReviewText);
+  }
+
+  function openYearReviewModal() {
+    SOUND.click();
+    if (TG) TG.haptic('light');
+    yearReviewIdx = 0;
+    showYearReviewToast('');
+    const modal = $('yearReviewModalBackdrop');
+    if (modal) modal.classList.remove('hidden');
+    renderYearReviewSlide();
+    if (!globalPlayers || globalPlayers.length === 0) {
+      syncLeaderboard(true, false);
+    }
+  }
+
   function refreshAllLanguageViews() {
     updateHeader();
     updateSyncStatusUI();
@@ -16531,6 +17513,10 @@ window.I18N = (function () {
     renderShiftsHome();
     renderThemesGrid('profileThemesGrid');
     renderThemesGrid('modalThemesGrid');
+    const yrModal = $('yearReviewModalBackdrop');
+    if (yrModal && !yrModal.classList.contains('hidden')) {
+      renderYearReviewSlide();
+    }
     if (activeView === 'blitz') {
       if (blitzSession) {
         updateBlitzHud();
@@ -16604,6 +17590,8 @@ window.I18N = (function () {
       }
       if (activeView === 'shifts') renderShiftsHome();
       if (activeView === 'stats') renderStatsView();
+      const yrModal = $('yearReviewModalBackdrop');
+      if (yrModal && !yrModal.classList.contains('hidden')) renderYearReviewSlide();
       syncLeaderboard(true, false);
     });
   }
